@@ -411,37 +411,18 @@ Código por byAd12
                     <table class="TablaComandos">
 
                         <tr class="Titulo">
-                            <th colspan="2">Parámetros - Modo de red:</th>
+                            <th colspan="2">Parámetros - Configuración de red:</th>
                         </tr>
 
                         <tr>
-                            <td><pre translate="no"><code class="bash">--network bridge</code></pre></td>
+                            <td><pre translate="no"><code class="bash">--network bridge|host|null</code></pre></td>
                             <td>
-                                <b>Modo bridge</b> (Modo por defecto): 
-                                Con este parámetro el contenedor tendrá una IP propia de la red interna y se permitirá el mapeo de puertos.
-                                El servidor DNS será el mismo servidor que utiliza el host.
-                            </td>
-                        </tr>
-                        
-                        <tr>
-                            <td><pre translate="no"><code class="bash">--network host</code></pre></td>
-                            <td>
-                                <b>Modo host</b>: 
-                                Con este parámetro el docker tendrá la misma IP del host y los puertos se exponen sin necesidad de utilizar 
-                                el parámetro <span class="span_contenido" translate="no">-p</span>.
+                                Se especifica en que tipo de red estará el contenedor.
+                                Por defecto el contenedor estará en la red <span class="span_contenido" translate="no">bridge</span>.
+                                <a href="#CONTENEDOR_Redes">Ver información sobre las redes</a>.
                             </td>
                         </tr>
 
-                    </table>
-                </div>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros - Otras configuraciones de red:</th>
-                        </tr>
-                        
                         <tr>
                             <td><pre translate="no"><code class="bash">--dns=[IP_servidor_DNS]</code></pre></td>
                             <td>
@@ -629,18 +610,49 @@ Código por byAd12
 
                 <p>Comando para ver las redes y de qué tipos son para cada contenedor:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker network ls</code></pre>
+                <p class="Expl">Por defecto hay 3 redes:</p>
+                <ol class="Expl">
+                    <li><span class="span_contenido" translate="no">bridge</span> - El contenedor tendrá una IP propia de la red interna y se permitirá el mapeo de puertos. El servidor DNS será el mismo servidor que utiliza el host.</li>
+                    <li><span class="span_contenido" translate="no">host</span> - El contenedor tendrá la misma IP del host y los puertos se exponen sin necesidad de utilizar el parámetro <span class="span_contenido" translate="no">-p</span>.</li>
+                    <li><span class="span_contenido" translate="no">null</span> - El contenedor estará aislado.</li>
+                </ol>
 
                 <p>Comando para crear una nueva red:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker network create --driver (Tipo_de_red) --subnet (Dirección_red)/(Máscara_CIDR) --gateway (IP_default_gateway) [Nombre_red]</code></pre>
-                <p class="Expl"><span class="span_contenido" translate="no">--driver</span>, <span class="span_contenido" translate="no">--subnet</span> y <span class="span_contenido" translate="no">--gateway</span> son opcionales. Creará una interfaz en el host.</p>
-                <p class="Expl"><span class="span_contenido" translate="no">--driver</span>: Es el modo de red a seleccionar como <span class="span_contenido" translate="no">bridge</span>, <span class="span_contenido" translate="no">none</span>, <span class="span_contenido" translate="no">host</span>, ...</p>
+                <p class="Expl">
+                    <span class="span_contenido" translate="no">--driver</span>, <span class="span_contenido" translate="no">--subnet</span> y <span class="span_contenido" translate="no">--gateway</span> son opcionales. Creará una interfaz en el host.
+                    <br>
+                    <span class="span_contenido" translate="no">--driver</span>: Es el modo de red a seleccionar como <span class="span_contenido" translate="no">bridge</span>, <span class="span_contenido" translate="no">none</span>, <span class="span_contenido" translate="no">host</span>, ...
+                </p>
                 
-                <p>Eliminar una red tipo <span class="span_contenido" translate="no">bridge</span>:</p>
+                <p>Como eliminar una red:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker network rm [Nombre_red]</code></pre>
+
+                <p>Como inspeccionar la configuración de una red:</p>
+                <pre class="codigo" translate="no"><code class="bash">docker network inspect [Nombre_red]</code></pre>
 
                 <p>Conectar un contenedor que ya existe a una red:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker network connect [Nombre_red] [Nombre/ID_Contenedor]</code></pre>
-                <p class="Expl">Para quitarlo de la red solo hay que cambiar <span class="span_contenido" translate="no">connect</span> por <span class="span_contenido" translate="no">disconnect</span>.</p>
+                <p class="Expl">
+                    Ten en cuenta que no se desconectará de otras redes en las que ya esté el contenedor.
+                    <br>
+                    Para quitar el contenedor de la red solo hay que cambiar <span class="span_contenido" translate="no">connect</span> por <span class="span_contenido" translate="no">disconnect</span>.
+                </p>
+            
+                <p>Para ver las redes a las que está conectada un contenedor se puede usar el siguiente comando:</p>
+                <pre class="codigo" translate="no"><code class="bash">docker inspect [Contenedor/Imagen]</code></pre>
+                <p class="Expl">
+                    En la sección <b>NetworkSettings</b> → <b>Networks</b> se puede ver la cantidad de redes en las que está el contenedor, junto a su IP correspondiente y otros datos.
+                    <br>
+                    En la sección <b>NetworkSettings</b> → <b>Ports</b> se puede ver los puertos internos del docker y si están expuestos en la red del anfitrión.
+                </p>
+                <p class="Expl">
+                    No se recomienda cambiar la IP interna de un contenedor dentro de un docker ya que el orquestador es quien las gestiona.
+                </p>
+
+                <p>En el host anfitrión puedes ver que cada red tiene una interfaz física que permite el enrutamiento entre el host y los contenedores de todas las redes:</p>
+                <pre class="codigo" translate="no"><code class="bash">ip a</code></pre>
+            
             </div>
 
         </div>
