@@ -65,10 +65,10 @@ Código por byAd12
                     <li><a href="#Acceder_array">Como acceder a una lista/array</a></li>
                 </ul>
 
-                <p class="Indicador_Seccion_Indice">Condicionales y bucles:</p>
+                <p class="Indicador_Seccion_Indice">Condicionales, switches y bucles:</p>
                 <ul>
                     <li><a href="#Condicionales">Condicionales</a></li>
-                    <li><a href="#CASE">Estructura CASE</a></li>
+                    <li><a href="#CASE">Switch CASE</a></li>
                     <li><a href="#FOR">Bucle FOR</a></li>
                     <li><a href="#WHILE">Bucle WHILE</a></li>
                     <li><a href="#UNTIL">Bucle UNTIL</a></li>
@@ -196,14 +196,22 @@ Código por byAd12
 
                 <p>El <span class="span_contenido" translate="no">=</span> separa el nombre de la variable (izquierda) del valor que se asigne (derecha):</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_var=valor</code></pre>
+                <p class="Expl">No se debe poner un espacio antes ni después del <span class="span_contenido" translate="no">=</span>.</p>
 
                 <p>Tipos de valores:</p>
                 <ul>
-                    <li><span class="span_contenido" translate="no">string</span> - Texto entre comillas.</li>
+                    <li><span class="span_contenido" translate="no">string</span> - Texto. Si contiene espacios, se debe englobar el valor entre comillas (<span class="span_contenido" translate="no">" "</span>).</li>
                     <li><span class="span_contenido" translate="no">number</span> - Número entero o decimal (punteado) sin comillas.</li>
                     <li><span class="span_contenido" translate="no">true/false</span> - Valor true o false sin comillas.</li>
-                    <li><span class="span_contenido" translate="no">array</span> - Lista de valores entre paréntesis.</li>
+                    <li><span class="span_contenido" translate="no">array</span> - Lista de valores separados entre espacios dentro de un paréntesis.</li>
                 </ul>
+
+                <p>Puedes guardar en una variable el resultado de otro comando con el siguiente formato:</p>
+                <pre class="codigo" translate="no"><code class="bash">nombre_var=$(aquí van el comando o secuencia de comandos)</code></pre>
+
+                <p>Para guardar el resultado de una operación aritmética (suma, resta, ...) se usa doble paréntesis:</p>
+                <pre class="codigo" translate="no"><code class="bash">nombre_var=$((aquí van la operación aritmética))</code></pre>
+                <p class="Expl">Las operaciones aritméticas deben ser solo con números <b>enteros</b>.</p>
 
             </div>
 
@@ -255,7 +263,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
-        <h2>Condicionales y bucles</h2>
+        <h2>Condicionales, switches y bucles</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -302,9 +310,9 @@ fi</code></pre>
             </div>
 
             <div>
-                <h3 id="CASE">Estructura <span>CASE</span></h3>
+                <h3 id="CASE">Switch <span>CASE</span></h3>
 
-                <p>Esta estructura condicional permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
+                <p>Este switch permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
                 <pre class="codigo" translate="no"><code class="bash">read -p 'texto' var
 case $var in
 
@@ -337,8 +345,12 @@ done</code></pre>
                 <pre class="codigo" translate="no"><code class="bash">for elemento in 1 2 3 4 5; do
     echo "$elemento"
 done</code></pre>
-                <p class="Expl">Otra manera alternativa de hacer lo mismo es:</p>
+                <p class="Expl">Otra alternativa es:</p>
                 <pre class="codigo" translate="no"><code class="bash">for elemento in {1..5}; do
+    echo "$elemento"
+done</code></pre>
+                <p class="Expl">Otra alternativa es:</p>
+                <pre class="codigo" translate="no"><code class="bash">for elemento in $(seq 1 5); do
     echo "$elemento"
 done</code></pre>
 
@@ -526,6 +538,14 @@ echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
                         <tr>
                             <td><pre translate="no"><code class="bash">-x ruta</code></pre></td>
                             <td>Si tiene permisos de ejecución</td>
+                        </tr>
+                        <tr>
+                            <td><pre translate="no"><code class="bash">-d ruta</code></pre></td>
+                            <td>Si la ruta es un directorio</td>
+                        </tr>
+                        <tr>
+                            <td><pre translate="no"><code class="bash">-f ruta</code></pre></td>
+                            <td>Si la ruta es un fichero</td>
                         </tr>
                     </table>
                 </div>
