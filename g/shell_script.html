@@ -291,12 +291,12 @@ fi</code></pre>
                     Si el intérprete es <b>sh</b>, se debe usar siempre corchetes simples <span class="span_contenido" translate="no">[ ... ]</span>.
                 </p>
 
-                <p>Si se cumplen ambas condiciones:</p>
+                <p>Si se cumplen ambas condiciones (AND):</p>
                 <pre class="codigo" translate="no"><code class="bash">if [[ condición1 && condición2 ]]; then
     # Qué hacer si se cumple la condición 1 Y la condición 2
 fi</code></pre>
 
-                <p>Una condición u la otra:</p>
+                <p>Una condición u la otra (OR):</p>
                 <pre class="codigo" translate="no"><code class="bash">if [[ condición1 || condición2 ]]; then
     # Qué hacer si se cumple la condición 1 o la condición 2
 fi</code></pre>
@@ -313,7 +313,7 @@ fi</code></pre>
                 <h3 id="CASE">Switch <span>CASE</span></h3>
 
                 <p>Este switch permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
-                <pre class="codigo" translate="no"><code class="bash">read -p 'texto' var
+                <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
 case $var in
 
 1)
@@ -321,7 +321,7 @@ echo 'El valor es 1'
 ;;
 
 "rojo")
-echo 'El valor es rojo'
+echo 'El valor es rojo (si 'rojo' no contiene espacios, no hace falta las comillas)'
 ;;
 
 *)
@@ -331,6 +331,29 @@ echo 'Este valor no estaba en ningún _)'
 esac
 </code></pre>
                 <p class="Expl">Para indicar el final de la función hay que utilizar <span class="span_contenido" translate="no">esac</span>, que es <span class="span_contenido" translate="no">case</span> pero invertido.</p>
+
+                <p>Para indicar si el valor es igual a un valor u otro hay que usar el operador OR:</p>
+                <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
+case $var in
+
+1|2)
+echo 'El valor es 1 o 2'
+;;
+
+esac
+</code></pre>
+
+                <p>También se puede indicar si el valor está dentro de un rango numérico:</p>
+                <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
+case $var in
+
+[1-4])
+echo 'El valor está entre 1 y 4'
+;;
+
+esac
+</code></pre>
+
             </div>
 
             <div>
