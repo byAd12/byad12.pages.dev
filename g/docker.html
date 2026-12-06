@@ -64,6 +64,7 @@ Código por byAd12
                 <p class="Indicador_Seccion_Indice">Contenedores:</p>
                 <ul>
                     <li><a href="#CONTENEDOR_Creacion_por_Imagen">Crear un contenedor a partir de una imagen</a></li>
+                    <li><a href="#CONTENEDOR_Creacion_por_Docker_Compose">Crear un contenedor con Docker Compose</a></li>
                     <li><a href="#CONTENEDOR_Lista">Listar contenedores</a></li>
                     <li><a href="#CONTENEDOR_Gestion">Gestionar la ejecución de un contenedor</a></li>
                     <li><a href="#CONTENEDOR_Eliminacion">Eliminar un contenedor</a></li>
@@ -293,7 +294,7 @@ Código por byAd12
 
         <div class="parte1">
             <div>
-                <h3 id="CONTENEDOR_Creacion_por_Imagen">Crear un docker a partir de una imagen</h3>
+                <h3 id="CONTENEDOR_Creacion_por_Imagen">Crear un contenedor a partir de una imagen</h3>
 
                 <p>
                     El comando <span class="span_contenido" translate="no">docker run</span> crea un contenedor nuevo a partir de una imagen.
@@ -489,6 +490,69 @@ Código por byAd12
             </div>
 
             <div>
+                <h3 id="CONTENEDOR_Creacion_por_Docker_Compose">Crear un contenedor con Docker Compose</h3>
+
+                <p>Primero hay que crear un fichero con extensión <span class="span_url" translate="no">.yml</span> y añadir esta estructura mínima:</p>
+                <pre class="codigo" translate="no"><code class="yml">services:
+  [Nombre_del_contenedor]:
+    image: [Imagen]:[Versión]</code></pre>
+                <p class="Expl">Es importante el mismo tipo de indentación en todo el fichero.</p>
+
+                <div class="TablaDivScroll">
+                    <table class="TablaComandos UnicaColumna">
+
+                        <tr class="Titulo">
+                            <th colspan="2">Configuraciones adicionales:</th>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="yml">services:
+  [Nombre_del_contenedor]:
+    ...
+    ports:
+      - "8000:80"</code></pre></td>
+                            <td>
+                                Con "ports" se puede redirigir uno o varios puertos del host anfitrión (8080) al contenedor (80).
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="yml">services:
+  [Nombre_del_contenedor]:
+    ...
+    volumes:
+      - [Nombre_del_volumen]:[Ruta donde montará el volumen]
+
+volumes:
+  [Nombre_del_volumen]:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: [Ruta donde se guarda el volumen en el anfitrión]</code></pre></td>
+                            <td>
+                                Con "volumes" se indica que se montará un volumen (creado posteriormente) en una ruta local del contenedor.
+                                <br>
+                                Todos los ficheros dentro de la ruta definida en "device" aparecerán en la ruta definida dentro del contenedor.
+                            </td>
+                        </tr>
+
+                    </table>
+                </div>
+
+                <p>Una vez se haya creado el fichero <span class="span_url" translate="no">.yml</span> hay que definir con Docker Compose la ruta de este fichero para que intente crear un contenedor con la configuración indicada:</p>
+                <pre class="codigo" translate="no"><code class="bash">docker compose -f [Ruta del fichero].yml up</code></pre>
+                <p class="Expl">Para que el contenedor esté en modo detached, pulsa <span class="span_contenido" translate="no">d</span> una vez lanzado el comando.</p>
+
+                <p>Para detener un contenedor utiliza el modo <span class="span_contenido" translate="no">stop</span>:</p>
+                <pre class="codigo" translate="no"><code class="bash">docker compose -f [Ruta del fichero].yml stop</code></pre>
+
+                <p>Para eliminar un contenedor utiliza el modo <span class="span_contenido" translate="no">rm</span>:</p>
+                <pre class="codigo" translate="no"><code class="bash">docker compose -f [Ruta del fichero].yml rm</code></pre>
+
+            </div>
+
+            <div>
                 <h3 id="CONTENEDOR_Lista">Listar contenedores</h3>
 
                 <p>Para ver los contenedores en ejecución:</p>
@@ -498,6 +562,7 @@ Código por byAd12
                 <pre class="codigo" translate="no"><code class="bash">docker ps -a</code></pre>
 
                 <p>Los 2 comandos anteriores muestran el ID, nombre, tiempo de ejecución y tiempo de creación de cada contenedor.</p>
+
             </div>
 
             <div>

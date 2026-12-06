@@ -41,7 +41,7 @@ br{user-select: none;}
 
 hr{height: 1px; background-color: rgba(94, 124, 226, 0.3); border: none; margin: 15px 0; display: block;}
 
-p, td, li{line-height: 1.7em;}
+p, td:not(:has(> pre)), li{line-height: 1.7em;}
 p, li{color: #d0d0d0 !important;}
 p.Expl b, p.Expl2 b, span.Expl, td b, li b{color: #adbac7;}
 .Parte1Indice b{color: #d0d0d0;}
