@@ -173,7 +173,10 @@ Código por byAd12
                 
                 <p>Como solicitar un valor para guardarlo en una variable <span class="span_contenido" translate="no">nombre_var</span>:</p>
                 <pre class="codigo" translate="no"><code class="bash">read -p 'texto' nombre_var</code></pre>
-                <p class="Expl">El texto será el prompt que solicitará el valor a ingresar.</p>
+                <p class="Expl">
+                    El texto será el prompt que solicitará el valor a ingresar.
+                    Como debe ser un único parámetro se utilizan las comillas.
+                </p>
                 
                 <p>Como esperar cierto tiempo antes de hacer una acción:</p>
                 <pre class="codigo" translate="no"><code class="bash">sleep &lt;Segundos&gt;</code></pre>
@@ -209,7 +212,7 @@ Código por byAd12
                 <p>Puedes guardar en una variable el resultado de otro comando con el siguiente formato:</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_var=$(aquí van el comando o secuencia de comandos)</code></pre>
 
-                <p>Para guardar el resultado de una operación aritmética (suma, resta, ...) se usa doble paréntesis:</p>
+                <p>Para guardar el resultado de una operación matemática (suma, resta, ...) se usa doble paréntesis:</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_var=$((aquí van la operación aritmética))</code></pre>
                 <p class="Expl">Las operaciones aritméticas deben ser solo con números <b>enteros</b>.</p>
 
@@ -354,30 +357,32 @@ echo 'El valor está entre 1 y 4'
 esac
 </code></pre>
 
+                <p>El fichero <span class="span_url" translate="no">/etc/init.d/networking</span> es un script de bash del sistema en el que puedes ver un ejemplo completo del <a href="#CASE">switch CASE</a>.</p>
+
             </div>
 
             <div>
                 <h3 id="FOR">Bucle <span>FOR</span></h3>
 
-                <p>Este bucle recorre un conjunto de valores separados por espacios hasta llegar al final:</p>
+                <p>Este bucle recorre un conjunto de valores (number, string, ...) separados por espacios hasta llegar al final:</p>
                 <pre class="codigo" translate="no"><code class="bash">for nombre_var in conjunto; do
     # Qué hacer por cada valor del conjunto
 done</code></pre>
 
                 <p>Ejemplo donde se imprimen los números del 1 al 5:</p>
-                <pre class="codigo" translate="no"><code class="bash">for elemento in 1 2 3 4 5; do
-    echo "$elemento"
+                <pre class="codigo" translate="no"><code class="bash">for numero in 1 2 3 4 5; do
+    echo "$numero"
+done</code></pre>
+                <p class="Expl">Para evitar escribir una lista numérica completa se puede utilizar:</p>
+                <pre class="codigo" translate="no"><code class="bash">for numero in {1..5}; do
+    echo "$numero"
 done</code></pre>
                 <p class="Expl">Otra alternativa es:</p>
-                <pre class="codigo" translate="no"><code class="bash">for elemento in {1..5}; do
-    echo "$elemento"
-done</code></pre>
-                <p class="Expl">Otra alternativa es:</p>
-                <pre class="codigo" translate="no"><code class="bash">for elemento in $(seq 1 5); do
-    echo "$elemento"
+                <pre class="codigo" translate="no"><code class="bash">for numero in $(seq 1 5); do
+    echo "$numero"
 done</code></pre>
 
-                <p>Ejemplo donde se usa una lista de una variable:</p>
+                <p>Ejemplo donde se utiliza un array de una variable:</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
 
 for elemento in "${nombre_var[@]}"; do
@@ -392,6 +397,12 @@ done</code></pre>
                 <pre class="codigo" translate="no"><code class="bash">while [[ condición ]]; do
     # Qué hacer mientras se cumpla la condición
 done</code></pre>
+
+                <p>También se puede ejecutar el contenido del bucle por cada línea de un fichero:</p>
+                <pre class="codigo" translate="no"><code class="bash">while read linea; do
+    # Qué hacer por cada línea del fichero
+done &lt; Ruta_fichero</code></pre>
+                <p class="Expl">La variable <span class="span_contenido" translate="no">linea</span> almacena el contenido de cada linea.</p>
 
             </div>
 
