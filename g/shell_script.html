@@ -52,6 +52,7 @@ Código por byAd12
                     <li><a href="#Como_ejecutar_script">Cómo ejecutar un script</a></li>
                     <li><a href="#Argumentos">Argumentos</a></li>
                     <li><a href="#Comandos_utiles">Comandos útiles</a></li>
+                    <li><a href="#Comandos_estado_ejecucion">Como verificar el estado de ejecución de un comando anterior</a></li>
                 </ul>
 
                 <p class="Indicador_Seccion_Indice">Variables:</p>
@@ -181,6 +182,40 @@ Código por byAd12
                 <p>Como esperar cierto tiempo antes de hacer una acción:</p>
                 <pre class="codigo" translate="no"><code class="bash">sleep &lt;Segundos&gt;</code></pre>
 
+            </div>
+
+            <div>
+                <h3 id="Comandos_estado_ejecucion">Como verificar el estado de ejecución de un comando anterior</h3>
+
+                <p>
+                    Después de ejecutar un comando se puede verificar su estado de ejecución con <span class="span_contenido" translate="no">$?</span>, 
+                    que devuelve un número (<span class="span_contenido" translate="no">0</span> - OK; Otro número - Error):
+                </p>
+                <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
+
+if [[ $? -eq 0 ]]; then
+    # Qué hacer si el último comando se ejecutó sin errores
+else
+    # Qué hacer si el último comando produjo algún error
+fi</code></pre>
+                <p class="Expl">Si se van a realizar más comandos antes de la comprobación se debería guardar el estado en una variable:</p>
+                <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
+status_comando=$?
+
+# otros comandos ...
+
+if [[ $status_comando -eq 0 ]]; then
+    # Qué hacer si el comando se ejecutó sin errores
+else
+    # Qué hacer si el comando produjo algún error
+fi</code></pre>
+
+                <p>O también puedes comprobar directamente el estado del comando sin utilizar <span class="span_contenido" translate="no">$?</span>:</p>
+                <pre class="codigo" translate="no"><code class="bash">if comando; then
+    # Qué hacer si el comando se ejecutó sin errores
+else
+    # Qué hacer si el comando produjo algún error
+fi</code></pre>
             </div>
 
         </div>
@@ -367,17 +402,19 @@ esac
                 <pre class="codigo" translate="no"><code class="bash">for nombre_var in conjunto; do
     # Qué hacer por cada valor del conjunto
 done</code></pre>
+                <p class="Expl"><u>Usos</u>: Recorrer listas de archivos, arrays, rangos numéricos o argumentos.</p>
 
-                <p>Ejemplo donde se imprimen los números del 1 al 5:</p>
+                <p>Ejemplos que imprimen los números del 1 al 5:</p>
                 <pre class="codigo" translate="no"><code class="bash">for numero in 1 2 3 4 5; do
     echo "$numero"
 done</code></pre>
-                <p class="Expl">Para evitar escribir una lista numérica completa se puede utilizar:</p>
                 <pre class="codigo" translate="no"><code class="bash">for numero in {1..5}; do
     echo "$numero"
 done</code></pre>
-                <p class="Expl">Otra alternativa es:</p>
                 <pre class="codigo" translate="no"><code class="bash">for numero in $(seq 1 5); do
+    echo "$numero"
+done</code></pre>
+                <pre class="codigo" translate="no"><code class="bash">for ((numero=1;numero<=5;numero++)); do
     echo "$numero"
 done</code></pre>
 
@@ -396,6 +433,7 @@ done</code></pre>
                 <pre class="codigo" translate="no"><code class="bash">while [[ condición ]]; do
     # Qué hacer mientras se cumpla la condición
 done</code></pre>
+                <p class="Expl"><u>Usos</u>: Leer un fichero línea a línea, crear menús interactivos o repetir mientras algo siga activo.</p>
 
                 <p>También se puede ejecutar el contenido del bucle por cada línea de un fichero:</p>
                 <pre class="codigo" translate="no"><code class="bash">while read linea; do
@@ -412,6 +450,7 @@ done &lt; Ruta_fichero</code></pre>
                 <pre class="codigo" translate="no"><code class="bash">until [[ condición ]]; do
     # Qué hacer mientras la condición sea falsa
 done</code></pre>
+                <p class="Expl"><u>Usos</u>: Esperar a que exista un archivo, arranque un servicio o responda una conexión.</p>
 
             </div>
 

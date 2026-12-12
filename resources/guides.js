@@ -41,13 +41,24 @@ window.addEventListener('DOMContentLoaded', (event) => {
 // IMPRIMIR LA PÁGINA SI SE INDICA "?print=true"
 
 function compartir() {
-    guide_url = window.location.href + "?print=true";
+    const url = new URL(window.location.href);
+    url.searchParams.set('print', 'true');
+    const guideUrl = url.toString();
+
     if (navigator.share) {
-    navigator.share({title: document.title, text: 'Descargar en formato PDF', url: guide_url})
-    } else {
-    navigator.clipboard.writeText(guide_url);
-    alert('Enlace copiado al portapapeles:\n' + guide_url);
-    }
+        navigator.share({title: document.title, text: 'Descargar en formato PDF', url: guideUrl
+        }).catch((err) => {
+            if (err.name !== 'AbortError') { copiarAlPortapapeles(guideUrl); }
+        });
+    } else { copiarAlPortapapeles(guideUrl); }
+}
+
+function copiarAlPortapapeles(texto) {
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(texto)
+            .then(() => alert('Enlace copiado al portapapeles:\n' + texto))
+            .catch(() => prompt('Copia este enlace manualmente:', texto));
+    } else { prompt('Copia este enlace manualmente:', texto); }
 }
 
 window.addEventListener('DOMContentLoaded', () => {

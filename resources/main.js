@@ -74,6 +74,7 @@ async function datos_guias() {
     const guias = document.querySelectorAll('.BlogEntradas > a');
     let contador_activos = 0;
     let primeraGuiaVisible = null;
+    let contador_categorias = 0;
 
     guias.forEach(link => {
         if (!link.classList.contains('oculto')) {
@@ -85,6 +86,7 @@ async function datos_guias() {
     });
 
     document.getElementById("InformacionGuiasVisibles").innerText = contador_activos;
+
     const contenedorFecha = document.getElementById("InformacionGuiasUltimaFecha");
     
     if (primeraGuiaVisible) {
@@ -110,6 +112,9 @@ async function datos_guias() {
         console.error("No se pudo obtener el total:", err);
         document.getElementById("InformacionGuiasOcultas").innerText = "--";
     }
+
+    document.getElementById("InformacionCategorias").innerText = document.querySelectorAll(".Nivel1_categoria").length;
+
 }
 
 document.addEventListener('DOMContentLoaded', datos_guias);
@@ -118,6 +123,7 @@ document.addEventListener('DOMContentLoaded', datos_guias);
 // ==========================================================
 // Ocultar entradas del blog o enseñarlas mediante el índice
 
+let estado_Otro = true;
 let estado_SMR = true;
 let estado_ASIR = true;
 
@@ -127,6 +133,14 @@ function actualizar_visibilidad_categorias() {
     links.forEach(link => {
         const entradaDiv = link.querySelector('.Entrada');
         if (!entradaDiv) return;
+
+        if (entradaDiv.classList.contains('Color0')) {
+            if (estado_Otro) {
+                link.classList.remove('oculto');
+            } else {
+                link.classList.add('oculto');
+            }
+        }
 
         if (entradaDiv.classList.contains('Color1')) {
             if (estado_SMR) {
@@ -144,16 +158,24 @@ function actualizar_visibilidad_categorias() {
             }
         }
 
-        if (entradaDiv.classList.contains('Color3')) {
-            if (estado_SMR || estado_ASIR) {
-                link.classList.remove('oculto');
-            } else {
-                link.classList.add('oculto');
-            }
-        }
     });
 
     datos_guias();
+}
+
+function editar_Otro() {
+    const boton = document.getElementById("editar_Otro");
+    estado_Otro = !estado_Otro;
+
+    if (estado_Otro) {
+        boton.style.textDecoration = "none";
+        boton.style.color = "white";
+    } else {
+        boton.style.textDecoration = "line-through";
+        boton.style.color = "rgb(228, 196, 196)";
+    }
+
+    actualizar_visibilidad_categorias();
 }
 
 function editar_SMR() {
