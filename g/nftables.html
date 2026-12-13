@@ -29,7 +29,7 @@ Código por byAd12
         <!-- ......................................................... -->
         <!-- ......................................................... -->
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -48,7 +48,14 @@ Código por byAd12
 
                 <p class="Indicador_Seccion_Indice">Básico:</p>
                 <ul>
-                    <li><a href="#">...</a></li>
+                    <li><a href="#Instalacion_configuracion">Instalación y configuración</a></li>
+                    <li><a href="#Fichero_configuracion">Fichero de configuración</a></li>
+                </ul>
+
+                <p class="Indicador_Seccion_Indice">Configuración de reglas:</p>
+                <ul>
+                    <li><a href="#Sintaxis_basica">Sintaxis básica</a></li>
+                    <li><a href="#Policita_descarte">Política de descarte</a></li>
                 </ul>
 
             </div>
@@ -65,15 +72,110 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3>...</h3>
+                <h3 id="Instalacion_configuracion">Instalación y configuración</h3>
 
-                <p>...</p>
+                <p>En el equipo que actuará como firewall se deberá actualizar e instalar el siguiente paquete:</p>
+                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                <pre class="codigo" translate="no"><code class="bash">apt-get install -y nftables</code></pre>
 
-                <pre class="codigo" translate="no"><code class="powershell">...</code></pre>
+                <p>
+                    El servicio <span class="span_contenido" translate="no">nftables</span> es el encargado de aplicar las reglas en el equipo.
+                    Se debe configurar que se inicie el servicio al arrancar el sistema:
+                </p>
+                <pre class="codigo" translate="no"><code class="bash">systemctl enable --now nftables</code></pre>
+
+                <p>Para que el firewall pueda enrutar paquetes en distintas redes hay que añadir la siguiente línea al final del fichero <span class="span_url" translate="no">/etc/sysctl.d/iprouting.conf</span>:</p>
+                <pre class="codigo" translate="no"><code class="bash">net.ipv4.ip_forward=1</code></pre>
+                <p class="Expl">Tras modificar el fichero hay que ejecutar el siguiente comando, que devolverá al final la línea añadida en el fichero:</p>
+                <pre class="codigo" translate="no"><code class="bash">sysctl --system</code></pre>
+
+            </div>
+
+            <div>
+                <h3 id="Fichero_configuracion">Fichero de configuración</h3>
+                
+                <p>Las reglas de nftables se almacenan en un fichero <span class="span_url" translate="no">.conf</span>, normalmente en <span class="span_url" translate="no">/etc/nftables.conf</span>.</p>
+                
+                <p>Tras realizar cualquier cambio en <span class="span_url" translate="no">/etc/nftables.conf</span>, es necesario recargar la configuración del servicio para que la nueva configuración se aplique:</p>
+                <pre class="codigo" translate="no"><code class="bash">systemctl reload nftables</code></pre>
+                <p class="Expl">Si la configuración se encuentra en un fichero <span class="span_url" translate="no">.conf</span> diferente, hay que aplicar esta configuración con el siguiente comando:</p>
+                <pre class="codigo" translate="no"><code class="bash">nft -f [Ruta_fichero].conf</code></pre>
+
+                <p>Para verificar qué configuración se está aplicando actualmente en el sistema se puede utilizar el siguiente comando:</p>
+                <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
+
 
             </div>
 
         </div>
+
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Configuración de reglas</h2>
+        <hr>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        
+        <div class="parte1">
+
+            <div>
+                <h3 id="Sintaxis_basica">Sintaxis básica</h3>
+
+                <p>El fichero <span class="span_url" translate="no">/etc/nftables.conf</span> tiene la siguiente configuración por defecto:</p>
+                <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
+
+flush ruleset
+
+table inet filter {
+        chain input {
+                type filter hook input priority filter;
+        }
+        chain forward {
+                type filter hook forward priority filter;
+        }
+        chain output {
+                type filter hook output priority filter;
+        }
+}</code></pre>
+
+                <p>La línea con <span class="span_contenido" translate="no">flush ruleset</span> indica que se debe eliminar todas las reglas del firewall en memoria.</p>
+
+                <p>Aquí se definen 3 cadenas:</p>
+                <ul>
+                    <li><span class="span_contenido" translate="no">input</span> - Procesa los paquetes que tienen como destino el propio sistema local.</li>
+                    <li><span class="span_contenido" translate="no">forward</span> - Gestiona los paquetes que atraviesan el equipo sin tenerlo como destino final.</li>
+                    <li><span class="span_contenido" translate="no">output</span> - Filtra o modifica los paquetes generados localmente antes de tomar la decisión final de salida.</li>
+                </ul>
+                <p>Adicionalmente hay otras 2 cadenas:</p>
+                <ul>
+                    <li><span class="span_contenido" translate="no">prerouting</span> - Evalúa el paquete justo al entrar por la interfaz de red (DNAT y redirección de puertos).</li>
+                    <li><span class="span_contenido" translate="no">postrouting</span> - Actúa justo antes de que el paquete salga por la interfaz de red (SNAT y MASQUERADE).</li>
+                </ul>
+
+                <p>Cada cadena tiene varias configuraciones por defecto:</p>
+                <ul>
+                    <li><span class="span_contenido" translate="no">type filter</span> - Define el propósito de la cadena y qué acciones admite: filtrar paquetes.</li>
+                    <li><span class="span_contenido" translate="no">hook</span> - El hook del kernel donde se conecta la cadena: <span class="span_contenido" translate="no">input</span>, <span class="span_contenido" translate="no">forward</span>, <span class="span_contenido" translate="no">output</span>, ...</li>
+                    <li><span class="span_contenido" translate="no">priority filter</span> - El orden de ejecución frente a otras cadenas en el mismo hook: filter (valor 0).</li>
+
+                </ul>
+
+            </div>
+
+            <div>
+                <h3 id="Policita_descarte">Política de descarte</h3>
+
+                <p>Por defecto todas las cadenas tienen como politica aceptar todos los paquetes que reciben (<span class="span_contenido" translate="no">policy accept</span>).</p>
+                
+                <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">input</span>:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain input {
+    type filter hook input priority filter; policy drop;
+}</code></pre>
+
+            </div>
+
+        </div>
+
         <!-- ......................................................... -->
         <!-- ......................................................... -->
         <hr>
