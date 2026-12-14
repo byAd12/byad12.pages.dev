@@ -56,6 +56,7 @@ Código por byAd12
                 <ul>
                     <li><a href="#Sintaxis_basica">Sintaxis básica</a></li>
                     <li><a href="#Policita_descarte">Política de descarte</a></li>
+                    <li><a href="#Añadir_regla">Como añadir una regla</a></li>
                 </ul>
 
             </div>
@@ -146,19 +147,21 @@ table inet filter {
                     <li><span class="span_contenido" translate="no">forward</span> - Gestiona los paquetes que atraviesan el equipo sin tenerlo como destino final.</li>
                     <li><span class="span_contenido" translate="no">output</span> - Filtra o modifica los paquetes generados localmente antes de tomar la decisión final de salida.</li>
                 </ul>
-                <p>Adicionalmente hay otras 2 cadenas:</p>
+                <p class="Expl">Adicionalmente hay otras 2 cadenas:</p>
                 <ul>
                     <li><span class="span_contenido" translate="no">prerouting</span> - Evalúa el paquete justo al entrar por la interfaz de red (DNAT y redirección de puertos).</li>
                     <li><span class="span_contenido" translate="no">postrouting</span> - Actúa justo antes de que el paquete salga por la interfaz de red (SNAT y MASQUERADE).</li>
                 </ul>
+                <p class="Expl">Puedes ver un esquema del flujo de paquetes entre las cadenas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks" target="_blank">wiki.nftables.org</a>.</p>
 
                 <p>Cada cadena tiene varias configuraciones por defecto:</p>
                 <ul>
-                    <li><span class="span_contenido" translate="no">type filter</span> - Define el propósito de la cadena y qué acciones admite: filtrar paquetes.</li>
+                    <li><span class="span_contenido" translate="no">type</span> - Define las acciones que admite: <span class="span_contenido" translate="no">filter</span> (filtrar paquetes).</li>
                     <li><span class="span_contenido" translate="no">hook</span> - El hook del kernel donde se conecta la cadena: <span class="span_contenido" translate="no">input</span>, <span class="span_contenido" translate="no">forward</span>, <span class="span_contenido" translate="no">output</span>, ...</li>
-                    <li><span class="span_contenido" translate="no">priority filter</span> - El orden de ejecución frente a otras cadenas en el mismo hook: filter (valor 0).</li>
-
+                    <li><span class="span_contenido" translate="no">priority</span> - El orden de ejecución frente a otras cadenas en el mismo hook: <span class="span_contenido" translate="no">filter</span> (valor 0).</li>
                 </ul>
+
+                <p>Para no aplicar la configuración de una línea (comentario) hay que poner un <span class="span_contenido" translate="no">#</span> delante de esa línea.</p>
 
             </div>
 
@@ -167,10 +170,135 @@ table inet filter {
 
                 <p>Por defecto todas las cadenas tienen como politica aceptar todos los paquetes que reciben (<span class="span_contenido" translate="no">policy accept</span>).</p>
                 
-                <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">input</span>:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain input {
-    type filter hook input priority filter; policy drop;
+                <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">forward</span>:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
+    type filter hook Cadena priority filter; policy drop;
 }</code></pre>
+                <p class="Expl">Se recomienda tener <span class="span_contenido" translate="no">policy drop</span> en todas las cadenas.</p>
+
+                <p>Si se añade <span class="span_contenido" translate="no">accept</span> en cualquier lugar de la regla, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
+
+                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
+    type filter hook Cadena priority filter; policy drop;
+    # ...
+    accept
+}</code></pre>
+
+            </div>
+
+            <div>
+                <h3 id="Añadir_regla">Como añadir una regla</h3>
+
+                <p>
+                    Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
+    type filter hook Cadena priority filter; policy drop;
+    # (Pon aquí las reglas que permitan el tráfico)
+    # ...
+}</code></pre>
+                <p class="Expl">Puedes ver todas las reglas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes" target="_blank">wiki.nftables.org</a>.</p>
+
+                <h4>Valores de un paquete:</h4>
+
+                <p>En cada regla se pueden comparar valores del paquete con otro valor y, si cumple la condición, se aceptará o denegará el paquete:</p>
+
+                <div class="TablaDivScroll">
+                    <table class="TablaComandos">
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">ip saddr</code></pre></td>
+                            <td>Devuelve la IP de origen del paquete.</td>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">ip daddr</code></pre></td>
+                            <td>Devuelve la IP de destino del paquete.</td>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">iif</code></pre></td>
+                            <td>Devuelve el nombre de la interfaz por donde se recibió el paquete.</td>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">ct state</code></pre></td>
+                            <td>
+                                Devuelve el estado del paquete:
+                                <br><span class="span_contenido" translate="no">new</span> - Inicia una conexión.
+                                <br><span class="span_contenido" translate="no">established</span> - Forma parte de una conexión ya establecida.
+                                <br><span class="span_contenido" translate="no">related</span> - Inicia una conexión, pero se asocia a otra conexión.
+                                <br><span class="span_contenido" translate="no">invalid</span> - No pertenece a ninguna conexión y no es válido para iniciar una.
+                                <br><span class="span_contenido" translate="no">untracked</span> - El paquete fue marcado para que el sistema no rastree su estado.
+                            </td>
+                        </tr>
+
+                    </table>
+                
+                </div>
+
+                <h4>Comparadores:</h4>
+
+                <p>Para comparar valores se puede usar:</p>
+
+                <div class="TablaDivScroll">
+                    <table class="TablaComandos">
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">valor1 valor2</code></pre></td>
+                            <td>Devuelve verdadero si ambos valores son iguales.</td>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">valor1 valor2,valor3</code></pre></td>
+                            <td>Devuelve verdadero si el valor1 es valor2 o valor3.</td>
+                        </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">valor1 != valor2</code></pre></td>
+                            <td>Devuelve verdadero si ambos valores son distintos.</td>
+                        </tr>
+
+                    </table>
+                
+                </div>
+
+                <h4>Registrar los paquetes en los registros del sistema:</h4>
+
+                <p>Al final de la regla se debe indicar si se acepta (<span class="span_contenido" translate="no">accept</span>) o deniega (<span class="span_contenido" translate="no">drop</span>) el paquete que cumpla esta regla.</p>
+
+                <p>Se puede indicar <span class="span_contenido" translate="no">log</span> antes de <span class="span_contenido" translate="no">accept</span>/<span class="span_contenido" translate="no">drop</span> para que los paquetes que cumplan la condición se registren en <span class="span_url" translate="no">/var/log/syslog</span>.</p>
+
+                <p>Después de <span class="span_contenido" translate="no">log</span> se puede indicar <span class="span_contenido" translate="no">prefix "MENSAJE"</span>, que añadirá ese mensaje en el registro para poder ser identificado fácilmente y filtrado.</p>
+
+                <p>Para ver los registros del sistema utiliza el siguiente comando:</p>
+                <pre class="codigo" translate="no"><code class="bash">tail -f /var/log/syslog</code></pre>
+
+                <h4>Ejemplo de una cadena con varias reglas:</h4>
+
+                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
+    type filter hook Cadena priority filter; policy drop;
+    
+    ct state established,related accept
+    ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
+    iif enp0s10 log prefix "Se deniega enp0s10" drop
+}</code></pre>               
+
+                <h4>Por poner:</h4>
+
+                <div class="TablaDivScroll">
+                    <table class="TablaComandos">
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">ct state established,related accept</code></pre></td>
+                            <td>
+                                Permite los paquetes que están relacionados con una conexión ya creada.
+                                Se suele poner en <span class="span_contenido" translate="no">forward</span>.
+                            </td>
+                        </tr>
+
+                    </table>
+                
+                </div>
 
             </div>
 
