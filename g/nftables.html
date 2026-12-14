@@ -57,6 +57,8 @@ Código por byAd12
                     <li><a href="#Sintaxis_basica">Sintaxis básica</a></li>
                     <li><a href="#Policita_descarte">Política de descarte</a></li>
                     <li><a href="#Añadir_regla">Como añadir una regla</a></li>
+                    <li><a href="#Configurar_DNAT">Como configurar DNAT</a></li>
+                    <li><a href="#Configurar_MASQUERADE">Como configurar MASQUERADE</a></li>
                 </ul>
 
             </div>
@@ -87,8 +89,8 @@ Código por byAd12
 
                 <p>Para que el firewall pueda enrutar paquetes en distintas redes hay que añadir la siguiente línea al final del fichero <span class="span_url" translate="no">/etc/sysctl.d/iprouting.conf</span>:</p>
                 <pre class="codigo" translate="no"><code class="bash">net.ipv4.ip_forward=1</code></pre>
-                <p class="Expl">Tras modificar el fichero hay que ejecutar el siguiente comando, que devolverá al final la línea añadida en el fichero:</p>
-                <pre class="codigo" translate="no"><code class="bash">sysctl --system</code></pre>
+                <p class="Expl">Tras modificar el fichero hay que ejecutar el siguiente comando, que verificará si se cargó el parámetro configurado:</p>
+                <pre class="codigo" translate="no"><code class="bash">sysctl net.ipv4.ip_forward</code></pre>
 
             </div>
 
@@ -171,15 +173,15 @@ table inet filter {
                 <p>Por defecto todas las cadenas tienen como politica aceptar todos los paquetes que reciben (<span class="span_contenido" translate="no">policy accept</span>).</p>
                 
                 <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">forward</span>:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
-    type filter hook Cadena priority filter; policy drop;
+                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+    type filter hook CADENA priority filter; policy drop;
 }</code></pre>
                 <p class="Expl">Se recomienda tener <span class="span_contenido" translate="no">policy drop</span> en todas las cadenas.</p>
 
-                <p>Si se añade <span class="span_contenido" translate="no">accept</span> en cualquier lugar de la regla, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
+                <p>Si se añade una línea con solo <span class="span_contenido" translate="no">accept</span>, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
 
-                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
-    type filter hook Cadena priority filter; policy drop;
+                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+    type filter hook CADENA priority filter; policy drop;
     # ...
     accept
 }</code></pre>
@@ -189,10 +191,9 @@ table inet filter {
             <div>
                 <h3 id="Añadir_regla">Como añadir una regla</h3>
 
-                <p>
-                    Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
-    type filter hook Cadena priority filter; policy drop;
+                <p>Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+    type filter hook CADENA priority filter; policy drop;
     # (Pon aquí las reglas que permitan el tráfico)
     # ...
 }</code></pre>
@@ -216,9 +217,21 @@ table inet filter {
                         </tr>
 
                         <tr>
-                            <td><pre translate="no"><code class="conf">iif</code></pre></td>
+                            <td><pre translate="no"><code class="conf">iifname</code></pre></td>
                             <td>Devuelve el nombre de la interfaz por donde se recibió el paquete.</td>
                         </tr>
+
+                        <tr>
+                            <td><pre translate="no"><code class="conf">icmp type</code></pre></td>
+                            <td>
+                                Devuelve si el paquetes es una solicitud (<span class="span_contenido" translate="no">echo-request</span>) o una respuesta (<span class="span_contenido" translate="no">echo-reply</span>).
+                                Para permitir un ping se deben permitir ambos.
+                            </td>
+                        </tr>
+
+                    </table>
+
+                    <table class="TablaComandos UnicaColumna">
 
                         <tr>
                             <td><pre translate="no"><code class="conf">ct state</code></pre></td>
@@ -238,7 +251,7 @@ table inet filter {
 
                 <h4>Comparadores:</h4>
 
-                <p>Para comparar valores se puede usar:</p>
+                <p>Hay distintos comparadores que permiten verificar si una condición se cumple o no:</p>
 
                 <div class="TablaDivScroll">
                     <table class="TablaComandos">
@@ -249,7 +262,7 @@ table inet filter {
                         </tr>
 
                         <tr>
-                            <td><pre translate="no"><code class="conf">valor1 valor2,valor3</code></pre></td>
+                            <td><pre translate="no"><code class="conf">valor1 { valor2, valor3 }</code></pre></td>
                             <td>Devuelve verdadero si el valor1 es valor2 o valor3.</td>
                         </tr>
 
@@ -273,32 +286,68 @@ table inet filter {
                 <p>Para ver los registros del sistema utiliza el siguiente comando:</p>
                 <pre class="codigo" translate="no"><code class="bash">tail -f /var/log/syslog</code></pre>
 
+                <h4>Como juntar varios comparadores en una regla:</h4>
+
+                <p>Cuando sea necesario comprobar varios valores para permitir o denegar un paquete se puede juntar varios comparadores separados por espacios como, por ejemplo:</p>
+
+                <pre class="codigo" translate="no"><code class="conf">iifname enp0s10 ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept</code></pre>
+                <p class="Expl">En este ejemplo se deben cumplir las 2 condiciones para aceptar el paquete y ser registrado en los registros del sistema.</p>
+
                 <h4>Ejemplo de una cadena con varias reglas:</h4>
 
-                <pre class="codigo" translate="no"><code class="conf">chain Cadena {
-    type filter hook Cadena priority filter; policy drop;
+                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+    type filter hook CADENA priority filter; policy drop;
     
-    ct state established,related accept
+    ct state { established, related } accept
     ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
-    iif enp0s10 log prefix "Se deniega enp0s10" drop
-}</code></pre>               
+    iifname enp0s10 log prefix "Se deniega enp0s10" drop
+}</code></pre>
 
-                <h4>Por poner:</h4>
+            </div>
 
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
+            <div>
+                <h3 id="Configurar_DNAT">Como configurar DNAT</h3>
 
-                        <tr>
-                            <td><pre translate="no"><code class="conf">ct state established,related accept</code></pre></td>
-                            <td>
-                                Permite los paquetes que están relacionados con una conexión ya creada.
-                                Se suele poner en <span class="span_contenido" translate="no">forward</span>.
-                            </td>
-                        </tr>
+                <p>
+                    DNAT sirve para cambiar la IP de destino del paquete. 
+                    Para configurarlo, se debe añadir una nueva cadena <span class="span_contenido" translate="no">prerouting</span> y dentro configurar la siguiente regla:
+                </p>
+                <pre class="codigo" translate="no"><code class="conf">table inet filter {
+    # (las otras cadenas)
+    chain prerouting { 
+        type nat hook prerouting priority dstnat;
 
-                    </table>
-                
-                </div>
+        iifname INTERFAZ_ORIGEN ip daddr IP_DESTINO tcp dport PUERTO_DESTINO dnat to NUEVA_IP:PUERTO_DESTINO
+    }
+}</code></pre>
+                <p class="Expl">Esta regla define que todo lo que llegue al puerto indicado del firewall se cambiará la IP de destino por la nueva IP especificada.</p>
+                <p class="Expl">Se suele configurar una IP secundaria con Netplan en el Firewall para poder segmentar correctamente varias reglas de DNAT.</p>
+
+                <h4>Ejemplos de DNAT:</h4>
+
+                <p>El cliente accede a <a>192.168.202.43:80</a> y el Firewall cambia esta IP de destino por <a>172.30.1.11:80</a>:</p>
+                <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 80 log prefix "NAT WWW" dnat to 172.30.1.11:80</code></pre>
+
+                <p>El cliente solicita un recurso DNS a <a>192.168.202.43:53</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:53</a>:</p>
+                <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 udp dport 53 log prefix "NAT DNS" dnat to 172.30.1.12:53</code></pre>
+
+            </div>
+
+            <div>
+                <h3 id="Configurar_MASQUERADE">Como configurar MASQUERADE</h3>
+
+                <p>
+                    MASQUERADE sirve para cambiar la IP de origen del paquete. 
+                    Para configurarlo, se debe añadir una nueva cadena <span class="span_contenido" translate="no">postrouting</span> y dentro configurar la siguiente regla:
+                </p>
+                <pre class="codigo" translate="no"><code class="conf">table inet filter {
+    # (las otras cadenas)
+    chain postrouting {
+        type nat hook postrouting priority srcnat;
+        oif "INTERFAZ_DESTINO" masquerade
+    }
+}</code></pre>
+                <p class="Expl">Esta regla define que todo lo que vaya a salir por la interfaz especificada se le cambiará la IP de origen por la IP que tenga el Firewall en esa interfaz.</p>
 
             </div>
 
