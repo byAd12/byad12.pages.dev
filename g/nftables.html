@@ -56,7 +56,15 @@ Código por byAd12
                 <ul>
                     <li><a href="#Sintaxis_basica">Sintaxis básica</a></li>
                     <li><a href="#Policita_descarte">Política de descarte</a></li>
-                    <li><a href="#Añadir_regla">Como añadir una regla</a></li>
+                    <li>
+                        <a href="#Añadir_regla">Como añadir una regla</a>
+                        <ul>
+                            <li><a href="#Añadir_regla_Valores">Valores de un paquete</a></li>
+                            <li><a href="#Añadir_regla_Comparadores">Comparadores</a></li>
+                            <li><a href="#">...</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#Crear_definiciones">Como crear definiciones</a></li>
                     <li><a href="#Configurar_DNAT">Como configurar DNAT</a></li>
                     <li><a href="#Configurar_MASQUERADE">Como configurar MASQUERADE</a></li>
                 </ul>
@@ -199,7 +207,7 @@ table inet filter {
 }</code></pre>
                 <p class="Expl">Puedes ver todas las reglas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes" target="_blank">wiki.nftables.org</a>.</p>
 
-                <h4>Valores de un paquete:</h4>
+                <h4 id="Añadir_regla_Valores">Valores de un paquete:</h4>
 
                 <p>En cada regla se pueden comparar valores del paquete con otro valor y, si cumple la condición, se aceptará o denegará el paquete:</p>
 
@@ -249,7 +257,7 @@ table inet filter {
                 
                 </div>
 
-                <h4>Comparadores:</h4>
+                <h4 id="Añadir_regla_Comparadores">Comparadores:</h4>
 
                 <p>Hay distintos comparadores que permiten verificar si una condición se cumple o no:</p>
 
@@ -302,6 +310,31 @@ table inet filter {
     ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
     iifname enp0s10 log prefix "Se deniega enp0s10" drop
 }</code></pre>
+
+            </div>
+
+            <div>
+                <h3 id="Crear_definiciones">Como crear definiciones</h3>
+
+                <p>Una definición permite asignarle un nombre a un valor como, por ejemplo, "IP_servidor" a la IP <a>172.30.1.11</a>.</p>
+
+                <p>Al principio de un fichero de configuración puedes crear estas definiciones con el siguiente formato:</p>
+                <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
+
+define NOMBRE_DEFINICION_1 = VALOR
+define NOMBRE_DEFINICION_2 = VALOR
+# ...
+
+table inet filter {
+    # (cadenas)
+}</code></pre>
+                <p class="Expl">El valor no tiene que estar entre comillas.</p>
+
+                <p>Recuerda que puedes asignar varios valores en una definición utilizando los corchetes y separando los valores entre comas:</p>
+                <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION = { VALOR_1, VALOR_2, ... }</code></pre>
+
+                <p>Para llamar a una definición hay que poner el símbolo <span class="span_contenido" translate="no">$</span> antes del nombre asignado a la definición como, por ejemplo, en esta regla DNAT (<span class="span_contenido" translate="no">prerouting</span>):</p>
+                <pre class="codigo" translate="no"><code class="conf">iifname $if_internet ip daddr $ip_servicios tcp dport $puerto_http log prefix "NAT WWW" dnat to $servidor_web:80</code></pre>
 
             </div>
 
