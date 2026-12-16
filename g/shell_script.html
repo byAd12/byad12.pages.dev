@@ -40,57 +40,12 @@ Código por byAd12
         <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Básico:</p>
-                <ul>
-                    <li><a href="#Estructura_inicial">Estructura inicial</a></li>
-                    <li><a href="#Como_ejecutar_script">Cómo ejecutar un script</a></li>
-                    <li><a href="#Argumentos">Argumentos</a></li>
-                    <li><a href="#Comandos_utiles">Comandos útiles</a></li>
-                    <li><a href="#Comandos_estado_ejecucion">Como verificar el estado de ejecución de un comando anterior</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Variables:</p>
-                <ul>
-                    <li><a href="#Definir_variables">Como definir una variable</a></li>
-                    <li><a href="#Llamar_variables">Como llamar a una variable local o de entorno</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Listas / Arrays:</p>
-                <ul>
-                    <li><a href="#Acceder_array">Como acceder a una lista/array</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Condicionales, switches y bucles:</p>
-                <ul>
-                    <li><a href="#Condicionales">Condicionales</a></li>
-                    <li><a href="#CASE">Switch CASE</a></li>
-                    <li><a href="#FOR">Bucle FOR</a></li>
-                    <li><a href="#WHILE">Bucle WHILE</a></li>
-                    <li><a href="#UNTIL">Bucle UNTIL</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Funciones:</p>
-                <ul>
-                    <li><a href="#Crear_funcion">Cómo crear una función</a></li>
-                    <li><a href="#Llamar_funcion">Cómo llamar a una función</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Comparadores:</p>
-                <ul>
-                    <li><a href="#Comparador_texto_numeros">Comparadores para texto y números</a></li>
-                    <li><a href="#Comparador_ficheros_carpetas">Comparadores para ficheros y carpetas</a></li>
-                </ul>
-
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
-
         </div>
-
         <!-- ......................................................... -->
         <!-- ......................................................... -->
         <h2>Básico</h2>
@@ -101,7 +56,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="Estructura_inicial">Estructura inicial</h3>
+                <h3>Estructura inicial</h3>
 
                 <p>
                     Un script de shell puede tener cualquier nombre.
@@ -120,7 +75,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="Como_ejecutar_script">Cómo ejecutar un script</h3>
+                <h3>Cómo ejecutar un script</h3>
 
 
                 <p>Para poder ejecutar el script hay que asignar permisos de ejecución:</p>
@@ -146,7 +101,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="Argumentos">Argumentos</h3>
+                <h3>Argumentos</h3>
 
                 <p>Al ejecutar un fichero se le puede pasar varios argumentos separados por espacios como, por ejemplo:</p>
                 <pre class="codigo" translate="no"><code class="bash">[Ruta_script].sh param1 param2 ...</code></pre>
@@ -167,7 +122,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="Comandos_utiles">Comandos útiles</h3>
+                <h3>Comandos útiles</h3>
 
                 <p>Como enseñar un texto en pantalla:</p>
                 <pre class="codigo" translate="no"><code class="bash">echo 'texto'</code></pre>
@@ -185,7 +140,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="Comandos_estado_ejecucion">Como verificar el estado de ejecución de un comando anterior</h3>
+                <h3>Como verificar el estado de ejecución de un comando anterior</h3>
 
                 <p>
                     Después de ejecutar un comando se puede verificar su estado de ejecución con <span class="span_contenido" translate="no">$?</span>, 
@@ -230,7 +185,7 @@ fi</code></pre>
         <div class="parte1">
 
             <div>
-                <h3 id="Definir_variables">Como definir una variable</h3>
+                <h3>Como definir una variable</h3>
 
                 <p>El <span class="span_contenido" translate="no">=</span> separa el nombre de la variable (izquierda) del valor que se asigne (derecha):</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_var=valor</code></pre>
@@ -254,7 +209,7 @@ fi</code></pre>
             </div>
 
             <div>
-                <h3 id="Llamar_variables">Como llamar a una variable local o de entorno</h3>
+                <h3>Como llamar a una variable local o de entorno</h3>
 
                 <p>Todo lo que esté dentro de <span class="span_contenido" translate="no">" "</span> se interpreta como variables y texto:</p>
                 <pre class="codigo" translate="no"><code class="bash">echo "$nombre_var"</code></pre>
@@ -283,7 +238,7 @@ fi</code></pre>
         <div class="parte1">
 
             <div>
-                <h3 id="Acceder_array">Como acceder a una lista/array</h3>
+                <h3>Como acceder a una lista/array</h3>
 
                 <p>Primero hay que definir la lista a la que se quiera acceder:</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)</code></pre>
@@ -309,7 +264,7 @@ fi</code></pre>
 
 
             <div>
-                <h3 id="Condicionales">Condicionales</h3>
+                <h3>Condicionales</h3>
 
                 <p>Estructura básica:</p>
                 <pre class="codigo" translate="no"><code class="bash">if [[ condición1 ]]; then
@@ -347,7 +302,7 @@ fi</code></pre>
             </div>
 
             <div>
-                <h3 id="CASE">Switch <span>CASE</span></h3>
+                <h3>Switch <span>CASE</span></h3>
 
                 <p>Este switch permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
                 <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
@@ -396,7 +351,7 @@ esac
             </div>
 
             <div>
-                <h3 id="FOR">Bucle <span>FOR</span></h3>
+                <h3>Bucle <span>FOR</span></h3>
 
                 <p>Este bucle recorre un conjunto de valores (number, string, ...) separados por espacios hasta llegar al final:</p>
                 <pre class="codigo" translate="no"><code class="bash">for nombre_var in conjunto; do
@@ -427,7 +382,7 @@ done</code></pre>
             </div>
 
             <div>
-                <h3 id="WHILE">Bucle <span>WHILE</span></h3>
+                <h3>Bucle <span>WHILE</span></h3>
 
                 <p>Este bucle ejecuta su contenido si la condición es verdadera indefinidamente hasta que se pare:</p>
                 <pre class="codigo" translate="no"><code class="bash">while [[ condición ]]; do
@@ -444,7 +399,7 @@ done &lt; Ruta_fichero</code></pre>
             </div>
 
             <div>
-                <h3 id="UNTIL">Bucle <span>UNTIL</span></h3>
+                <h3>Bucle <span>UNTIL</span></h3>
 
                 <p>Este bucle ejecuta su contenido hasta que la condición sea verdadera:</p>
                 <pre class="codigo" translate="no"><code class="bash">until [[ condición ]]; do
@@ -467,7 +422,7 @@ done</code></pre>
 
             <div>
 
-                <h3 id="Crear_funcion">Cómo crear una función</h3>
+                <h3>Cómo crear una función</h3>
 
                 <p>Esta es la estructura mínima de una función:</p>
                 <pre class="codigo" translate="no"><code class="bash">function nombre_función() {
@@ -478,7 +433,7 @@ done</code></pre>
 
             <div>
 
-                <h3 id="Llamar_funcion">Cómo llamar a una función</h3>
+                <h3>Cómo llamar a una función</h3>
 
                 <p>Para llamar a una función solo hay que seguir esta sintaxis:</p>
                 <pre class="codigo" translate="no"><code class="bash">nombre_función parámetro1 parámetro2 ...</code></pre>
@@ -509,7 +464,7 @@ echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
         <div class="parte1">
 
             <div>
-                <h3 id="Comparador_texto_numeros">Comparadores para texto y números</h3>
+                <h3>Comparadores para texto y números</h3>
 
                 <div class="TablaDivScroll TablaKeepCol">
                     <table class="TablaComandos">
@@ -587,7 +542,7 @@ echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
             </div>
 
             <div>
-                <h3 id="Comparador_ficheros_carpetas">Comparadores para ficheros y carpetas</h3>
+                <h3>Comparadores para ficheros y carpetas</h3>
 
                 <div class="TablaDivScroll">
                     <table class="TablaComandos">

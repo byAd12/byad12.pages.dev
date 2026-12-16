@@ -36,6 +36,19 @@ Código por byAd12
         <h1>iptables</h1>
         <p class="Resumen_Titulo">Firewall para Linux</p>
         <p id="Creditos_Inicio" class="Oculto">none</p>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Índice</h2>
+        <hr>
+        <div class="parte1 Parte1Indice">
+            <div>
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
+            </div>
+        </div>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Teoría</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -103,7 +116,7 @@ Código por byAd12
             </div> -->
 
             <div>
-                <h3>Teoría - <span>Iptables</span></h3>
+                <h3>Cómo funciona <span>Iptables</span></h3>
 
                 <p>Elementos de Iptables:</p>
 
@@ -155,6 +168,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Sintaxis básica</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -218,6 +232,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Reglas del firewall</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -290,6 +305,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Cadenas del firewall</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -320,10 +336,31 @@ Código por byAd12
 
             </div>
 
+            <div>
+                <h3>Nuevas cadenas</h3>
+
+                <p>Se utiliza para organizar las reglas según el tipo de tráfico aumentando así el rendimiento. Pej. si hay muchas líneas de iptables y, en vez de leer todas las reglas se puede organizar y controlar.</p>
+
+                <p><u>Crear una nueva cadena</u>:</p>
+                <pre class="codigo" translate="no"><code class="bash">iptables [-t TABLA] -N NUEVA_CADENA</code></pre>
+
+                <p><u>Definir el criterio para que se lea la nueva cadena</u>:</p>
+                <pre class="codigo" translate="no"><code class="bash">iptables -A INPUT -s IP_ORIGEN -j NUEVA_CADENA</code></pre>
+                <p class="Expl">Con esto se hace un return y solo lee las cadenas de NUEVA_CADENA en vez de poner ACCEPT,DROP. En este caso no hace falta especificar en otras cadenas para NUEVA_CADENA la IP ya que van dirigidas automáticamente para esa IP.</p>
+
+                <p><u>Renombrar una cadena</u>:</p>
+                <pre class="codigo" translate="no"><code class="bash">iptables [-t TABLA] -E NUEVA_CADENA NUEVO_NOMBRE</code></pre>
+
+                <p><u>Borrar la cadena</u>:</p>
+                <pre class="codigo" translate="no"><code class="bash">iptables -X NUEVA_CADENA</code></pre>
+
+            </div>
+
         </div>
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Como configurar NAT</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -361,6 +398,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Extensiones</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -438,36 +476,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-
-        <div class="parte1">
-
-            <div>
-                <h3>Nuevas cadenas</h3>
-
-                <p>Se utiliza para organizar las reglas según el tipo de tráfico aumentando así el rendimiento. Pej. si hay muchas líneas de iptables y, en vez de leer todas las reglas se puede organizar y controlar.</p>
-
-                <p><u>Crear una nueva cadena</u>:</p>
-                <pre class="codigo" translate="no"><code class="bash">iptables [-t TABLA] -N NUEVA_CADENA</code></pre>
-
-                <p><u>Definir el criterio para que se lea la nueva cadena</u>:</p>
-                <pre class="codigo" translate="no"><code class="bash">iptables -A INPUT -s IP_ORIGEN -j NUEVA_CADENA</code></pre>
-                <p class="Expl">Con esto se hace un return y solo lee las cadenas de NUEVA_CADENA en vez de poner ACCEPT,DROP. En este caso no hace falta especificar en otras cadenas para NUEVA_CADENA la IP ya que van dirigidas automáticamente para esa IP.</p>
-
-                <p><u>Renombrar una cadena</u>:</p>
-                <pre class="codigo" translate="no"><code class="bash">iptables [-t TABLA] -E NUEVA_CADENA NUEVO_NOMBRE</code></pre>
-
-                <p><u>Borrar la cadena</u>:</p>
-                <pre class="codigo" translate="no"><code class="bash">iptables -X NUEVA_CADENA</code></pre>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+        <h2>Automatización</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -501,6 +510,7 @@ iptables -P FORWARD DROP
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Configuración del sistema</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->

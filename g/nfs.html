@@ -36,27 +36,14 @@ Código por byAd12
         <h1>NFS</h1>
         <p class="Resumen_Titulo">Network File System</p>
         <p id="Creditos_Inicio" class="Oculto">none</p>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Configuración del servidor:</p>
-                <ul>
-                    <li><a href="#NFS_Instalacion">Instalación</a></li>
-                    <li><a href="#NFS_Firewall">Configuración del firewall</a></li>
-                    <li><a href="#NFS_Compartir_carpeta">Como compartir una carpeta local</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Configuración del cliente:</p>
-                <ul>
-                    <li><a href="#NFS_Montaje_temporal">Como montar una carpeta remota de forma temporal</a></li>
-                    <li><a href="#NFS_Montaje_automatico">Como montar una carpeta remota de forma automática</a></li>
-                    <li><a href="#NFS_Solucion_nombres">"Solución" para ver los nombres correctos</a></li>
-                </ul>
-
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
         </div>
         <!-- ......................................................... -->
@@ -68,7 +55,7 @@ Código por byAd12
         
         <div class="parte1">
             <div>
-                <h3 id="NFS_Instalacion">Instalación</h3>
+                <h3>Instalación</h3>
 
                 <p>En los <b>clientes</b> hay que instalar el siguiente paquete para poder acceder a carpetas compartidas por NFS:</p>
                 <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
@@ -82,7 +69,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="NFS_Firewall">Configuración del firewall</h3>
+                <h3>Configuración del firewall</h3>
 
                 <p>Tanto en el cliente como en el servidor se puede permitir adicionalmente en el firewall el tráfico del servicio NFS:</p>
                 <pre class="codigo" translate="no"><code class="bash">ufw allow nfs</code></pre>
@@ -90,7 +77,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="NFS_Compartir_carpeta">Como compartir una carpeta local</h3>
+                <h3>Como compartir una carpeta local</h3>
 
                 <p>1. Hay que editar el fichero <span class="span_url" translate="no">/etc/exports</span> para definir como compartir la carpeta:</p>
                 <pre class="codigo" translate="no"><code class="bash">/[Carpeta_a_compartir]  [Hostname_1]([Permisos])  [Hostname_2]([Permisos])  ...</code></pre>
@@ -150,7 +137,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="NFS_Montaje_temporal">Como montar una carpeta remota de forma <span>temporal</span></h3>
+                <h3>Como montar una carpeta remota de forma <span>temporal</span></h3>
 
                 <p>1. En el cliente se puede mirar qué recursos compartidos se pueden montar de un servidor específico:</p>
                 <pre class="codigo" translate="no"><code class="bash">showmount -e [IP_servidor]</code></pre>
@@ -172,7 +159,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="NFS_Montaje_automatico">Montaje de carpetas remotas de forma <span>automática</span></h3>
+                <h3>Montaje de carpetas remotas de forma <span>automática</span></h3>
 
                 <p>Hay que editar el fichero <span class="span_url" translate="no">/etc/fstab</span> para añadir la siguiente línea:</p>
                 <pre class="codigo" translate="no"><code class="bash">[IP_servidor]:/[Carpeta_remota]    /mnt/[Carpeta_local]    nfs    defaults,nfsvers=3    0    0</code></pre>
@@ -221,7 +208,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="NFS_Solucion_nombres">"Solución" para ver los nombres correctos</h3>
+                <h3>"Solución" para ver los nombres correctos</h3>
 
                 <p>1. Asegurarse de que los UID y GID coincidan entre cliente y servidor. Luego crear en el cliente los mismos usuarios y grupos que en el servidor usando el mismo UID y GID:</p>
                 <pre class="codigo" translate="no"><code class="bash">groupadd -g gid_grupo [Nombre_grupo]</code></pre>

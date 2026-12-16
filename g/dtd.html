@@ -40,37 +40,12 @@ Código por byAd12
         <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Fundamentos:</p>
-                <ul>
-                    <li><b>Básico:</b> <a href="#ejemplo">Ejemplo</a> • <a href="#definicion">Definición</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Elementos:</p>
-                <ul>
-                    <li><b>Declarar:</b> <a href="#elementos-declaracion">Declaración</a> • <a href="#elementos-opciones">Opciones</a></li>
-                    <li><b>Elección/Orden:</b> <a href="#elementos-eleccion-secuencia">Elección en secuencia</a> • <a href="#elementos-eleccion-entre-secuencias">Elección entre secuencias</a></li>
-                    <li><b>Cardinalidad:</b> <a href="#elementos-cardinalidades">Cardinalidades</a> • <a href="#elementos-cardinalidad-grupo">Cardinalidad en grupo</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Atributos:</p>
-                <ul>
-                    <li><b>Definir:</b> <a href="#atributos-declaracion">Declaración</a> • <a href="#atributos-tipos">Tipos</a> • <a href="#atributos-valores-modificadores">Valores / Modificadores</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Entidades:</p>
-                <ul>
-                    <li><b>Tipos:</b> <a href="#entidades-predefinidas-internas">Predefinidas internas</a> • <a href="#entidades-generales-externas">Generales externas</a></li>
-                    <li><b>Paramétricas:</b> <a href="#entidades-parametricas-internas">Internas</a> • <a href="#entidades-parametricas-externas">Externas</a> • <a href="#referencias-a-entidades">Referencias</a></li>
-                </ul>
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
         </div>
-
         <!-- ......................................................... -->
         <!-- ......................................................... -->
         <h2>Fundamentos</h2>
@@ -80,7 +55,7 @@ Código por byAd12
 
         <div class="parte1">
             <div>
-                <h3 id="ejemplo">Ejemplo</h3>
+                <h3>Ejemplo</h3>
 
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT svg (rect*, circle*, path, line, polyline, polygon, ellipse)&gt;
 
@@ -105,7 +80,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="definicion">Definición</h3>
+                <h3>Definición</h3>
 
                 <p>
                     DTD (<b>Document Type Definition</b>) es un documento de texto plano que sirve para verificar la validez de la estructura del documento XML y de su contenido mediante unas reglas.
@@ -139,7 +114,7 @@ Código por byAd12
 
         <div class="parte1">
             <div>
-                <h3 id="elementos-declaracion">Elementos &gt; Declaración</h3>
+                <h3>Elementos &gt; Declaración</h3>
 
                 <p><b><span style="color: rgb(147, 147, 206) !important;">Sintaxis</span></b>:</p>
 
@@ -153,7 +128,7 @@ Código por byAd12
 
             <div>
 
-                <h3 id="elementos-opciones">Elementos &gt; Opciones</h3>
+                <h3>Elementos &gt; Opciones</h3>
 
                 <p>1. Se puede decir que el contenido de una etiqueta puede no tener nada o tener una <u>cadena de texto</u> - <span class="span_contenido" translate="no">PCDATA</span> (Parsed Character Data) pero sin contar los caracteres reservados en XML.</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT elemento (#PCDATA)&gt;</code></pre>
@@ -179,7 +154,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="elementos-eleccion-secuencia">Elementos &gt; Elección en una secuencia de elementos</h3>
+                <h3>Elementos &gt; Elección en una secuencia de elementos</h3>
 
                 <p>Se puede elegir entre una &lt;etiqueta1&gt; o una &lt;etiqueta2&gt; y que luego obligatoriamente la &lt;etiqueta3&gt; en el siguiente ejemplo:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT elemento ((etiqueta1 | etiqueta2), etiqueta3, ...)&gt;</code></pre>
@@ -188,7 +163,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="elementos-eleccion-entre-secuencias">Elementos &gt; Elección entre una secuencia de elementos</h3>
+                <h3>Elementos &gt; Elección entre una secuencia de elementos</h3>
 
                 <p>Se puede elegir una &lt;etiqueta1&gt; seguido de la &lt;etiqueta2&gt; o solo la &lt;etiqueta3&gt; en el siguiente ejemplo:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT elemento ((etiqueta1, etiqueta2) | etiqueta3, ...)&gt;</code></pre>
@@ -197,7 +172,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="elementos-cardinalidades">Elementos &gt; Cardinalidades</h3>
+                <h3>Elementos &gt; Cardinalidades</h3>
 
                 <p>Con el símbolo <span class="span_contenido" translate="no">?</span> se puede definir una cardinalidad de <span class="span_url" translate="no">0-1</span>.</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT elemento (etiqueta1?)&gt;</code></pre>
@@ -215,7 +190,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="elementos-cardinalidad-grupo">Elementos &gt; Cardinalidad en un grupo de objetos</h3>
+                <h3>Elementos &gt; Cardinalidad en un grupo de objetos</h3>
 
                 <p>En el siguiente caso se elige entre &lt;etiqueta1&gt; o &lt;etiqueta2&gt; y de la elección se puede poner ninguna o solo una vez:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT elemento ((etiqueta1 | etiqueta2)?, ...)&gt;</code></pre>
@@ -237,7 +212,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="atributos-declaracion">Atributos &gt; Declaración</h3>
+                <h3>Atributos &gt; Declaración</h3>
 
                 <p><b style="color: rgb(147, 147, 206) !important;">Sintaxis</b>:</p>
 
@@ -265,7 +240,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="atributos-tipos">Atributos &gt; Tipos</h3>
+                <h3>Atributos &gt; Tipos</h3>
 
                 <p>1. Que tenga unos valores predefinidos válidos.</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ATTLIST elemento atributo (valor1 | valor2 | ...) predefinido&gt;</code></pre>
@@ -326,7 +301,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="atributos-valores-modificadores">Atributos &gt; Valores / Modificadores</h3>
+                <h3>Atributos &gt; Valores / Modificadores</h3>
 
                 <p>En el apartado "predefinido" se puede definir que un atributo sea opcional - <span class="span_contenido" translate="no">#IMPLIED</span>:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!ATTLIST elemento atributo tipo #IMPLIED&gt;</code></pre>
@@ -359,7 +334,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="entidades-predefinidas-internas">Entidades predefinidas y generales internas</h3>
+                <h3>Entidades predefinidas y generales internas</h3>
 
                 <p>
                     Una entidad puede almacenar cualquier tipo de contenido e insertarlo en el documento XML. 
@@ -425,7 +400,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="entidades-generales-externas">Entidades generales externas</h3>
+                <h3>Entidades generales externas</h3>
 
                 <p>Una entidad <b>general externa</b> es aquella que define el valor de la entidad en otro fichero.</p>
 
@@ -470,7 +445,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="entidades-parametricas-internas">Entidades paramétricas internas</h3>
+                <h3>Entidades paramétricas internas</h3>
 
                 <p>
                     Una entidad <b>paramétrica</b> solo pueden definirse en un DTD interno pero solo se pueden usar en un documento DTD a parte del documento XML.
@@ -500,7 +475,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="referencias-a-entidades">Referencias a entidades</h3>
+                <h3>Referencias a entidades</h3>
 
                 <p>Se pueden llamar a entidades desde otras entidades como en el siguiente ejemplo:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0"?&gt;
@@ -526,7 +501,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="entidades-parametricas-externas">Entidades paramétricas externas</h3>
+                <h3>Entidades paramétricas externas</h3>
 
                 <p>Una entidad <b>paramétrica externa</b> es aquella que define el valor de la entidad en otro fichero.</p>
 

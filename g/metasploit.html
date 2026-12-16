@@ -40,16 +40,10 @@ Código por byAd12
         <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Fases de auditoría:</p>
-                <ol>
-                    <li><a href="#Escaneo_NMAP">Escaneo de Nmap</a></li>
-                    <li><a href="#Comandos_Básicos">Comandos básicos de Metasploit</a></li>
-                </ol>
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
         </div>
         <!-- ......................................................... -->
@@ -62,7 +56,7 @@ Código por byAd12
         <div class="parte1">
             <div>
 
-                <h3 id="Escaneo_NMAP">1. Escaneo de Nmap</h3>
+                <h3>1. Escaneo de Nmap</h3>
 
                 <p>Antes de ejecutar Metasploit se puede saber con Nmap los servicios y sus versiones de la máquina a atacar:</p>
                 <pre class="codigo" translate="no"><code class="bash">nmap -sV --top-ports 1000 [Máquina_a_atacar]</code></pre>
@@ -78,7 +72,7 @@ Código por byAd12
 
             <div>
 
-                <h3 id="Comandos_Básicos">2. Comandos básicos de Metasploit</h3>
+                <h3>2. Comandos básicos de Metasploit</h3>
                 
                 <p>Para iniciar una consola interactiva de Metasploit hay que ejecutar:</p>
                 <pre class="codigo" translate="no"><code class="bash">msfconsole</code></pre>

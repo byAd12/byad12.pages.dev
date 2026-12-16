@@ -37,36 +37,14 @@ Código por byAd12
         <h1>SAMBA</h1>
         <p class="Resumen_Titulo">Compartir carpetas entre Linux y Windows</p>
         <p id="Creditos_Inicio" class="Oculto">none</p>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Configuración de un servidor Linux:</p>
-                <ul>
-                    <li><a href="#Servidor_Linux_Alojar_carpeta">Como alojar una carpeta</a></li>
-                    <li><a href="#Servidor_Linux_Mas_parametros">Más parámetros para alojar una carpeta</a></li>
-                    <li><a href="#Servidor_Linux_Parametros_Global">Parámetros de la sección [global]</a></li>
-                    <li><a href="#Servidor_Linux_Monitorizacion">Monitorización</a></li>
-                    <li><a href="#Servidor_Linux_Diagnostico">Diagnóstico</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Configuración de un servidor Windows:</p>
-                <ul>
-                    <li><a href="#Servidor_Windows_Alojar_carpeta">Como alojar una carpeta</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Configuración del cliente:</p>
-                <ul>
-                    <li><a href="#Cliente_Linux_Acceder_carpeta">Acceder a una carpeta Linux o Windows desde otro Linux</a></li>
-                    <li><a href="#Cliente_Windows_Acceder_carpeta_Windows">Acceder a una carpeta de Windows desde otro Windows</a></li>
-                    <li><a href="#Cliente_Windows_Acceder_carpeta_Linux">Acceder a una carpeta de Linux desde Windows</a></li>
-                    <li><a href="#Cliente_Linux_CIFS">Montar una carpeta CIFS automáticamente en Linux</a></li>
-                    <li><a href="#Cliente_Windows_SAMBA">Montar una carpeta SAMBA automáticamente en Windows</a></li>
-                </ul>
-
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
         </div>
         <!-- ......................................................... -->
@@ -80,7 +58,7 @@ Código por byAd12
 
             <div>
 
-                <h3 id="Servidor_Linux_Alojar_carpeta">Como alojar una carpeta</h3>
+                <h3>Como alojar una carpeta</h3>
                 
                 <!-- ......................................................... -->
                 <p>1. Creación de <span style="color: rgb(147, 147, 206) !important;">carpeta</span>, <span style="color: rgb(147, 147, 206) !important;">permisos</span> y <span style="color: rgb(147, 147, 206) !important;">usuarios</span>:</p>
@@ -136,7 +114,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
 
             <div>
-                <h3 id="Servidor_Linux_Mas_parametros">Más parámetros para alojar una carpeta</h3>
+                <h3>Más parámetros para alojar una carpeta</h3>
                 
                 <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
                 <pre class="codigo" translate="no"><code class="ini">[Nombre_recurso]
@@ -317,7 +295,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
 
             <div>
-                <h3 id="Servidor_Linux_Parametros_Global">Parámetros de la sección [global]</h3>
+                <h3>Parámetros de la sección [global]</h3>
                 
                 <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
                 <pre class="codigo" translate="no"><code class="ini">[global]
@@ -418,7 +396,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
             
             <div>
-                <h3 id="Servidor_Linux_Monitorizacion">Monitorización</h3>
+                <h3>Monitorización</h3>
 
                 <p>Para monitorizar las conexiones y bloqueos a recursos compartidos de tu sistema en tiempo real se puede ejecutar el siguiente comando:</p>
                 <pre class="codigo" translate="no"><code class="bash">smbstatus</code></pre>
@@ -426,7 +404,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
 
             <div>
-                <h3 id="Servidor_Linux_Diagnostico">Diagnóstico</h3>
+                <h3>Diagnóstico</h3>
 
                 <p><u>Fallo de conectividad</u> - Es importante comprobar el estado de los siguientes servicios:</p>
                 <pre class="codigo" translate="no"><code class="bash">systemctl status samba-ad-dc</code></pre>
@@ -455,7 +433,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
         <div class="parte1">
 
             <div>
-                <h3 id="Servidor_Windows_Alojar_carpeta">Como alojar una carpeta</h3>
+                <h3>Como alojar una carpeta</h3>
                 
                 <!-- ......................................................... -->
                 <p>1. Creación de <span style="color: rgb(147, 147, 206) !important;">usuarios</span> y <span style="color: rgb(147, 147, 206) !important;">grupos</span>:</p>
@@ -502,7 +480,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
         <div class="parte1">
 
             <div>
-                <h3 id="Cliente_Linux_Acceder_carpeta">Acceder a una carpeta Linux o Windows desde otro <span>Linux</span></h3>
+                <h3>Acceder a una carpeta Linux o Windows desde otro <span>Linux</span></h3>
                 
                 <!-- ......................................................... -->
                 <p>1. Explorar los recursos compartidos del servidor que puede montar un usuario:</p>
@@ -563,7 +541,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
 
             <div>
-                <h3 id="Cliente_Windows_Acceder_carpeta_Windows">Acceder a una carpeta de Windows desde otro <span>Windows</span></h3>
+                <h3>Acceder a una carpeta de Windows desde otro <span>Windows</span></h3>
                 
                 <!-- ......................................................... -->
                 <p>1. Copiar la <span style="color: rgb(147, 147, 206) !important;">ruta de acceso de red</span> en el servidor.</p>
@@ -581,7 +559,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
 
             <div>
-                <h3 id="Cliente_Windows_Acceder_carpeta_Linux">Acceder a una carpeta de Linux desde <span>Windows</span></h3>
+                <h3>Acceder a una carpeta de Linux desde <span>Windows</span></h3>
                 
                 <!-- ......................................................... -->
                 <p>1. <b><span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con un usuario que haya sido permitido explícitamente con el comando <span class="span_contenido" translate="no">smbpasswd</span></b>.</p>
@@ -610,7 +588,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
             </div>
 
             <div>
-                <h3 id="Cliente_Linux_CIFS">Montar una carpeta CIFS automáticamente en <span>Linux</span></h3>
+                <h3>Montar una carpeta CIFS automáticamente en <span>Linux</span></h3>
 
                 <!-- ......................................................... -->
                 <p>1. Editar el fichero <span style="color: rgb(147, 147, 206) !important;">/etc/fstab</span>:</p>
@@ -677,7 +655,7 @@ chmod 700 /[Ruta_fichero_credenciales]</code></pre>
             </div>
 
             <div>
-                <h3 id="Cliente_Windows_SAMBA">Montar una carpeta SAMBA automáticamente en <span>Windows</span></h3>
+                <h3>Montar una carpeta SAMBA automáticamente en <span>Windows</span></h3>
                 
                 <!-- ......................................................... -->
                 <p>1. <span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con un usuario autorizado para acceder al recurso compartido.</p>

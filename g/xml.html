@@ -37,6 +37,19 @@ Código por byAd12
         <h1>XML</h1>
         <p class="Resumen_Titulo">Extensible Markup Language</p>
         <p id="Creditos_Inicio" class="Oculto">none</p>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Índice</h2>
+        <hr>
+        <div class="parte1 Parte1Indice">
+            <div>
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
+            </div>
+        </div>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Básico</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -96,6 +109,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Reglas</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -103,7 +117,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3>Reglas &gt; Básico</h3>
+                <h3>Lo básico de las reglas</h3>
 
                 <p>
                     <b>Solo un elemento <span style="color: rgb(147, 147, 206) !important;">raíz</span></b>: 
@@ -128,7 +142,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3>Reglas &gt; Atomicidad de los datos</h3>
+                <h3>Atomicidad de los datos</h3>
 
                 <p>Cada etiqueta de XML sirve para guardar un valor, no está pensado para agrupar varios valores en una sola etiqueta como una dirección de una casa o como el siguiente ejemplo:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;idiomas&gt;Español, Gallego&lt;/idiomas&gt;</code></pre>
@@ -141,14 +155,14 @@ Código por byAd12
             </div>
 
             <div>
-                <h3>Reglas &gt; Uso de TAG o atributo</h3>
+                <h3>Uso de TAG o atributo</h3>
 
                 <p>Se usa un <b style="color: rgb(147, 147, 206) !important;">ATRIBUTO</b> cuando el contenido no es atómico y estructurado y además es simple. <u>Ejemplos</u>: ID, DNI, tipo, unidad.</p>
                 <p>Se usa un <b style="color: rgb(147, 147, 206) !important;">TAG</b> cuando el contenido es atómico y estructurado y además se puede dividir en sub-componentes. <u>Ejemplo</u>: La dirección de una casa.</p>
             </div>
 
             <div>
-                <h3>Reglas &gt; Espacios en blanco</h3>
+                <h3>Espacios en blanco</h3>
 
                 <p>En el contenido de una etiqueta o un atributo, cuando hay más de un espacio seguido o un salto de línea, todos se omiten y solo se interpreta uno como en el siguiente caso:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;texto      atr="hello      world"&gt;Hello      World&lt;/texto&gt;</code></pre>
@@ -166,6 +180,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Declaraciones e instrucciones</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -207,11 +222,18 @@ Código por byAd12
             </div>
 
         </div>
+
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Etiquetas (TAG)</h2>
         <hr>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+
         <div class="parte1">
 
             <div>
-                <h3>TAG</h3>
+                <h3>Lo básico de las etiquetas</h3>
 
                 <p>Siempre se empieza con un <b>único</b> tag raíz, donde se engloban los diferentes tags. Puede estar anidado por varios tags (uno dentro de otro).</p>
                 
@@ -254,7 +276,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3>TAG &gt; Referencias</h3>
+                <h3>Referencias</h3>
 
                 <p>
                     Dentro del <b>contenido</b> se pueden usar referencias que sirve para poner texto adicional en el contenido de un tag.
@@ -317,7 +339,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3>TAG &gt; CDATA</h3>
+                <h3>CDATA</h3>
 
                 <p>
                     Otra manera para poder usar los caracteres (<span class="span_error" translate="no">&lt;</span>, <span class="span_error" translate="no">&gt;</span>, <span class="span_error" translate="no">&amp;</span>, <span class="span_error" translate="no">&apos;</span> y <span class="span_error" translate="no">&quot;</span> )
@@ -337,7 +359,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>TAG &gt; Atributos</h3>
+                <h3>Atributos</h3>
 
                 <p>Cumplen las mismas reglas que los TAGs en cuestión de como se puede nombrar.</p>
 
@@ -355,6 +377,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Espacio de nombres</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -362,7 +385,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
         <div class="parte1">
             
             <div>
-                <h3>Espacio de nombres &gt; Problema</h3>
+                <h3>Problema de los espacio de nombres</h3>
 
                 <p>
                     Si por ejemplo se quiere juntar 2 documentos XML en uno solo y hay 2 etiquetas raíz que tienen el mismo nombre 
@@ -396,7 +419,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>Espacio de nombres &gt; Solución</h3>
+                <h3>Solución a los espacio de nombres</h3>
 
                 <p>Para solucionar lo anterior hay que seguir los siguientes pasos:</p>
 
@@ -439,13 +462,14 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>Declaraciones</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
 
         <div class="parte1">
             <div>
-                <h3>DTD &gt; Declaración externa (local)</h3>
+                <h3>Declaración externa (local)</h3>
 
                 <p>
                     DTD (<b>Document Type Declaration</b>) es un documento de texto plano que sirve para verificar la validez de la estructura del documento XML y de su contenido mediante unas reglas.
@@ -458,7 +482,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>DTD &gt; Declaración externa (pública)</h3>
+                <h3>Declaración externa (pública)</h3>
 
                 <p>El documento DTD también puede estar alojado y ser accesible desde internet, para ello se enlaza al documento XML mediante <span class="span_contenido" translate="no">PUBLIC</span>:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;</code></pre>
@@ -468,7 +492,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>DTD &gt; Declaración interna</h3>
+                <h3>Declaración interna</h3>
 
                 <p>Se puede colocar las declaraciones dentro del mismo documento XML:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!DOCTYPE elemento_raiz [
@@ -480,7 +504,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>DTD &gt; Declaración mixta</h3>
+                <h3>Declaración mixta</h3>
 
                 <p>Se puede usar declaraciones internas y externas en el mismo <span class="span_contenido" translate="no">DOCTYPE</span>:</p>
                 <pre class="codigo" translate="no"><code class="language-xml">&lt;!DOCTYPE elemento_raiz SYSTEM "fichero.dtd" [
@@ -492,7 +516,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>DTD &gt; Guía</h3>
+                <h3>Guía completa de DTD</h3>
 
                 <p>Puedes ver como validar un documento XML usando DTD en la siguiente <a href="dtd.html">guía</a>.</p>
             </div>
@@ -501,6 +525,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
+        <h2>XSD</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -529,7 +554,7 @@ CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
             </div>
 
             <div>
-                <h3>XSD &gt; Guía</h3>
+                <h3>Guía completa de XSD</h3>
 
                 <p>Puedes ver como validar un documento XML usando XSD en la siguiente <a href="xsd.html">guía</a>.</p>
             </div>

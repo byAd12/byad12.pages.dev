@@ -40,39 +40,12 @@ Código por byAd12
         <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Básico:</p>
-                <ul>
-                    <li><a href="#Instalacion_configuracion">Instalación y configuración</a></li>
-                    <li><a href="#Fichero_configuracion">Fichero de configuración</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Configuración de reglas:</p>
-                <ul>
-                    <li><a href="#Sintaxis_basica">Sintaxis básica</a></li>
-                    <li><a href="#Policita_descarte">Política de descarte</a></li>
-                    <li>
-                        <a href="#Añadir_regla">Como añadir una regla</a>
-                        <ul>
-                            <li><a href="#Añadir_regla_Valores">Valores de un paquete</a></li>
-                            <li><a href="#Añadir_regla_Comparadores">Comparadores</a></li>
-                            <li><a href="#">...</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#Crear_definiciones">Como crear definiciones</a></li>
-                    <li><a href="#Configurar_DNAT">Como configurar DNAT</a></li>
-                    <li><a href="#Configurar_MASQUERADE">Como configurar MASQUERADE</a></li>
-                </ul>
-
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
-
         </div>
-
         <!-- ......................................................... -->
         <!-- ......................................................... -->
         <h2>Básico</h2>
@@ -83,7 +56,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="Instalacion_configuracion">Instalación y configuración</h3>
+                <h3>Instalación y configuración</h3>
 
                 <p>En el equipo que actuará como firewall se deberá actualizar e instalar el siguiente paquete:</p>
                 <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
@@ -103,7 +76,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="Fichero_configuracion">Fichero de configuración</h3>
+                <h3>Fichero de configuración</h3>
                 
                 <p>Las reglas de nftables se almacenan en un fichero <span class="span_url" translate="no">.conf</span>, normalmente en <span class="span_url" translate="no">/etc/nftables.conf</span>.</p>
                 
@@ -130,7 +103,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="Sintaxis_basica">Sintaxis básica</h3>
+                <h3>Sintaxis básica</h3>
 
                 <p>El fichero <span class="span_url" translate="no">/etc/nftables.conf</span> tiene la siguiente configuración por defecto:</p>
                 <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
@@ -176,7 +149,7 @@ table inet filter {
             </div>
 
             <div>
-                <h3 id="Policita_descarte">Política de descarte</h3>
+                <h3>Política de descarte</h3>
 
                 <p>Por defecto todas las cadenas tienen como politica aceptar todos los paquetes que reciben (<span class="span_contenido" translate="no">policy accept</span>).</p>
                 
@@ -197,7 +170,7 @@ table inet filter {
             </div>
 
             <div>
-                <h3 id="Añadir_regla">Como añadir una regla</h3>
+                <h3>Como añadir una regla</h3>
 
                 <p>Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
                 <pre class="codigo" translate="no"><code class="conf">chain CADENA {
@@ -207,7 +180,7 @@ table inet filter {
 }</code></pre>
                 <p class="Expl">Puedes ver todas las reglas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes" target="_blank">wiki.nftables.org</a>.</p>
 
-                <h4 id="Añadir_regla_Valores">Valores de un paquete:</h4>
+                <h4>Valores de un paquete:</h4>
 
                 <p>En cada regla se pueden comparar valores del paquete con otro valor y, si cumple la condición, se aceptará o denegará el paquete:</p>
 
@@ -257,7 +230,7 @@ table inet filter {
                 
                 </div>
 
-                <h4 id="Añadir_regla_Comparadores">Comparadores:</h4>
+                <h4>Comparadores:</h4>
 
                 <p>Hay distintos comparadores que permiten verificar si una condición se cumple o no:</p>
 
@@ -314,7 +287,7 @@ table inet filter {
             </div>
 
             <div>
-                <h3 id="Crear_definiciones">Como crear definiciones</h3>
+                <h3>Como crear definiciones</h3>
 
                 <p>Una definición permite asignarle un nombre a un valor como, por ejemplo, "IP_servidor" a la IP <a>172.30.1.11</a>.</p>
 
@@ -339,7 +312,7 @@ table inet filter {
             </div>
 
             <div>
-                <h3 id="Configurar_DNAT">Como configurar DNAT</h3>
+                <h3>Como configurar DNAT</h3>
 
                 <p>
                     DNAT sirve para cambiar la IP de destino del paquete. 
@@ -367,7 +340,7 @@ table inet filter {
             </div>
 
             <div>
-                <h3 id="Configurar_MASQUERADE">Como configurar MASQUERADE</h3>
+                <h3>Como configurar MASQUERADE</h3>
 
                 <p>
                     MASQUERADE sirve para cambiar la IP de origen del paquete. 

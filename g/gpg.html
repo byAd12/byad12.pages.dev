@@ -36,6 +36,19 @@ Código por byAd12
         <h1>GPG</h1>
         <p class="Resumen_Titulo">GNU Privacy Guard</p>
         <p id="Creditos_Inicio" class="Oculto">none</p>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Índice</h2>
+        <hr>
+        <div class="parte1 Parte1Indice">
+            <div>
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
+            </div>
+        </div>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Configuración inicial</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -48,6 +61,16 @@ Código por byAd12
                 <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
                 <pre class="codigo" translate="no"><code class="bash">apt-get install -y gnupg</code></pre>
             </div>
+
+        </div>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Gestión de claves</h2>
+        <hr>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        
+        <div class="parte1">
 
             <div>
                 <h3>Crear una clave pública</h3>
@@ -100,6 +123,16 @@ Código por byAd12
                 <pre class="codigo" translate="no"><code class="bash">gpg --delete-key [Nombre_clave_importada]</code></pre>
             </div>
 
+        </div>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Cifrado de ficheros</h2>
+        <hr>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        
+        <div class="parte1">
+
             <div>
                 <h3>Cifrar un fichero con una clave <span>simétrica</span></h3>
 
@@ -137,6 +170,16 @@ Código por byAd12
                     Si el fichero fue cifrado con una clave pública (<b>asimétrica</b>), GPG buscará en el sistema la clave privada correspondiente y solicitará la contraseña para utilizarla.
                 </p>
             </div>
+
+        </div>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Firmar ficheros</h2>
+        <hr>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        
+        <div class="parte1">
 
             <div>
                 <h3>Firmar un fichero</h3>

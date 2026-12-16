@@ -40,21 +40,10 @@ Código por byAd12
         <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Preparación del sistema a auditar:</p>
-                <ol>
-                    <li><a href="#LYNIS_Instalacion">Instalación</a></li>
-                    <li><a href="#LYNIS_Comprobacion">Comprobación</a></li>
-                </ol>
-
-                <p class="Indicador_Seccion_Indice">Auditorias:</p>
-                <ul>
-                    <li><a href="#LYNIS_Auditar_sistema_local">Como auditar el sistema local</a></li>
-                </ul>
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
         </div>
         <!-- ......................................................... -->
@@ -67,7 +56,7 @@ Código por byAd12
         <div class="parte1">
             <div>
 
-                <h3 id="LYNIS_Instalacion">Instalación</h3>
+                <h3>Instalación</h3>
 
                 <p>En el equipo donde se vaya a realizar el análisis hay que ejecutar los siguientes pasos.</p>
 
@@ -91,7 +80,7 @@ Signed-By: /usr/share/keyrings/cisofy-software-public.gpg</code></pre>
 
             <div>
                 
-                <h3 id="LYNIS_Comprobacion">Comprobación</h3>
+                <h3>Comprobación</h3>
 
                 <p>Para comprobar que la instalación se realizó correctamente se puede ejecutar el siguiente comando para ver la versión del paquete <span class="span_contenido" translate="no">lynis</span>:</p>
                 <pre class="codigo" translate="no"><code class="bash">lynis --version</code></pre>
@@ -111,7 +100,7 @@ Signed-By: /usr/share/keyrings/cisofy-software-public.gpg</code></pre>
 
             <div>
                 
-                <h3 id="LYNIS_Auditar_sistema_local">Como auditar el sistema local</h3>
+                <h3>Como auditar el sistema local</h3>
 
                 <p>El comando mínimo de auditoria es el siguiente:</p>
                 <pre class="codigo" translate="no"><code class="bash">lynis audit system (Otros_parámetros)</code></pre>

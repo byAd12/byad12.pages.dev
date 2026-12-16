@@ -42,54 +42,12 @@ Código por byAd12
         <!-- ......................................................... -->
         <h2>Índice</h2>
         <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
         <div class="parte1 Parte1Indice">
             <div>
-
-                <p class="Indicador_Seccion_Indice">Imágenes:</p>
-                <ul>
-                    <li><a href="#IMG_Gestion">Gestionar imágenes</a></li>
-                    <li><a href="#IMG_Contenedor">Crear una imagen a partir de un contenedor</a></li>
-                    <li><a href="#IMG_Dockerfile">Crear una imagen a partir de un Dockerfile</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Cliente Docker CLI:</p>
-                <ul>
-                    <li><a href="#CLIENTE_Informacion">Información de la aplicación</a></li>
-                    <li><a href="#CLIENTE_Registros">Ver registros</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Contenedores:</p>
-                <ul>
-                    <li><a href="#CONTENEDOR_Creacion_por_Imagen">Crear un contenedor a partir de una imagen</a></li>
-                    <li><a href="#CONTENEDOR_Lista">Listar contenedores</a></li>
-                    <li><a href="#CONTENEDOR_Gestion">Gestionar la ejecución de un contenedor</a></li>
-                    <li><a href="#CONTENEDOR_Eliminacion">Eliminar un contenedor</a></li>
-                    <li><a href="#CONTENEDOR_Copiar_Ficheros">Copiar ficheros entre el host y el contenedor</a></li>
-                    <li><a href="#CONTENEDOR_Abrir_Terminal">Abrir una terminal en un contenedor iniciado</a></li>
-                    <li><a href="#CONTENEDOR_Volumen">Volúmenes</a></li>
-                    <li><a href="#CONTENEDOR_Redes">Gestión de redes</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Docker Compose:</p>
-                <ul>
-                    <li><a href="#COMPOSE_Gestion">Como gestionar contenedores de Docker Compose</a></li>
-                    <li><a href="#COMPOSE_Fichero">Sintaxis de un fichero de Docker Compose</a></li>
-                </ul>
-
-                <p class="Indicador_Seccion_Indice">Ejemplos:</p>
-                <ul>
-                    <li><a href="#EJEMPLO_HTTPD">Contenedor "httpd"</a></li>
-                    <li><a href="#EJEMPLO_Heimdall">Contenedor "heimdall"</a></li>
-                    <li><a href="#EJEMPLO_Wordpress">Contenedor "wordpress"</a> (soon™)</li>
-                </ul>
-
+                <script src="../resources/index.js"></script>
+                <nav id="indice-auto"></nav>
             </div>
-
         </div>
-
         <!-- ......................................................... -->
         <!-- ......................................................... -->
         <h2>Imágenes</h2>
@@ -99,7 +57,7 @@ Código por byAd12
 
         <div class="parte1">
             <div>
-                <h3 id="IMG_Gestion">Gestionar imágenes</h3>
+                <h3>Gestionar imágenes</h3>
 
                 <p>Descargar una imagen desde el repositorio <a href="https://hub.docker.com/" target="_blank">hub.docker.com</a> sin necesidad de autenticarse:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker pull [Imagen]:(Versión)</code></pre>
@@ -121,7 +79,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="IMG_Contenedor">Crear una imagen a partir de un docker</h3>
+                <h3>Crear una imagen a partir de un docker</h3>
 
                 <p>Primero hay que crear una cuenta gratuita en <a href="https://app.docker.com/signup" target="_blank">hub.docker.com</a> para poder subir públicamente las imágenes que se vayan a crear.</p>
                 
@@ -146,7 +104,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="IMG_Dockerfile">Crear una imagen a partir de un Dockerfile</h3>
+                <h3>Crear una imagen a partir de un Dockerfile</h3>
 
                 <p>Primero hay que crear un fichero llamado <span class="span_url" translate="no">Dockerfile</span> en cualquier ruta del sistema.</p>
 
@@ -259,7 +217,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="CLIENTE_Informacion">Información de la aplicación</h3>
+                <h3>Información de la aplicación</h3>
                 
                 <p>Ver la versión del cliente de Docker:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker --version</code></pre>
@@ -273,7 +231,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CLIENTE_Informacion">Ver registros</h3>
+                <h3>Ver registros</h3>
                 
                 <p>Ver todos los eventos de los contenedores:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker events</code></pre>
@@ -300,7 +258,7 @@ Código por byAd12
 
         <div class="parte1">
             <div>
-                <h3 id="CONTENEDOR_Creacion_por_Imagen">Crear un contenedor a partir de una imagen</h3>
+                <h3>Crear un contenedor a partir de una imagen</h3>
 
                 <p>
                     El comando <span class="span_contenido" translate="no">docker run</span> crea un contenedor nuevo a partir de una imagen.
@@ -496,7 +454,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CONTENEDOR_Lista">Listar contenedores</h3>
+                <h3>Listar contenedores</h3>
 
                 <p>Para ver los contenedores en ejecución:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker ps</code></pre>
@@ -509,7 +467,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CONTENEDOR_Gestion">Gestionar la ejecución de un contenedor</h3>
+                <h3>Gestionar la ejecución de un contenedor</h3>
 
                 <p>Iniciar un contenedor:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker start [Nombre/ID_Contenedor]</code></pre>
@@ -532,7 +490,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CONTENEDOR_Eliminacion">Eliminar un contenedor</h3>
+                <h3>Eliminar un contenedor</h3>
 
                 <p>Para eliminar un contenedor primero se debe detener manualmente:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker stop [Nombre/ID_Contenedor]</code></pre>
@@ -544,7 +502,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CONTENEDOR_Copiar_Ficheros">Copiar ficheros entre el host y el contenedor</h3>
+                <h3>Copiar ficheros entre el host y el contenedor</h3>
                 
                 <p>Cómo copiar ficheros internos del contenedor al host:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker cp [Nombre/ID_Contenedor]:[Ruta_en_contenedor] [Ruta_en_sistema_local]</code></pre>
@@ -568,7 +526,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CONTENEDOR_Abrir_Terminal">Abrir una terminal en un contenedor iniciado</h3>
+                <h3>Abrir una terminal en un contenedor iniciado</h3>
 
                 <p>En una terminal se debe ejecutar el siguiente comando para iniciar una sesión de terminal en un contenedor existente e iniciado:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker exec -it [Nombre/ID_Contenedor] /bin/[bash|sh]</code></pre>
@@ -583,7 +541,7 @@ Código por byAd12
             </div>
             
             <div>
-                <h3 id="CONTENEDOR_Volumen">Volúmenes</h3>
+                <h3>Volúmenes</h3>
 
                 <p>Un volumen permite que los datos de una ruta en el contenedor permanezcan almacenados en el host incluso después de que el contenedor haya sido eliminado.</p>
 
@@ -614,7 +572,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="CONTENEDOR_Redes">Gestión de redes</h3>
+                <h3>Gestión de redes</h3>
 
                 <p>Comando para ver las redes y de qué tipos son para cada contenedor:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker network ls</code></pre>
@@ -673,7 +631,7 @@ Código por byAd12
         <div class="parte1">
 
             <div>
-                <h3 id="COMPOSE_Gestion">Como gestionar contenedores de Docker Compose</h3>
+                <h3>Como gestionar contenedores de Docker Compose</h3>
 
                 <p>Como crear un contenedor con Docker Compose:</p>
                 <ol>
@@ -692,7 +650,7 @@ Código por byAd12
             </div>
 
             <div>
-                <h3 id="COMPOSE_Fichero">Sintaxis de un fichero de Docker Compose</h3>
+                <h3>Sintaxis de un fichero de Docker Compose</h3>
 
                 <p>Para definir uno o varios contenedores se utiliza la siguiente sintaxis dentro de un fichero <span class="span_url" translate="no">.yml</span>:</p>
                 <pre class="codigo" translate="no"><code class="yml">services:
@@ -810,7 +768,7 @@ volumes:
 
         <div class="parte1">
             <div>
-                <h3 id="EJEMPLO_HTTPD">Contenedor "<span>httpd</span>"</h3>
+                <h3>Contenedor "<span>httpd</span>"</h3>
 
                 <p>Añadir un volumen a un contenedor con httpd y crear una página HTML:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker volume create volumen_httpd_prueba</code></pre>
@@ -822,7 +780,7 @@ volumes:
             </div>
             
             <div>
-                <h3 id="EJEMPLO_Heimdall">Contenedor "<span>heimdall</span>"</h3>
+                <h3>Contenedor "<span>heimdall</span>"</h3>
 
                 <p>Sirve para organizar aplicaciones web en un solo lugar:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker run --name heimdall -e PUID=1000 -e PGID=1000 -e TZ=america/new_york -p 9998:80 -p 9997:443 -v /home/usuario/Descargas/docker_adr:/config --restart unless-stopped linuxserver/heimdall</code></pre>
@@ -832,7 +790,7 @@ volumes:
 
             <!--
             <div>
-                <h3 id="EJEMPLO_Wordpress">Contenedor para "<span>wordpress</span>"</h3>
+                <h3>Contenedor para "<span>wordpress</span>"</h3>
 
                 <p>Es un CMS para crear páginas web:</p>
                 <pre class="codigo" translate="no"><code class="yml">services:
