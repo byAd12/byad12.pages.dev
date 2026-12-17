@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let listaH3Actual = null;
 
   encabezados.forEach((encabezado, index) => {
-    const texto = encabezado.textContent.trim();
+    let texto = encabezado.textContent.trim();
 
     if (texto.toLowerCase() === "índice" || texto.toLowerCase() === "indice") {
       return;
@@ -27,6 +27,10 @@ document.addEventListener("DOMContentLoaded", () => {
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/(^-|-$)/g, "") || `seccion-${index}`;
+    }
+
+    if (encabezado.tagName === "H4") {
+      texto = texto.replace(/:+\s*$/, "");
     }
 
     const item = document.createElement("li");

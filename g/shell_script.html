@@ -42,7 +42,7 @@ Código por byAd12
         <hr>
         <div class="parte1 Parte1Indice">
             <div>
-                <script src="../resources/index.js"></script>
+                <script src="../resources/guides_automatic_index.js"></script>
                 <nav id="indice-auto"></nav>
             </div>
         </div>
@@ -539,6 +539,13 @@ echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
                     </table>
                 </div>
             
+                <p>Si se utilizan <a href="#argumentos">argumentos</a> se debería verificar si se pasa el número correcto de parámetros antes de ejecutar comandos como, por ejemplo:</p>
+                <pre class="codigo" translate="no"><code class="bash">if [[ $# -eq 2 ]]; then
+    echo "Parámetros correctos"
+else
+    echo "Se pasaron $# parámetros. Se requiere pasar exactamente 2 parámetros."
+fi</code></pre>
+            
             </div>
 
             <div>
@@ -576,6 +583,9 @@ echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
                         </tr>
                     </table>
                 </div>
+
+                <p>Para leer un fichero con un script es importante que se verifique si existe (<span class="span_contenido" translate="no">-e</span>) y si tiene permisos de lectura (<span class="span_contenido" translate="no">-r</span>).</p>
+
             </div>
 
         </div>

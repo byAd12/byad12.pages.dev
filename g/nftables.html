@@ -42,7 +42,7 @@ Código por byAd12
         <hr>
         <div class="parte1 Parte1Indice">
             <div>
-                <script src="../resources/index.js"></script>
+                <script src="../resources/guides_automatic_index.js"></script>
                 <nav id="indice-auto"></nav>
             </div>
         </div>
@@ -95,7 +95,7 @@ Código por byAd12
 
         <!-- ......................................................... -->
         <!-- ......................................................... -->
-        <h2>Configuración de reglas</h2>
+        <h2>Sintaxis del fichero de configuración</h2>
         <hr>
         <!-- ......................................................... -->
         <!-- ......................................................... -->
@@ -124,17 +124,13 @@ table inet filter {
 
                 <p>La línea con <span class="span_contenido" translate="no">flush ruleset</span> indica que se debe eliminar todas las reglas del firewall en memoria.</p>
 
-                <p>Aquí se definen 3 cadenas:</p>
-                <ul>
-                    <li><span class="span_contenido" translate="no">input</span> - Procesa los paquetes que tienen como destino el propio sistema local.</li>
-                    <li><span class="span_contenido" translate="no">forward</span> - Gestiona los paquetes que atraviesan el equipo sin tenerlo como destino final.</li>
-                    <li><span class="span_contenido" translate="no">output</span> - Filtra o modifica los paquetes generados localmente antes de tomar la decisión final de salida.</li>
-                </ul>
-                <p class="Expl">Adicionalmente hay otras 2 cadenas:</p>
-                <ul>
-                    <li><span class="span_contenido" translate="no">prerouting</span> - Evalúa el paquete justo al entrar por la interfaz de red (DNAT y redirección de puertos).</li>
-                    <li><span class="span_contenido" translate="no">postrouting</span> - Actúa justo antes de que el paquete salga por la interfaz de red (SNAT y MASQUERADE).</li>
-                </ul>
+                <p>
+                    Aquí se definen 3 cadenas:
+                    <a href="#reglas-tipicas-para-la-cadena-input">input</a>, <a href="#reglas-tipicas-para-la-cadena-forward">forward</a> y <a href="#reglas-tipicas-para-la-cadena-output">output</a>.
+                    Adicionalmente hay otras 2 cadenas: 
+                    <a href="#reglas-tipicas-para-la-cadena-prerouting">prerouting</a> y <a href="#reglas-tipicas-para-la-cadena-postrouting">postrouting</a>
+                    (cada enlace explica reglas típicas de cada cadena).
+                </p>
                 <p class="Expl">Puedes ver un esquema del flujo de paquetes entre las cadenas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks" target="_blank">wiki.nftables.org</a>.</p>
 
                 <p>Cada cadena tiene varias configuraciones por defecto:</p>
@@ -309,15 +305,71 @@ table inet filter {
                 <p>Para llamar a una definición hay que poner el símbolo <span class="span_contenido" translate="no">$</span> antes del nombre asignado a la definición como, por ejemplo, en esta regla DNAT (<span class="span_contenido" translate="no">prerouting</span>):</p>
                 <pre class="codigo" translate="no"><code class="conf">iifname $if_internet ip daddr $ip_servicios tcp dport $puerto_http log prefix "NAT WWW" dnat to $servidor_web:80</code></pre>
 
+                <p>Para verificar que las definiciones funcionan correctamente hay que ejecutar este comando tras recargar la configuración del servicio, que devolverá la configuración aplicada sin el nombre de las definiciones:</p>
+                <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
+
             </div>
 
             <div>
-                <h3>Como configurar DNAT</h3>
+                <h3>Como separar la configuración en varios ficheros</h3>
 
                 <p>
-                    DNAT sirve para cambiar la IP de destino del paquete. 
-                    Para configurarlo, se debe añadir una nueva cadena <span class="span_contenido" translate="no">prerouting</span> y dentro configurar la siguiente regla:
+                    Puedes separar cualquier parte de la configuración (siempre manteniendo la lógica y formato) del fichero principal 
+                    <span class="span_url" translate="no">/etc/nftables.conf</span> en otros ficheros con extensión <span class="span_url" translate="no">.conf</span> 
+                    y luego incluir todos estos ficheros con <span class="span_contenido" translate="no">include</span> seguido de la ruta del fichero a incluir entre comillas
+                    en <span class="span_url" translate="no">/etc/nftables.conf</span>.
                 </p>
+
+                <p>
+                    Las definiciones (<span class="span_contenido" translate="no">define</span>) pueden situarse en cualquier fichero y ser utilizadas en otros ficheros
+                    ya que <span class="span_contenido" translate="no">include</span> unifica todos los ficheros en uno solo.
+                </p>
+
+                <h4>Ejemplo de una configuración segmentada:</h4>
+                <p>Fichero <span class="span_url" translate="no">/etc/nftables.conf</span>:</p>
+                <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
+
+flush ruleset
+
+include "/etc/nf-define.conf"
+
+table inet filter {
+    include "/etc/nf-prerouting.conf"
+}</code></pre>
+                <p>Fichero <span class="span_url" translate="no">/etc/nf-prerouting.conf</span>:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain prerouting {
+    type nat hook prerouting priority dstnat;
+    # ...
+}</code></pre>
+                <p>Fichero <span class="span_url" translate="no">/etc/nf-define.conf</span>:</p>
+                <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION_1 = VALOR
+define NOMBRE_DEFINICION_2 = VALOR
+# ...</code></pre>
+
+            </div>
+
+        </div>
+
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        <h2>Configuración de reglas específicas</h2>
+        <hr>
+        <!-- ......................................................... -->
+        <!-- ......................................................... -->
+        
+        <div class="parte1">
+
+            <div>
+                <h3>Reglas típicas para la cadena PREROUTING</h3>
+
+
+                <p>
+                    En la cadena <span class="span_contenido" translate="no">prerouting</span> se suele configurar DNAT, que permite cambiar la dirección IP de destino de los paquetes
+                    que lleguen a un determinado puerto del firewall.
+                </p>
+                <p>Se suele configurar una IP secundaria con Netplan en el Firewall para poder segmentar correctamente varias reglas de DNAT.</p>
+
+                <h4>Formato de una regla DNAT:</h4>
                 <pre class="codigo" translate="no"><code class="conf">table inet filter {
     # (las otras cadenas)
     chain prerouting { 
@@ -326,10 +378,8 @@ table inet filter {
         iifname INTERFAZ_ORIGEN ip daddr IP_DESTINO tcp dport PUERTO_DESTINO dnat to NUEVA_IP:PUERTO_DESTINO
     }
 }</code></pre>
-                <p class="Expl">Esta regla define que todo lo que llegue al puerto indicado del firewall se cambiará la IP de destino por la nueva IP especificada.</p>
-                <p class="Expl">Se suele configurar una IP secundaria con Netplan en el Firewall para poder segmentar correctamente varias reglas de DNAT.</p>
 
-                <h4>Ejemplos de DNAT:</h4>
+                <h4>Ejemplos de reglas DNAT:</h4>
 
                 <p>El cliente accede a <a>192.168.202.43:80</a> y el Firewall cambia esta IP de destino por <a>172.30.1.11:80</a>:</p>
                 <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 80 log prefix "NAT WWW" dnat to 172.30.1.11:80</code></pre>
@@ -337,15 +387,18 @@ table inet filter {
                 <p>El cliente solicita un recurso DNS a <a>192.168.202.43:53</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:53</a>:</p>
                 <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 udp dport 53 log prefix "NAT DNS" dnat to 172.30.1.12:53</code></pre>
 
+                
             </div>
 
             <div>
-                <h3>Como configurar MASQUERADE</h3>
+                <h3>Reglas típicas para la cadena POSTROUTING</h3>
 
                 <p>
-                    MASQUERADE sirve para cambiar la IP de origen del paquete. 
-                    Para configurarlo, se debe añadir una nueva cadena <span class="span_contenido" translate="no">postrouting</span> y dentro configurar la siguiente regla:
+                    En la cadena <span class="span_contenido" translate="no">postrouting</span> se suele configurar MASQUERADE, que permite cambiar la IP de origen de los paquete
+                    que lleguen a un determinado puerto del firewall.
                 </p>
+
+                <h4>Formato de una regla MASQUERADE:</h4>
                 <pre class="codigo" translate="no"><code class="conf">table inet filter {
     # (las otras cadenas)
     chain postrouting {
@@ -353,8 +406,99 @@ table inet filter {
         oif "INTERFAZ_DESTINO" masquerade
     }
 }</code></pre>
-                <p class="Expl">Esta regla define que todo lo que vaya a salir por la interfaz especificada se le cambiará la IP de origen por la IP que tenga el Firewall en esa interfaz.</p>
+                
+            </div>
 
+            <div>
+                <h3>Reglas típicas para la cadena INPUT</h3>
+
+                <p>
+                    En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar
+                </p>
+                <pre class="codigo" translate="no"><code class="conf"></code></pre>
+                
+            </div>
+
+            <div>
+                <h3>Reglas típicas para la cadena FORWARD</h3>
+
+                <p>
+                    En la cadena <span class="span_contenido" translate="no">forward</span> se configuran las reglas para los paquetes que atraviesan el firewall sin ser
+                    el propio firewall el destino final.
+                </p>
+
+                <p>La política de <span class="span_contenido" translate="no">forward</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain forward {
+    type filter hook forward priority filter; policy drop;
+    # El resto de reglas aquí
+}</code></pre>
+
+                <h4>Permitir tráfico relacionado y DNAT:</h4>
+                <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
+                <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
+
+                <p>Si se configuró <a href="#formato-de-una-regla-dnat">DNAT</a>, se debería permitir estos paquetes para que lleguen a su destino:</p>
+                <pre class="codigo" translate="no"><code class="conf">ct status dnat accept</code></pre>
+
+                <h4>Evitar el IP Spoofing:</h4>
+                <p>
+                    Para evitar el spoofing de direcciones IPs que no pertenecen a una red específica, habria que denegar todos los paquetes que lleguen a una interfaz
+                    específica y que <u>no</u> tengan una IP de origen dentro de una dirección de red específica:
+                </p>
+                <pre class="codigo" translate="no"><code class="conf">iif NOMBRE_INTERFAZ ip saddr != DIRECCIÓN_RED log prefix "Spoofing en NOMBRE_INTERFAZ" drop</code></pre>
+
+                <h4>Permitir consultas de los clientes a un servidor DNS interno:</h4>
+                <p>Con las siguientes 2 reglas se permite que los clientes puedan realizar consultas DNS con TCP y UDP al servidor DNS (puerto 53):</p>
+                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
+iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
+                <p class="Expl">Si se configuró <span class="span_contenido" translate="no">ct state established,related accept</span> se permitirá que el servidor responda a cada consulta.</p>
+                <p class="Expl">
+                    Ten en cuenta que no solo los clientes deben de poder resolver las consultas.
+                    Ciertos servidores también deben ser capaz de resolver con DNS.
+                </p>
+
+                <p>El problema es que con solo esas 2 reglas, el servidor DNS podrá resolver consultas de zonas en las que está autorizado.</p>
+                <p>
+                    Si intenta resolver una consulta con un reenviador DNS no podrá a no ser que se añada las siguientes reglas, 
+                    que permiten el tráfico de ese servidor DNS interno a cualquier otro servidor DNS, siempre y cuando se utilice el puerto 53:
+                </p>
+                <pre class="codigo" translate="no"><code class="conf">ip saddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
+ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
+
+                <h4>Permitir consultas de los clientes a servidores HTTP/S de internet:</h4>
+                <p>Con la siguiente regla se permite que los clientes puedan realizar solicitudes HTTP y HTTPS a cualquier servidor interno y externo:</p>
+                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES tcp dport { 80, 443 } ct state new accept</code></pre>
+                <p class="Expl">Puedes añadir a la lista más puertos donde se alojen páginas web, como el 8080, 8000, etc.</p>
+
+                <h4>Permitir conexiones FTP:</h4>
+                <p>Con la siguiente regla se permite que los clientes puedan realizar una conexión FTP a un servidor FTP específico:</p>
+                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_FTP tcp dport 21 ct state new accept</code></pre>
+                <p class="Expl">Elimina <span class="span_contenido" translate="no">ip daddr IP_SERVIDOR_FTP</span> para que se permita conexiones FTP a cualquier servidor interno y externo.</p>
+                <p>El puerto 21 permite crear la conexión sin problema, pero para la transmisión de datos se necesita crear otra conexión (servidor → cliente).</p>
+                <p>
+                    Para permitir esa segunda conexión necesaria hay que añadir una nueva tabla <span class="span_contenido" translate="no">ftp_helper</span> fuera de la tabla <span class="span_contenido" translate="no">filter</span>.
+                    Esta tabla utiliza un helper que es capaz de detectar conexiones FTP relacionadas y permitirlas:
+                </p>
+                <pre class="codigo" translate="no"><code class="conf">table inet ftp_helper {
+    ct helper conexion-ftp {
+        type "ftp" protocol tcp
+    }
+    chain prerouting {
+        type filter hook prerouting priority raw; policy accept;
+        tcp dport 21 ct helper set "conexion-ftp"
+    }
+}</code></pre>
+
+            </div>
+
+            <div>
+                <h3>Reglas típicas para la cadena OUTPUT</h3>
+
+                <p>
+                    En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar
+                </p>
+                <pre class="codigo" translate="no"><code class="conf"></code></pre>
+                
             </div>
 
         </div>

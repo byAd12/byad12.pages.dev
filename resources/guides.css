@@ -45,8 +45,8 @@ p, td:not(:has(> pre)), li{line-height: 1.7em;}
 p, li{color: #d0d0d0 !important;}
 p.Expl b, p.Expl2 b, span.Expl, td b, li b{color: #adbac7;}
 .Parte1Indice b{color: #d0d0d0;}
-.Parte1Indice li{margin: 2px 0;}
-.Parte1Indice li ul{margin: 0 0 6px 0;}
+.Parte1Indice li{margin: 0 0 7px 0;}
+.Parte1Indice li ul{margin: 7px 0 0 0;}
 p.soontm{font-size: 50px; text-align: center;}
 
 *::selection{background-color: rgba(94, 124, 226, 0.4); color: #e0e0e0;}
