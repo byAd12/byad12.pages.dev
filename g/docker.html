@@ -97,7 +97,7 @@ Código por byAd12
                 <pre class="codigo" translate="no"><code class="bash">docker push [Nombre_usuario]/[Nombre_nueva_imagen]</code></pre>
 
                 <p>
-                    <u>Nota</u>: Hay que tener en cuenta que los datos deberían almacenarse en <a href="#CONTENEDOR_Volumen">volúmenes</a> y no en el propio docker →
+                    <u>Nota</u>: Hay que tener en cuenta que los datos deberían almacenarse en <a href="#volumenes">volúmenes</a> y no en el propio docker →
                     el docker debería ser lo más ligero posible, permitiendo así actualizar o migrar la versión de un contenedor sin necesidad de copiar los datos de nuevo.
                 </p>
 
@@ -181,7 +181,7 @@ Código por byAd12
                         <tr>
                             <td><pre translate="no"><code class="bash">VOLUME [Ruta_contenedor]</code></pre></td>
                             <td>
-                                Crea un nuevo <a href="#CONTENEDOR_Volumen">volumen</a> en la ruta del contenedor definida.
+                                Crea un nuevo <a href="#volumenes">volumen</a> en la ruta del contenedor definida.
                             </td>
                         </tr>
 
@@ -384,7 +384,7 @@ Código por byAd12
                             <td>
                                 Se especifica en que tipo de red estará el contenedor.
                                 Por defecto el contenedor estará en la red <span class="span_contenido" translate="no">bridge</span>.
-                                <a href="#CONTENEDOR_Redes">Ver información sobre las redes</a>.
+                                <a href="#gestion-de-redes">Ver información sobre las redes</a>.
                             </td>
                         </tr>
 
@@ -441,7 +441,7 @@ Código por byAd12
                                 Con <span class="span_contenido" translate="no">(bash|sh)</span> se sobrescribe la tarea por defecto para forzar la apertura de una consola interactiva <span class="span_contenido" translate="no">bash</span> o <span class="span_contenido" translate="no">sh</span>.
                                 <br>
                                 <br>
-                                Para abrir la terminal en un contenedor que ya se está ejecutando, mire la sección "<a href="#terminal-docker-iniciado">Abrir una terminal en un contenedor iniciado</a>".
+                                Para abrir la terminal en un contenedor que ya se está ejecutando, mire la sección "<a href="#abrir-una-terminal-en-un-contenedor-iniciado">Abrir una terminal en un contenedor iniciado</a>".
                             </td>
                         </tr>
 
@@ -635,7 +635,7 @@ Código por byAd12
 
                 <p>Como crear un contenedor con Docker Compose:</p>
                 <ol>
-                    <li>Hay que crear un fichero <span class="span_url" translate="no">.yml</span> (<a href="#COMPOSE_Fichero">guía para definir este fichero</a>).</li>
+                    <li>Hay que crear un fichero <span class="span_url" translate="no">.yml</span> (<a href="#sintaxis-de-un-fichero-de-docker-compose">guía para definir este fichero</a>).</li>
                     <li>Con el comando <span class="span_contenido" translate="no">docker compose</span> hay que indicar que se quiere crear e iniciar los contenedores con <span class="span_contenido" translate="no">up</span>, además de indicar la ruta del fichero <span class="span_url" translate="no">.yml</span> con <span class="span_contenido" translate="no">-f</span>:</li>
                 </ol>
                 <pre class="codigo" translate="no"><code class="bash">docker compose -f [Ruta del fichero].yml up</code></pre>

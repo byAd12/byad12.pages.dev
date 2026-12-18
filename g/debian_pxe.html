@@ -449,7 +449,7 @@ d-i partman/choose_partition select finish
 d-i partman/confirm boolean true
 d-i partman/confirm_nooverwrite boolean true</code></pre>
                 <p class="Expl">
-                    En la sección de "<a href="#Crear_Particiones_Manualmente">Fichero de respuestas: crear particiones manualmente</a>" 
+                    En la sección de "<a href="#fichero-de-respuestas-crear-particiones-manualmente">Fichero de respuestas: crear particiones manualmente</a>" 
                     se explica detalladamente como crear cada partición necesaria gestionando manualmente su espacio en disco.
                 </p>
 
@@ -583,7 +583,7 @@ tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
                         </tr>
                         <tr>
                             <td><pre translate="no"><code class="xml">preseed/url=tftp://[IP_servidor_TFTP]/[Fichero_Respuestas].cfg</code></pre></td>
-                            <td>Indica la ruta al servidor TFTP donde se encuentra el <a href="#Fichero_Respuestas">fichero de respuestas</a>.</td>
+                            <td>Indica la ruta al servidor TFTP donde se encuentra el <a href="#4-crear-el-fichero-de-respuestas">fichero de respuestas</a>.</td>
                         </tr>
                         
                     </table>
@@ -689,7 +689,7 @@ tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
                     <li><span class="span_contenido" translate="no">systemctl</span> → Se indica que se debe habilitar el servicio de NFS para que arranque cuando se inicie el sistema.</li>
                 </ol>
 
-                <p class="Expl">En la sección de "<a href="#Ejecutar_Comandos_Adicionales">ejecución de comandos adicionales</a>" se puede ver la explicación sobre "Target".</p>
+                <p class="Expl">En la sección de "<a href="#fichero-de-respuestas-ejecucion-de-comandos-adicionales">ejecución de comandos adicionales</a>" se puede ver la explicación sobre "Target".</p>
 
             </div>
 
@@ -717,7 +717,7 @@ tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
                     
                 </ol>
 
-                <p class="Expl">En la sección de "<a href="#Ejecutar_Comandos_Adicionales">Fichero de respuestas: ejecución de comandos adicionales</a>" se puede ver la explicación sobre <span class="span_contenido" translate="no">Target</span>.</p>
+                <p class="Expl">En la sección de "<a href="#fichero-de-respuestas-ejecucion-de-comandos-adicionales">Fichero de respuestas: ejecución de comandos adicionales</a>" se puede ver la explicación sobre <span class="span_contenido" translate="no">Target</span>.</p>
 
                 <br>
                 <p>3. Una vez instalado el sistema se puede comprobar con el siguiente comando si se ha montado correctamente:</p>
