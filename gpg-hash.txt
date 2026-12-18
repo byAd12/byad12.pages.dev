@@ -1,5 +1,5 @@
 Generated with: https://aili-ss.pages.dev
-File URL: "https://byad12.pages.dev/key.txt"
+File URL: "https://byad12.pages.dev/gpg.txt"
 
 MD5 
 52d27afff698b0350e036794173be34f

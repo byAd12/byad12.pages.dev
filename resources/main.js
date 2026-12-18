@@ -47,7 +47,7 @@ function anadir_texto_gpg() {
     ::-webkit-scrollbar-thumb{background-color: gray; background-clip: padding-box; border-radius: 20px; border: 4px solid transparent;}
     ::-webkit-scrollbar-thumb:hover{background-color: gray; border: 2px solid transparent;}
 </style>`;
-    fetch('../key.txt')
+    fetch('../gpg.txt')
     .then(r => r.text())
     .then(texto => {
         const obj = document.getElementById('visor-clave-gpg');

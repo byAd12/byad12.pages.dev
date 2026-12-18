@@ -73,7 +73,6 @@ p#Creditos_Final a:hover{color: #7b92de;}
 
 .parte1 div h3{text-align: left; text-decoration: underline; font-size: 25px; text-underline-offset: 10px; line-height: 40px; font-weight: normal;}
 .parte1 div h3{color: #7b92de; line-height: 40px; font-weight: 500; text-decoration: underline; text-underline-offset: 10px;}
-.parte1 div h3 span.span_url_espaciado{margin-left: 10px; text-decoration: none; display: inline-block;}
 .parte1 div h3.IndiceH2{text-decoration: none; margin: 15px 0 !important; color: #d0d0d0; padding: 15px 0 0 0;}
 .parte1 div h3 span{color: white;}
 
@@ -198,14 +197,13 @@ div.Expl2 table{margin-left: 30px !important; width: calc(100% - 60px) !importan
 /* =================================================== */
 /* Span para resaltar contenido */
 
-span.span_contenido, span.span_url, span.span_error, span.span_url_espaciado{border-radius: 4px; user-select: all; cursor: copy; padding: 3px 6px 3px 6px; background-color: rgba(255, 255, 255, 0.03); transition: all 0.2s;}
+span.span_contenido, span.span_url, span.span_error{border-radius: 4px; user-select: all; cursor: copy; padding: 3px 6px 3px 6px; background-color: rgba(255, 255, 255, 0.03); transition: all 0.2s;}
 
 span.span_contenido{color: #7b92de;}
 span.span_url{color: #2ecc71;}
-span.span_url_espaciado{color: #2ecc71; padding: 3px 12px 3px 12px !important;}
 span.span_error{color: #e74c3c;}
 
-span.span_contenido::selection, span.span_url::selection, span.span_url_espaciado::selection, span.span_error::selection{color: #d0d0d0; background-color: transparent;}
+span.span_contenido::selection, span.span_url::selection, span.span_error::selection{color: #d0d0d0; background-color: transparent;}
 
 /* =================================================== */
 /* @Media */
@@ -307,7 +305,7 @@ div.SingleImagenGlobal img:hover{filter: invert(1);}
     .codigo{margin-left: 0 !important; width: 100% !important;}
 
     /* TÍTULOS */
-    span.span_contenido, span.span_url, span.span_error, span.span_url_espaciado{border: .3px solid rgba(192, 192, 192, 0.5);}
+    span.span_contenido, span.span_url, span.span_error{border: .3px solid rgba(192, 192, 192, 0.5);}
 }
 
 /* =================================================== */

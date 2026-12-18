@@ -478,7 +478,7 @@
                                 <p>Cifrado de la información</p>
                             </div>
                             <p class="Parrafo_Compartido">
-                                Si es importante, puedes cifrar el mensaje usando mi clave pública (<a href="key.txt">key.txt</a>) con <a href="g/gpg.html">GPG</a>.
+                                Si es importante, puedes cifrar el mensaje usando mi clave pública (<a href="gpg.txt">gpg.txt</a>) con <a href="g/gpg.html">GPG</a>.
                                 Recuerda incluir tu clave pública para recibir una respuesta cifrada.
                             </p>
                         </div>
@@ -487,7 +487,7 @@
                                 <p>Integridad y verificación</p>
                             </div>
                             <p class="Parrafo_Compartido">
-                                Puedes comprobar la integridad del fichero de la clave pública con los distintos hashes disponibles en el fichero <a href="key-hash.txt">key-hash.txt</a>.
+                                Puedes comprobar la integridad del fichero de la clave pública con los distintos hashes disponibles en el fichero <a href="gpg-hash.txt">gpg-hash.txt</a>.
                             </p>
                         </div>
                     </div>
@@ -506,18 +506,20 @@
                 <div class="Footer_Encabezado">
                     <h3 translate="no">by<span>Ad</span>12</h3>
                     <p translate="no"><span class="copyright">© 2023 - 2026</span></p>
-                    <p class="Footer_Encabezado_Widgets"> <span id="widget-contador"></span> </p>
-                    <p class="Footer_Encabezado_Widgets"> <span class="gtranslate_wrapper" id="Traductor"></span> </p>
+                    <div class="Footer_Encabezado_Widgets"> 
+                        <span class="gtranslate_wrapper" id="Traductor"></span> 
+                        <span id="widget-contador"></span>
+                    </div>
                 </div>
 
                 <!-- ENLACES -->
                 <div class="Footer_Enlaces">
+                    <p>Enlaces</p>
                     <ul>
                         <li><a href="https://github.com/byAd12/byad12.pages.dev" target="_blank">Código fuente</a></li>
                         <li><a href="privacy.html">Política de privacidad</a></li>
                         <li><a href="index.html#contact">Información de contacto</a></li>
                     </ul>
-                    
                 </div>
             </div>
         </footer>
@@ -525,7 +527,7 @@
 <script>
 if (window.location.hostname !== '127.0.0.1' && window.location.hostname !== 'localhost') {
     const img = document.createElement('img');
-    img.src = "https://hitscounter.dev/api/hit?url=https%3A%2F%2Fbyad12.pages.dev%2F&label=VISITAS&icon=github&color=%237cfb2d&message=&style=flat-square&tz=UTC";
+    img.src = "https://hitscounter.dev/api/hit?url=https%3A%2F%2Fbyad12.pages.dev%2F&label=VISITAS&icon=github&color=%237cfb2d&message=&style=social&tz=UTC";
     img.alt = "API contador de visitas";
     document.getElementById('widget-contador').appendChild(img);
 } else {

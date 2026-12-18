@@ -308,16 +308,19 @@ section .Div_Contenido h2:not(.Seccion_Inicial h2){width: 100%; text-align: left
 /* ========================================================= */
 /* FOOTER */
 
-footer .Div_Contenido{display: flex; flex-direction: column; gap: 20px; text-align: center; color: white; position: relative;}
+footer .Div_Contenido{display: flex; flex-direction: row; justify-content: space-between; gap: 20px; text-align: center; color: white; position: relative;}
 footer .Div_Contenido::before{content: ""; position: absolute; top: 0; left: 00px; right: 00px; height: 1px; background-color: #7cfb2d;}
 
-footer .Div_Contenido .Footer_Encabezado{text-align: center; display: flex; flex-direction: column; gap: 10px;}
+footer .Div_Contenido .Footer_Encabezado{text-align: left; display: flex; flex-direction: column; gap: 10px;}
 footer .Div_Contenido .Footer_Encabezado h3{font-size: 30px; color: white; font-family: "Smoch"; user-select: text;}
 footer .Div_Contenido .Footer_Encabezado h3 span{color: #7cfb2d; font-family: "Smoch";}
-footer .Div_Contenido .Footer_Encabezado p span.copyright{user-select: text;}
-footer .Div_Contenido .Footer_Encabezado .Footer_Encabezado_Widgets{display: flex; gap: 5px; align-items: center; justify-content: center;}
+footer .Div_Contenido .Footer_Encabezado p span.copyright{user-select: text; font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;}
+footer .Div_Contenido .Footer_Encabezado .Footer_Encabezado_Widgets{display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 5px; margin-top: 10px;}
+footer .Div_Contenido .Footer_Encabezado .Footer_Encabezado_Widgets #widget-contador span{color: rgb(233, 108, 108); font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;}
+footer .Div_Contenido .Footer_Encabezado .Footer_Encabezado_Widgets #widget-contador img{display: flex; justify-content: center; align-items: center;}
 
-footer .Div_Contenido .Footer_Enlaces ul{list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px;}
+footer .Div_Contenido .Footer_Enlaces p{margin-bottom: 20px; font-weight: bold; user-select: text;}
+footer .Div_Contenido .Footer_Enlaces ul{list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px;}
 footer .Div_Contenido .Footer_Enlaces ul li a{color: white;} 
 footer .Div_Contenido .Footer_Enlaces ul li a.actual{color: #7cfb2d;} 
 footer .Div_Contenido .Footer_Enlaces ul li a:hover, .a13 a:hover{text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #7cfb2d;}
@@ -376,6 +379,11 @@ footer .Div_Contenido .Footer_Enlaces ul li a:hover, .a13 a:hover{text-decoratio
   .Seccion_Contacto .Flex_Contacto div.Izquierda, .Seccion_Contacto .Flex_Contacto div.Derecha{width: 100%;}
   .Seccion_Contacto .Flex_Contacto div.Izquierda object{margin: 0 auto; height: 300px;}
   .Seccion_Contacto .Flex_Contacto p.Parrafo_Compartido, .Seccion_Contacto .Flex_Contacto div.objectDIV{width: 100%;}
+
+  /* FOOTER */
+  footer .Div_Contenido, footer .Footer_Encabezado_Widgets{flex-direction: column !important;}
+  footer .Div_Contenido .Footer_Encabezado{text-align: center;}
+  footer .Footer_Encabezado_Widgets{gap: 15px !important;}
 }
 
 @media screen and (max-width: 768px){
