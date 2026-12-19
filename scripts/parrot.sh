@@ -2,6 +2,8 @@
 
 # -- byad12.pages.dev/parrot.sh
 
+# Oculto temporalmente
+
 ##############################################################
 # ACTUALIZAR E INSTALAR PAQUETES
 ##############################################################
