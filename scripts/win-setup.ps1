@@ -53,6 +53,7 @@ $ProgramasWinget = @(
     "Microsoft.WingetCreate" # Para actualizar el manifest de AILI-SS en winget
     "clsid2.mpc-hc"
     "jurplel.qView"
+    "ShareX.ShareX"
 )
 
 foreach ($Programa in $ProgramasWinget) {
