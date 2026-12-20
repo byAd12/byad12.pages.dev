@@ -5,31 +5,6 @@
 # -- Ejecución: powershell -ExecutionPolicy Bypass -File .\win-setup.ps1
 
 ##############################################################
-# ELIMINAR PROGRAMAS PREINSTALADOS
-##############################################################
-Write-Host "Eliminando OneDrive..."
-taskkill /f /im OneDrive.exe
-if (Test-Path "$env:SystemRoot\SysWOW64\OneDriveSetup.exe") { & "$env:SystemRoot\SysWOW64\OneDriveSetup.exe" /uninstall /allusers }
-
-$ProgramasEliminar = @(
-    "Microsoft.BingNews"
-    "Microsoft.BingWeather"
-    "Microsoft.GetHelp"
-    "Microsoft.Getstarted"
-    "Microsoft.MicrosoftSolitaireCollection"
-    "Microsoft.WindowsFeedbackHub"
-    "Microsoft.ZuneVideo"
-    "Clipchamp.Clipchamp"
-    "MSTeams"
-)
-
-foreach ($Programa in $ProgramasEliminar) {
-    Write-Host "Quitando $Programa..." -ForegroundColor Yellow
-    Get-AppxPackage -Name $Programa -AllUsers | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
-    Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -like "*$Programa*" } | ForEach-Object { Remove-AppxProvisionedPackage -Online -PackageName $_.PackageName -ErrorAction SilentlyContinue }
-}
-
-##############################################################
 # INSTALAR INSTALADORES DESDE GITHUB
 ##############################################################
 $carpetaDescargas = Join-Path ([Environment]::GetFolderPath("UserProfile")) "Downloads"
