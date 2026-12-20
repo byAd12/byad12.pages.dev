@@ -51,6 +51,8 @@ $ProgramasWinget = @(
     "Discord.Discord"
     "AILI-SS-Team.AILI-SS"
     "Microsoft.WingetCreate" # Para actualizar el manifest de AILI-SS en winget
+    "clsid2.mpc-hc"
+    "jurplel.qView"
 )
 
 foreach ($Programa in $ProgramasWinget) {
