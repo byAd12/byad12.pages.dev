@@ -9,7 +9,7 @@
 ##############################################################
 Write-Host "Eliminando OneDrive..."
 taskkill /f /im OneDrive.exe
-OneDriveSetup.exe /uninstall /allusers
+if (Test-Path "$env:SystemRoot\SysWOW64\OneDriveSetup.exe") { & "$env:SystemRoot\SysWOW64\OneDriveSetup.exe" /uninstall /allusers }
 
 $ProgramasEliminar = @(
     "Microsoft.BingNews"
@@ -20,7 +20,7 @@ $ProgramasEliminar = @(
     "Microsoft.WindowsFeedbackHub"
     "Microsoft.ZuneVideo"
     "Clipchamp.Clipchamp"
-    "MicrosoftTeams"
+    "MSTeams"
 )
 
 foreach ($Programa in $ProgramasEliminar) {
@@ -75,6 +75,7 @@ $ProgramasWinget = @(
     "ApacheFriends.Xampp"
     "Discord.Discord"
     "AILI-SS-Team.AILI-SS"
+    "Microsoft.WingetCreate" # Para actualizar el manifest de AILI-SS en winget
 )
 
 foreach ($Programa in $ProgramasWinget) {
@@ -83,7 +84,29 @@ foreach ($Programa in $ProgramasWinget) {
 }
 
 ##############################################################
-# INSTALAR CARACTERÍSTICAS NECESARIAS
+# REFRESCAR VARIABLES DE ENTORNO
 ##############################################################
-Write-Host "Instalando wingetcreate..."
-winget install wingetcreate # Para crear el manifiesto de AILI-SS en winget
+Write-Host "Refrescando las variables de entorno..."
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+
+##############################################################
+# CREACIÓN DE CARPETAS
+##############################################################
+Write-Host "Creando carpetas..."
+New-Item -Path "$env:USERPROFILE\GitHub" -ItemType Directory -Force
+New-Item -Path "$env:USERPROFILE\Backup" -ItemType Directory -Force
+
+##############################################################
+# CLONAR REPOSITORIOS
+##############################################################
+$RepositoriosGitHub = @(
+    "byAd12/byad12.pages.dev"
+    "byAd12/AILI-SS"
+    "Chemahosting/www.chemahosting.eu"
+)
+
+Set-Location "$env:USERPROFILE\GitHub"
+foreach ($Repositorio in $RepositoriosGitHub) {
+    Write-Host "Clonando con GIT el repositorio $Repositorio..."
+    git clone "https://github.com/$Repositorio"
+}
