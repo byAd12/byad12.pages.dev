@@ -56,6 +56,39 @@ Código por byAd12
         <div class="parte1">
 
             <div>
+                <h3>Requisitos previos</h3>
+
+                <p>En el equipo que actuará como firewall se deberá tener un hostname único y un registro en <span class="span_url" translate="no">/etc/hosts</span> que apunte de <span class="span_url" translate="no">127.0.0.1</span> a su propio hostname.</p>
+
+                <p>También debe tener una IP estática, que se puede configurar en el fichero <span class="span_url" translate="no">/etc/netplan/00-installer-config.yml</span>.</p>
+                <p class="Expl">El siguiente ejemplo de configuración implica 2 interfaces de red, donde <span class="span_contenido" translate="no">enp0s3</span> está conectado a internet y <span class="span_contenido" translate="no">enp0s4</span> estña conectado a una red interna:</p>
+                <pre class="codigo" translate="no"><code class="yml">network:
+  ethernets:
+    enp0s3:
+      addresses:
+        - IP_ESTÁTICA/MÁSCARA_CIDR
+      routes:
+        - to: default
+          via: IP_GATEWAY
+      nameservers:
+        addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2, ...]
+    enp0s4:
+      addresses:
+        - IP_ESTÁTICA/MÁSCARA_CIDR
+  version: 2</code></pre>
+                <p class="Expl">Puedes configurar una segunda IP en una interfaz con una nueva línea:</p>
+                <pre class="codigo" translate="no"><code class="yml">      addresses:
+        - IP_ESTÁTICA_1/MÁSCARA_CIDR
+        - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
+                <p class="Expl">Para aplicar la configuración del fichero hay que ejecutar el siguiente comando:</p>
+                <pre class="codigo" translate="no"><code class="bash">netplay apply</code></pre>
+
+                <p class="Expl">Para verificar que se configuró correctamente hay que mirar la configuración de cada interfaz:</p>
+                <pre class="codigo" translate="no"><code class="bash">ip a show dev INTERFAZ</code></pre>
+
+            </div>
+
+            <div>
                 <h3>Instalación y configuración</h3>
 
                 <p>En el equipo que actuará como firewall se deberá actualizar e instalar el siguiente paquete:</p>
@@ -325,6 +358,11 @@ table inet filter {
                     ya que <span class="span_contenido" translate="no">include</span> unifica todos los ficheros en uno solo.
                 </p>
 
+                <h4>Automatizar una copia de seguridad:</h4>
+                <p>Si se indica a cada fichero un nombre común como <span class="span_url" translate="no">nf-XXX.conf</span>, será mas fácil realizar copias de seguridad de las reglas.</p>
+                <p>El siguiente conjunto de comandos permite realizar una copia de seguridad de todos los archivos .conf de nftables con solo indicar la ruta donde se desea guardar la copia de seguridad:</p>
+                <pre class="codigo" translate="no"><code class="bash">ruta_nf="/backup/nftables"; mkdir -p $ruta_nf && echo -e "ELIMINANDO FICHEROS ANTIGUOS...\n" && rm nf* >/dev/null 2>&1; echo "OBTENIENDO LOS FICHEROS CON SCP:" && scp fw03-root:/etc/nf-* $ruta_nf && scp fw03-root:/etc/nftables.conf $ruta_nf && echo -e "\nVERIFICACIÓN:" && ls -l $ruta_nf</code></pre>
+
                 <h4>Ejemplo de una configuración segmentada:</h4>
                 <p>Fichero <span class="span_url" translate="no">/etc/nftables.conf</span>:</p>
                 <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
@@ -387,7 +425,19 @@ define NOMBRE_DEFINICION_2 = VALOR
                 <p>El cliente solicita un recurso DNS a <a>192.168.202.43:53</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:53</a>:</p>
                 <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 udp dport 53 log prefix "NAT DNS" dnat to 172.30.1.12:53</code></pre>
 
+                <p>El cliente solicita una conexión SSH a <a>192.168.202.43:44444</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:22</a>:</p>
+                <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 44444 log prefix "NAT SSH a DNS" dnat to 172.30.1.12:22</code></pre>
                 
+                <h4>Qué ocurre al escanear el Firewall con Nmap:</h4>
+
+                <p>Un escaneo de Nmap contra el firewall devolverá:</p>
+                <ul>
+                    <li>Los puertos del equipo que estén expuestos por alguna regla del firewall en la cadena <span class="span_contenido" translate="no">input</span>.</li>
+                    <li>Los puertos de reglas DNAT en la cadena <span class="span_contenido" translate="no">prerouting</span>, que devolverán el servicio y la versión de los puertos a los que apuntan estas reglas.</li>
+                </ul>
+                <pre class="codigo" translate="no"><code class="bash">nmap -Pn 192.168.202.43</code></pre>
+
+
             </div>
 
             <div>
@@ -413,9 +463,29 @@ define NOMBRE_DEFINICION_2 = VALOR
                 <h3>Reglas típicas para la cadena INPUT</h3>
 
                 <p>
-                    En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar
+                    En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar reglas para filtrar los paquetes que salen del propio equipo del firewall.
                 </p>
-                <pre class="codigo" translate="no"><code class="conf"></code></pre>
+
+                <p>La política de <span class="span_contenido" translate="no">input</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain input {
+    type filter hook input priority filter; policy drop;
+    # El resto de reglas aquí
+}</code></pre>
+
+                <h4>Permitir tráfico relacionado:</h4>
+                <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
+                <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
+
+                <h4>Permitir sesiones SSH al propio firewall:</h4>
+                <p>
+                    Para poder configurar el firewall de forma remota con SSH hay que crear una regla lo más específica posible que solo permita acceder 
+                    al puerto 22/TCP, filtrando la interfaz de origen y la IP del equipo autorizado:
+                </p>
+                <pre class="codigo" translate="no"><code class="conf">iifname NOMBRE_INTERFAZ ip saddr IP_PERMITIDA tcp dport 22 ct state new accept</code></pre>
+
+                <h4>Permitir tráfico de loopback:</h4>
+                <p>Es importante permitir el tráfico interno (loopback) del propio firewall, para no bloquear comunicaciones entre programas:</p>
+                <pre class="codigo" translate="no"><code class="conf">iifname "lo" accept</code></pre>
                 
             </div>
 
@@ -446,6 +516,7 @@ define NOMBRE_DEFINICION_2 = VALOR
                     específica y que <u>no</u> tengan una IP de origen dentro de una dirección de red específica:
                 </p>
                 <pre class="codigo" translate="no"><code class="conf">iif NOMBRE_INTERFAZ ip saddr != DIRECCIÓN_RED log prefix "Spoofing en NOMBRE_INTERFAZ" drop</code></pre>
+                <p class="Expl">Si configuras reglas para evitar el IP spoofing en cada interfaz, no hará falta verificar en cada regla si la IP es del rango correcto con <span class="span_contenido" translate="no">ip saddr DIRECCIÓN_RED</span>.</p>
 
                 <h4>Permitir consultas de los clientes a un servidor DNS interno:</h4>
                 <p>Con las siguientes 2 reglas se permite que los clientes puedan realizar consultas DNS con TCP y UDP al servidor DNS (puerto 53):</p>
@@ -465,10 +536,19 @@ iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept<
                 <pre class="codigo" translate="no"><code class="conf">ip saddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
 ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
 
-                <h4>Permitir consultas de los clientes a servidores HTTP/S de internet:</h4>
+                <h4>Permitir consultas de los clientes a servidores HTTP/S:</h4>
                 <p>Con la siguiente regla se permite que los clientes puedan realizar solicitudes HTTP y HTTPS a cualquier servidor interno y externo:</p>
                 <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES tcp dport { 80, 443 } ct state new accept</code></pre>
-                <p class="Expl">Puedes añadir a la lista más puertos donde se alojen páginas web, como el 8080, 8000, etc.</p>
+                <p class="Expl">
+                    Puedes añadir a la lista más puertos donde se alojen páginas web, como el 8080, 8000, etc.
+                    Por seguridad, no se suele incluir HTTP (80).
+                </p>
+
+                <p>Aunque se permita el acceso a todas las páginas HTTP/S, puede ser últil añadir una regla que cuente las visitas de los clientes a un sitio web (<span class="span_contenido" translate="no">counter</span>):</p>
+                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_WEB tcp dport { 80, 443 } ct state new log prefix "Acceso a las web X" counter accept</code></pre>
+                <p class="Expl">Con el siguiente comando podrás ver la cantidad de paquetes (visitas) que se aceptaron con esa regla y los bytes procesados (se reinicia al recargar el servicio):</p>
+                <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
+                <p class="Expl">Ten en cuenta que solo contará la primera solicitud de una conexión si antes de esta regla está configurado <span class="span_contenido" translate="no">ct state established,related accept</span>.</p>
 
                 <h4>Permitir conexiones FTP:</h4>
                 <p>Con la siguiente regla se permite que los clientes puedan realizar una conexión FTP a un servidor FTP específico:</p>
@@ -495,9 +575,31 @@ ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
                 <h3>Reglas típicas para la cadena OUTPUT</h3>
 
                 <p>
-                    En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar
+                    En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar reglas para filtrar los paquetes que lleguen al propio equipo del firewall.
                 </p>
-                <pre class="codigo" translate="no"><code class="conf"></code></pre>
+
+                <p>La política de <span class="span_contenido" translate="no">output</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
+                <pre class="codigo" translate="no"><code class="conf">chain output {
+    type filter hook output priority filter; policy drop;
+    # El resto de reglas aquí
+}</code></pre>
+
+                <h4>Permitir tráfico relacionado:</h4>
+                <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
+                <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
+                <p class="Expl">Si se <a href="#permitir-sesiones-ssh-al-propio-firewall">configuró en input las sesiones SSH</a>, esta regla también permitirá el tráfico relacionado de esa sesión SSH.</p>
+
+                <h4>Permitir tráfico de loopback:</h4>
+                <p>Es importante permitir el tráfico interno (loopback) del propio firewall, para no bloquear comunicaciones entre programas:</p>
+                <pre class="codigo" translate="no"><code class="conf">oifname "lo" accept</code></pre>
+
+                <h4>Permitir consultas DNS:</h4>
+                <p>Para que el firewall pueda resolver dominios con DNS hay que permitir el tráfico al puerto 53/UDP:</p>
+                <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
+
+                <h4>Permitir consultas HTTP/S:</h4>
+                <p>Para que el firewall pueda utilizar el comando APT habría que permitir el tráfico al puerto 80/TCP y 443/TCP:</p>
+                <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
                 
             </div>
 

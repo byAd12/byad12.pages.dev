@@ -45,11 +45,16 @@ p, td:not(:has(> pre)), li{line-height: 1.7em;}
 p, li{color: #d0d0d0 !important;}
 p.Expl b, p.Expl2 b, span.Expl, td b, li b{color: #adbac7;}
 .Parte1Indice b{color: #d0d0d0;}
-.Parte1Indice li{margin: 0 0 7px 0;}
-.Parte1Indice li ul{margin: 7px 0 0 0;}
+.Parte1Indice li{margin: 7px 0 0 0;}
+.Parte1Indice li ul li ul li a{color: #9fabcf !important;}
+.Parte1Indice li ul li ul li a:hover{color: #7cfb2d !important;}
 p.soontm{font-size: 50px; text-align: center;}
 
 *::selection{background-color: rgba(94, 124, 226, 0.4); color: #e0e0e0;}
+
+.Parte1Indice nav#indice-auto > ul{column-count: 2; column-gap: 2.5rem; padding-left: 1rem;}
+.Parte1Indice nav#indice-auto > ul > li{break-inside: avoid; margin-bottom: 0.75rem;}
+.Parte1Indice nav#indice-auto ul ul{padding-left: 1rem; margin-top: 0.25rem;}
 
 /* =================================================== */
 /* Títulos - Estilos generales */
@@ -192,6 +197,9 @@ div.Expl2 table{margin-left: 30px !important; width: calc(100% - 60px) !importan
 
 @media screen and (max-width: 1040px){
     .parte1 div:not(.BotonPersonalizadoDIV, .SingleImagenGlobal, .parte1 div div, .PaginaIndice div){padding-left: 0 !important; padding-right: 0 !important; width: 100% !important; margin: 0 !important;}
+
+    /* ÍNDICE */
+    .Parte1Indice nav#indice-auto > ul{column-count: 1;}
 }
 
 /* =================================================== */
@@ -270,6 +278,10 @@ div.SingleImagenGlobal img:hover{filter: invert(1);}
 @media print{
     /* PDF */
     @page{margin: 0.50in 0.22in !important;}
+
+    /* ÍNDICE */
+    .Parte1Indice nav#indice-auto > ul{column-count: 1; padding-left: 0;}
+    .Parte1Indice nav#indice-auto > ul > li{break-inside: auto;}
 
     /* BÁSICO */
     .menu_bar{display: none;}
