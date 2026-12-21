@@ -78,16 +78,17 @@ while true; do
             "${Ne}6${Bl} | Contenedores LXC" \
             " | " \
         " | ${Az}SERVICIOS ${Bl}" \
-        " | ===========" \
+        " | ============" \
             "${Ne}7${Bl} | Cloudflared" \
             "${Ne}8${Bl} | Docker" \
             "${Ne}9${Bl} | NFS" \
             "${Ne}10${Bl} | Python" \
+            "${Ne}11${Bl} | Pterodactyl" \
             " | " \
         " | ${Az}VPN ${Bl}" \
         " | =======" \
-            "${Ne}11${Bl} | Netbird" \
-            "${Ne}12${Bl} | OpenVPN" \
+            "${Ne}12${Bl} | Netbird" \
+            "${Ne}13${Bl} | OpenVPN" \
             " | " \
         " | ${Az}MENÚ ${Bl}" \
         " | ======" \
@@ -993,9 +994,462 @@ EOF
         ;;
 
     ##############################################################
-    # VPN - NETBIRD
+    # SERVICIOS - PTERODACTYL
     ##############################################################
     11)
+        clear
+
+        printf "%b\n" \
+            " | ${Az}PTERODACTYL - OPCIONES ${Bl}" \
+            " | ===================================================" \
+                "${Ne}1${Bl} | Configurar la BD del panel y Redis" \
+                "${Ne}2${Bl} | Configurar el panel web" \
+                "${Ne}3${Bl} | Añadir el nombre del nodo en el panel web" \
+                "${Ne}4${Bl} | Realizar una copia de segirudad de la BD del panel" \
+                | column --table --separator '|' --keep-empty-lines
+        echo ""
+        read -p "Opción: ${Am}" var_sec
+        echo -e "${Bl}"
+
+        case $var_sec in
+
+        ##############################################################
+        # SERVICIOS - PTERODACTYL - CONFIGURAR LA BD DEL PANEL Y REDIS 
+        ##############################################################
+        1)
+            clear
+
+            echo -e "${Am}Requisitos:${Bl}"
+            echo -e "${Am_}  1.  Debes tener un fichero que contenga la copia exacta de la base de datos del panel antigua.${Bl}"
+            echo -e "${Am_}  2.  El sistema de la base de datos debe estar en la VPN.${Bl}"
+            echo -e ""
+            read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
+            echo -e ""
+
+            read -p 'Contraseña para el usuario pterodactyl: ' passwd_pterodactyl; [[ -z "${passwd_pterodactyl// /}" || "${passwd_pterodactyl}" == "exit" ]] && continue
+            read -p 'Contraseña para la BBDD de Redis: ' passwd_redis; [[ -z "${passwd_redis// /}" || "${passwd_redis}" == "exit" ]] && continue
+            read -p 'Dirección IP de la base de datos en la VPN: ' ip_bd_vpn; [[ -z "${ip_bd_vpn// /}" || "${ip_bd_vpn}" == "exit" ]] && continue
+            read -p 'Ruta absoluta al fichero de mariadb dump: ' ruta_fichero_dump; [[ -z "${ruta_fichero_dump// /}" || "${ruta_fichero_dump}" == "exit" ]] && continue
+
+            echo -e "\n${Az}Realizando las verificaciones necesarias...${Bl}"
+            if [[ ! -f "${ruta_fichero_dump}" ]]; then
+                echo -e "${Ro}Error: ${Ro_}El fichero no existe.${Bl}\n"
+                read -p "Pulse ENTER para reiniciar el programa:"
+                continue
+            fi
+
+            # DEPENDENCIAS
+
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt update
+            
+            echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}', '${Bl}mariadb-client${Az}' y '${Bl}redis-server${Az}'...${Bl}"
+            apt install -y mariadb-server mariadb-client redis-server
+
+            # MARIADB
+
+            echo -e "\n${Az}Creando al base de datos '${Bl}panel${Az}'...${Bl}"
+            mariadb -e "CREATE DATABASE panel CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+
+            echo -e "\n${Az}Creando el usuario '${Bl}pterodactyl${Az}'...${Bl}"
+            mariadb -e "CREATE USER 'pterodactyl'@'%' IDENTIFIED BY '$passwd_pterodactyl';"
+
+            echo -e "\n${Az}Asignando todos los permisos al usuario '${Bl}pterodactyl${Az}' en '${Bl}panel${Az}'...${Bl}"
+            mariadb -e "GRANT ALL PRIVILEGES ON panel.* TO 'pterodactyl'@'%';"
+
+            echo -e "\n${Az}Recargando los privilegios de mariadb...${Bl}"
+            mariadb -e "FLUSH PRIVILEGES;"
+
+            echo -e "\n${Az}Importando la base de datos...${Bl}"
+            mariadb --single-transaction panel < $ruta_fichero_dump
+
+            echo -e "\n${Az}Verificación de que la base de datos se importó:${Bl}"
+            mariadb -e "SHOW TABLES FROM panel;"
+
+            echo -e "\n${Az}Modificando la dirección IP de escucha en la base de datos...${Bl}"
+            sudo sed -i -E "s|^([[:space:]]*)#?[[:space:]]*bind-address[[:space:]]*=.*|\1bind-address = ${ip_bd_vpn}|" "/etc/mysql/mariadb.conf.d/50-server.cnf"
+
+            echo -e "\n${Az}Reiniciando el servicio '${Bl}mariadb${Az}'...${Bl}"
+            systemctl restart mariadb
+
+            # REDIS
+
+            echo -e "\n${Az}Asignando la IP de escucha en '${Bl}redis-server${Az}'...${Bl}"
+            sed -i -E "s|^[[:space:]]*#?[[:space:]]*bind[[:space:]]+127\.0\.0\.1[[:space:]]+-::1([[:space:]]|$)|bind 127.0.0.1 ${ip_bd_vpn} -::1\1|" "/etc/redis/redis.conf"
+
+            echo -e "\n${Az}Configurando la contraseña en '${Bl}redis-server${Az}'...${Bl}"
+            sed -i -E "s|^[[:space:]]*#?[[:space:]]*requirepass.*|requirepass ${passwd_redis}|" "/etc/redis/redis.conf"
+
+            echo -e "\n${Az}Recargando el servicio '${Bl}redis-server${Az}'...${Bl}"
+            systemctl restart redis-server
+
+            echo -e "\n${Az}Verificación de que '${Bl}redis-server${Az}' escucha en el puerto '${Bl}6379${Az}':${Bl}"
+            ss -tlnp | grep 6379
+
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PTERODACTYL - CONFIGURAR EL PANEL WEB 
+        ##############################################################
+        2)
+            clear
+
+            echo -e "${Am}Requisitos:${Bl}"
+            echo -e "${Am_}  1.  El panel web debe estar en la VPN.${Bl}"
+            echo -e ""
+            read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
+            echo -e ""
+
+            read -p 'Versión del panel a instalar (github.com/pterodactyl/panel/releases): ' version_panel; [[ -z "${version_panel// /}" || "${version_panel}" == "exit" ]] && continue
+            read -p 'Dirección IP de la base de datos: ' ip_bd_vpn; [[ -z "${ip_bd_vpn// /}" || "${ip_bd_vpn}" == "exit" ]] && continue
+            read -rp "APP_KEY: " APP_KEY; [[ -z "${APP_KEY// /}" || "${APP_KEY}" == "exit" ]] && continue
+            read -rp "APP_URL: " APP_URL; [[ -z "${APP_URL// /}" || "${APP_URL}" == "exit" ]] && continue
+            read -rp "DB_HOST: " DB_HOST; [[ -z "${DB_HOST// /}" || "${DB_HOST}" == "exit" ]] && continue
+            read -rp "DB_PASSWORD: " DB_PASSWORD; [[ -z "${DB_PASSWORD// /}" || "${DB_PASSWORD}" == "exit" ]] && continue
+
+            # DEPENDENCIAS
+
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt update
+
+            echo -e "\n${Az}Instalando las dependencias necesarias...${Bl}"
+            apt -y install curl ca-certificates gnupg2 lsb-release cron
+            
+            echo -e "\n${Az}Añadiendo repositorios en el sistema...${Bl}"
+            echo "deb https://packages.sury.org/php/ $(lsb_release -sc) main" | tee /etc/apt/sources.list.d/sury-php.list
+            curl -fsSL https://packages.sury.org/php/apt.gpg | gpg --dearmor -o /etc/apt/trusted.gpg.d/sury-keyring.gpg
+
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt update
+
+            echo -e "\n${Az}Instalando '${Bl}php${Az}', '${Bl}tar${Az}', '${Bl}unzip${Az}', '${Bl}curl${Az}' y '${Bl}nginx${Az}'...${Bl}"
+            apt -y install php8.4 php8.4-{common,cli,gd,mysql,mbstring,bcmath,xml,fpm,curl,zip,intl} tar unzip curl nginx
+
+            # COMPOSER
+
+            echo -e "\n${Az}Instalando '${Bl}composer${Az}'...${Bl}"
+            curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+            # CREAR CARPETAS Y PANEL
+
+            echo -e "\n${Az}Creando la carpeta '${Bl}/var/www/pterodactyl${Az}'...${Bl}"
+            mkdir -p /var/www/pterodactyl
+            cd /var/www/pterodactyl
+
+            echo -e "\n${Az}Descargando el panel en versión '${Bl}${version_panel}${Az}'...${Bl}"
+            curl -Lo panel.tar.gz "https://github.com/pterodactyl/panel/releases/download/${version_panel}/panel.tar.gz"
+
+            echo -e "\n${Az}Descomprimiendo el panel...${Bl}"
+            tar -xzvf panel.tar.gz
+
+            # COMPOSER
+
+            echo -e "\n${Az}Instalando '${Bl}composer${Az}'...${Bl}"
+            COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader
+
+            # .ENV
+
+            echo -e "\n${Az}Copiando el fichero '${Bl}.env${Az}'...${Bl}"
+            cp .env.example .env
+
+            echo -e "\n${Az}Configurando el fichero '${Bl}.env${Az}'...${Bl}"
+            set_env_var() {
+                local key="$1"
+                local value="$2"
+                local escaped_value
+
+                escaped_value="$(printf '%s' "$value" | sed -e 's/[&~]/\\&/g')"
+
+                if grep -Eq "^[[:space:]]*#?[[:space:]]*${key}=" "/var/www/pterodactyl/.env"; then
+                    sed -i -E "s~^[[:space:]]*#?[[:space:]]*${key}=.*~${key}=${escaped_value}~" "/var/www/pterodactyl/.env"
+                else
+                    printf '%s=%s\n' "$key" "$value" >> "/var/www/pterodactyl/.env"
+                fi
+            }
+            set_env_var "APP_KEY" "$APP_KEY"
+            set_env_var "APP_URL" "$APP_URL"
+            set_env_var "DB_HOST" "$DB_HOST"
+            set_env_var "DB_PASSWORD" "$DB_PASSWORD"
+
+            echo -e "\n${Az}Verificación de la configuración del fichero '${Bl}.env${Az}':${Bl}"
+            grep -E '^(APP_KEY|APP_URL|DB_HOST|DB_DATABASE)=' .env
+
+            # CONFIGURAR ARTISAN
+
+            echo -e "\n${Az}Iniciando el script de configuración de '${Bl}artisan${Az}'. Porfavor, configure lo siguiente:${Bl}"
+            echo -e "\n${Az}  -  '${Bl}EMAIL${Az}' = '${Bl}admin@chemahosting.eu${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}URL${Az}' = '${Bl}https://panel.chemahosting.eu${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Application Timezone${Az}' = '${Bl}Europe/Madrid${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Cache Driver${Az}' = '${Bl}redis${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Session Driver${Az}' = '${Bl}redis${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Queue Driver${Az}' = '${Bl}redis${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Enable UI based settings editor?${Az}' = '${Bl}yes${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Enable sending anonymous telemetry data?${Az}' = '${Bl}no${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Redis Host${Az}' = '${Bl}${ip_bd_vpn}${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Redis Password${Az}' = '${Bl}(la contraseña de la base de datos redis)${Az}'.${Bl}"
+            echo -e "\n${Az}  -  '${Bl}Redis Port${Az}' = '${Bl}6379${Az}'.${Bl}"
+            php artisan p:environment:setup
+
+            echo -e "\n${Az}Recargando la configuración de '${Bl}artisan${Az}'...${Bl}"
+            echo -e "\n${Az}  -  Si falla, verifique el fichero '${Bl}/var/www/pterodactyl/.env${Az}'.${Bl}"
+            php artisan config:clear
+
+            # CRONTAB
+
+            echo -e "\n${Az}Configurando '${Bl}crontab${Az}'...${Bl}"
+            echo "* * * * * php /var/www/pterodactyl/artisan schedule:run >> /dev/null 2>&1" >> /var/spool/cron/crontabs/root
+
+            echo -e "\n${Az}Creando un nuevo servicio llamado '${Bl}pteroq.service${Az}'...${Bl}"
+            cat <<EOF >> /etc/systemd/system/pteroq.service
+[Unit]
+Description=Pterodactyl Queue Worker
+After=redis-server.service
+
+[Service]
+User=www-data
+Group=www-data
+Restart=always
+ExecStart=/usr/bin/php /var/www/pterodactyl/artisan queue:work --queue=high,standard,low --sleep=3 --tries=3
+StartLimitInterval=180
+StartLimitBurst=30
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+            echo -e "\n${Az}Habilitando el servicio '${Bl}pteroq.service${Az}'...${Bl}"
+            systemctl daemon-reload
+            systemctl enable --now pteroq
+
+            # NGINX
+
+            echo -e "\n${Az}Configurando '${Bl}nginx${Az}'...${Bl}"
+            rm /etc/nginx/sites-enabled/default
+            cat <<'EOF' > /etc/nginx/sites-available/pterodactyl.conf
+server {
+    listen 80;
+    listen [::]:80;
+    server_name panel.chemahosting.eu;
+    return 301 https://$server_name$request_uri;
+}
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name panel.chemahosting.eu;
+    root /var/www/pterodactyl/public;
+    index index.php;
+    access_log /var/log/nginx/pterodactyl.app-access.log;
+    error_log  /var/log/nginx/pterodactyl.app-error.log error;
+    # Allow larger uploads and longer requests.
+    client_max_body_size 100m;
+    client_body_timeout 120s;
+    sendfile off;
+    ssl_certificate /etc/certs/fullchain.pem;
+    ssl_certificate_key /etc/certs/privkey.pem;
+    ssl_session_cache shared:SSL:10m;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305:DHE-RSA-AES128-GCM-SHA256:DHE-RSA-AES256-GCM-SHA384";
+    ssl_prefer_server_ciphers on;
+    # See https://hstspreload.org/ before you uncomment the next line.
+    # add_header Strict-Transport-Security "max-age=15768000; preload;";
+    add_header X-Content-Type-Options nosniff;
+    add_header X-Robots-Tag none;
+    add_header Content-Security-Policy "frame-ancestors 'self'";
+    add_header X-Frame-Options DENY;
+    add_header Referrer-Policy same-origin;
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+    location ^~ /assets/ {
+        location ~ /\. {
+            deny all;
+        }
+        try_files $uri =404;
+    }
+    location ~ \.php$ {
+        fastcgi_split_path_info ^(.+\.php)(/.+)$;
+        fastcgi_pass unix:/run/php/php8.4-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param PHP_VALUE "upload_max_filesize = 100M \n post_max_size=100M";
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param HTTP_PROXY "";
+        fastcgi_intercept_errors off;
+        fastcgi_buffer_size 16k;
+        fastcgi_buffers 4 16k;
+        fastcgi_connect_timeout 300;
+        fastcgi_send_timeout 300;
+        fastcgi_read_timeout 300;
+    }
+    location ~ /\.ht {
+        deny all;
+    }
+}
+EOF
+
+            ln -s /etc/nginx/sites-available/pterodactyl.conf /etc/nginx/sites-enabled/pterodactyl.conf
+
+            echo -e "\n${Az}Creando la carpeta '${Bl}/etc/certs${Az}'...${Bl}"
+            mkdir -p /etc/certs
+
+            echo -e "\n${Az}Abriendo el fichero '${Bl}/etc/certs/fullchain.pem${Az}'. Porfavor, pon el contenido de la clave pública:${Bl}"
+            read -p "Pulse ENTER para abrir el fichero: " respuesta_enter
+            nano /etc/certs/fullchain.pem
+
+            echo -e "\n${Az}Abriendo el fichero '${Bl}/etc/certs/privkey.pem${Az}'. Porfavor, pon el contenido de la clave privada:${Bl}"
+            read -p "Pulse ENTER para abrir el fichero: " respuesta_enter
+            nano /etc/certs/privkey.pem
+            
+            echo -e "\n${Az}Comprobando al sintaxis de '${Bl}/etc/nginx/sites-enabled/pterodactyl.conf${Az}'...${Bl}"
+            nginx -t
+
+            # REINCIAR SERVICIOS
+
+            echo -e "\n${Az}Reiniciando el servicio '${Bl}nginx${Az}'...${Bl}"
+            systemctl restart nginx
+
+            echo -e "\n${Az}Reiniciando las configuraciones y caché de '${Bl}artisan${Az}'...${Bl}"
+            php artisan config:clear && php artisan cache:clear && php artisan route:clear
+
+            echo -e "\n${Az}Recargando el servicio '${Bl}php8.4-fpm${Az}'...${Bl}"
+            systemctl reload php8.4-fpm
+
+            # MIGRAR ARTISAN
+            
+            echo -e "\n${Az}Migrando '${Bl}artisan${Az}'...${Bl}"
+            php artisan migrate --force
+
+            # PERMISOS DE CARPETAS
+
+            echo -e "\n${Az}Asignando permisos a varias carpetas...${Bl}"
+            chown -R www-data:www-data /var/www/pterodactyl/*
+            chmod -R 775 /var/www/pterodactyl/storage/* /var/www/pterodactyl/bootstrap/cache/*
+
+            # LISTO
+
+            echo -e "\n${Ve}Listo! Ahora debes configurar un túnel para este host en el puerto 443 (HTTPS).${Bl}"
+
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PTERODACTYL - AÑADIR EL NOMBRE DEL NODO EN EL PANEL WEB 
+        ##############################################################
+        3)
+            clear
+
+            echo -e "\n${Az}Realizando una copia de seguridad de '${Bl}public/index.php${Az}'...${Bl}"
+            cd /var/www/pterodactyl/
+            [ ! -f public/index.php.bak ] && cp public/index.php public/index.php.bak
+            echo > public/index.php
+
+            echo -e "\n${Az}Configurando '${Bl}public/index.php${Az}'...${Bl}"
+            NODE_HOSTNAME="$(hostname)"
+            cat <<EOF >> public/index.php
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
+
+define('LARAVEL_START', microtime(true));
+
+if (file_exists(\$maintenance = __DIR__.'/../storage/framework/maintenance.php')) {
+    require \$maintenance;
+}
+
+require __DIR__.'/../vendor/autoload.php';
+
+/** @var Application \$app */
+\$app = require_once __DIR__.'/../bootstrap/app.php';
+
+\$uri = \$_SERVER['REQUEST_URI'] ?? '';
+\$isApi = str_starts_with(\$uri, '/api/');
+
+if (!\$isApi) {
+    ob_start(function (string \$buffer): string {
+        // Solo modificar si es una página HTML
+        if (stripos(\$buffer, '<html') === false) {
+            return \$buffer;
+        }
+
+        \$nodeLabel = '${NODE_HOSTNAME}';
+
+        \$buffer = preg_replace(
+            '/<title>(.*?)<\/title>/is',
+            '<title>\$1 - ' . \$nodeLabel . '</title>',
+            \$buffer,
+            1
+        );
+
+        // 2. Añadir " - ${NODE_HOSTNAME}" al texto del logo/título visible en la SPA (React)
+        \$script = '<script>
+        (function() {
+            const suffix = " - ' . \$nodeLabel . '";
+            const patch = () => {
+                if (!document.title.includes(suffix)) {
+                    document.title += suffix;
+                }
+                document.querySelectorAll("a, span, h1, h2, div").forEach(el => {
+                    if (el.children.length === 0 && el.textContent && el.textContent.trim().toLowerCase() === "chemahosting") {
+                        el.textContent = el.textContent.trim() + suffix;
+                    }
+                });
+            };
+            patch();
+            new MutationObserver(patch).observe(document.documentElement, { childList: true, subtree: true });
+        })();
+        </script>';
+
+        return str_ireplace('</body>', \$script . '</body>', \$buffer);
+    });
+}
+
+\$app->handleRequest(Request::capture());
+EOF
+            
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PTERODACTYL - REALIZAR UNA COPIA DE SEGURIDAD DE LA BD DEL PANEL WEB 
+        ##############################################################
+        4)
+            clear
+
+            echo -e "${Az}Nota:${Bl}"
+            echo -e "${Az_}  NO incluye el fichero .env del panel, tokens/claves de Wings, archivos de los servidores/contenedores, caché y colas en Redis y los usuarios y permisos del servidor MariaDB.${Bl}"
+            echo -e ""
+            read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
+            echo -e ""
+
+            ruta="/root/panel_backup_$(date +%F_%H%M).sql"
+
+            echo -e "\n${Az}Realizando una copia de seguridad en '${Bl}${ruta}${Az}'...${Bl}"
+            if mariadb-dump --single-transaction --routines --triggers --events --hex-blob --default-character-set=utf8mb4 --set-gtid-purged=OFF panel > "${ruta}" && [[ -s "${ruta}" ]]; then
+                echo -e "${Ve}Copia completada:${Bl} $(du -h "${ruta}" | awk '{print $1}')"
+                tail -n 5 "${ruta}"
+            else
+                echo -e "${Ro}Error:${Bl} Falló la copia de seguridad o el archivo quedó vacío."
+                rm -f "${ruta}"
+            fi
+
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PTERODACTYL - MENÚ
+        ##############################################################
+        *)
+            echo -e "${Ro}Valor inválido${Bl}"
+            ;;
+        
+        esac
+        ;;
+
+    ##############################################################
+    # VPN - NETBIRD
+    ##############################################################
+    12)
         clear
 
         printf "%b\n" \
@@ -1166,7 +1620,7 @@ EOF
     ##############################################################
     # VPN - OPENVPN
     ##############################################################
-    12)
+    13)
         clear
 
         printf "%b\n" \
