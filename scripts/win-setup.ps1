@@ -54,6 +54,7 @@ $ProgramasWinget = @(
     "clsid2.mpc-hc"
     "jurplel.qView"
     "ShareX.ShareX"
+    "crmne.Spotifast"
 )
 
 foreach ($Programa in $ProgramasWinget) {
