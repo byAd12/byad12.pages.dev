@@ -10,8 +10,6 @@
 $carpetaDescargas = Join-Path ([Environment]::GetFolderPath("UserProfile")) "Downloads"
 
 $ProgramasURLs = @(
-    @{ Nombre = "rustyfiles"; Uri = "https://github.com/gelenmedya/rustyfiles/releases/latest/download/rustyfiles-win-Setup.exe"; Archivo = "rustyfiles-win-Setup.exe" }
-    @{ Nombre = "spotifast";  Uri = "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-x86_64-pc-windows-msvc.msi"; Archivo = "spotifast-v0.18.0-x86_64-pc-windows-msvc.msi" }
     @{ Nombre = "caido";      Uri = "https://caido.download/releases/v0.60.1/caido-desktop-v0.60.1-win-x86_64.exe"; Archivo = "caido-desktop-v0.60.1-win-x86_64.exe" }
 )
 
@@ -55,6 +53,7 @@ $ProgramasWinget = @(
     "jurplel.qView"
     "ShareX.ShareX"
     "crmne.Spotifast"
+    "gelenmedya.rustyfiles"
 )
 
 foreach ($Programa in $ProgramasWinget) {
