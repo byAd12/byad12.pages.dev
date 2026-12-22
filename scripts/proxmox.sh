@@ -42,32 +42,51 @@ fi
 clear
 
 ##############################################################
+# COLORES
+##############################################################
+Ne=$'\033[1m' # Texto en negrita
+Bl=$'\033[0m' # Resetear formato
+
+Ro=$'\033[31;1m'    # Texto en negrita y en rojo
+Ro_=$'\033[22;31m'  # Quita negrita (22) y pone rojo (31)
+
+Ve=$'\033[32;1m'    # Texto en negrita y en verde
+Ve_=$'\033[22;32m'  # Quita negrita (22) y pone verde (32)
+
+Am=$'\033[33;1m'    # Texto en negrita y en amarillo
+Am_=$'\033[22;33m'  # Quita negrita (22) y pone amarillo (33)
+
+Az=$'\033[34;1m'    # Texto en negrita y en azul
+Az_=$'\033[22;34m'  # Quita negrita (22) y pone azul (34)
+
+##############################################################
 # DEFINIR BUCLE
 ##############################################################
 while true; do
     clear
 
-    Ne=$'\033[1m' # Texto en negrita
-    Bl=$'\033[0m' # Resetear formato
+    ##############################################################
+    # OBTENER E IMPRIMIR VARIABLES
+    ##############################################################
+    ip_local="$(ip -4 -o addr show scope global | awk '$2 != "lo" && $2 != "wt0" {split($4, a, "/"); print a[1]; exit}')"
+    if [[ $(netbird status 2>/dev/null | grep 'FQDN:' | wc -l) -eq 1 ]]; then netbird_fqdn="$(netbird status 2>/dev/null | grep 'FQDN:' | awk '{print $2}')"; else netbird_fqdn="No configurado"; fi
+    if [[ $(netbird status 2>/dev/null | grep 'NetBird IP:' | wc -l) -eq 1 ]]; then ip_netbird="$(netbird status 2>/dev/null | grep 'NetBird IP:' | awk '{print $3}')"; else ip_netbird="No configurada"; fi
 
-    Ro=$'\033[31;1m'    # Texto en negrita y en rojo
-    Ro_=$'\033[22;31m'  # Quita negrita (22) y pone rojo (31)
+    echo -e "\n${Bl}Hostname: ${Az}$(hostname)${Bl} • IP Local: ${Az}${ip_local}${Bl}"
+    echo -e "FQDN de NetBird: ${Az}${netbird_fqdn}${Bl} • IP NetBird: ${Az}${ip_netbird}${Bl}"
 
-    Ve=$'\033[32;1m'    # Texto en negrita y en verde
-    Ve_=$'\033[22;32m'  # Quita negrita (22) y pone verde (32)
-
-    Am=$'\033[33;1m'    # Texto en negrita y en amarillo
-    Am_=$'\033[22;33m'  # Quita negrita (22) y pone amarillo (33)
-
-    Az=$'\033[34;1m'    # Texto en negrita y en azul
-    Az_=$'\033[22;34m'  # Quita negrita (22) y pone azul (34)
-
+    ##############################################################
+    # CRÉDITOS
+    ##############################################################
     echo -e "\n${Bl}Script hecho por ${Az}byAd12.pages.dev${Bl} para ${Az}www.${dominio}${Bl} en 2025\n${Bl}"
 
+    ##############################################################
+    # MENÚ PRINCIPAL DE OPCIONES
+    ##############################################################
     printf "%b\n" \
         " | ${Az}CONFIGURACIÓN BÁSICA ${Bl}" \
-        " | ============================" \
-            "${Ne}1${Bl} | Configuración inicial" \
+        " | ==============================" \
+            "${Ne}1${Bl} | Configuración de bashrc + hora" \
             "${Ne}2${Bl} | Apagado automático" \
             "${Ne}3${Bl} | Instalar temas de Proxmox UI" \
             " | " \
@@ -78,7 +97,7 @@ while true; do
             "${Ne}6${Bl} | Contenedores LXC" \
             " | " \
         " | ${Az}SERVICIOS ${Bl}" \
-        " | ============" \
+        " | ===========" \
             "${Ne}7${Bl} | Cloudflared" \
             "${Ne}8${Bl} | Docker" \
             "${Ne}9${Bl} | NFS" \
@@ -98,6 +117,7 @@ while true; do
     read -p "Opción: ${Am}" var
     echo -e "${Bl}"
 
+    omitir_enter=false
     case $var in
 
     ##############################################################
@@ -109,12 +129,12 @@ while true; do
     exit) break ;;
 
     ##############################################################
-    # CONFIGURACIÓN INICIAL
+    # CONFIGURACIÓN DE BASHRC + HORA
     ##############################################################
     1)
         clear
 
-        echo -e "${Az}Nota:${Bl}"
+        echo -e "${Bl}Nota:"
         echo -e "${Az_}  Este script configura la hora del sistema y personaliza '${Bl}~/.bashrc${Az_}' con '${Bl}clear${Az_}' y '${Bl}fastfetch${Az_}'.${Bl}"
         echo -e ""
         read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
@@ -140,7 +160,7 @@ while true; do
             echo "clear" >> ~/.bashrc
         fi
         if ! grep -q "fastfetch" ~/.bashrc; then
-            echo "fastfetch" >> ~/.bashrc
+            echo "fastfetch --logo none -s title:os:kernel:uptime:memory:LocalIp" >> ~/.bashrc
             echo "echo ''" >> ~/.bashrc
         fi
 
@@ -192,7 +212,7 @@ while true; do
     3)
         clear
 
-        echo -e "${Az}Nota:${Bl}"
+        echo -e "${Bl}Nota:"
         echo -e "${Az_}  Este script descarga y ejecuta un script del repositorio de GitHub '${Bl}Happyrobot33/PVEThemes${Az_}'.${Bl}"
         echo -e ""
         read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
@@ -366,6 +386,7 @@ while true; do
         ##############################################################
         # PROXMOX - CLÚSTER - MENÚ
         ##############################################################
+        "") omitir_enter=true ;;
         *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
@@ -517,7 +538,7 @@ while true; do
 
         printf "%b\n" \
             " | ${Az}CLOUDFLARED - OPCIONES | NOTA ${Bl}" \
-            " | =================================== | ===================" \
+            " | ================================== | ===================" \
                 "${Ne}1${Bl} | Instalar e iniciar sesión | ${esta_instalado}" \
                 "${Ne}2${Bl} | Crear un túnel - HTTP(S) | ${hay_tunel}" \
                 "${Ne}3${Bl} | Actualizar la versión del servicio | ${version_actual}" \
@@ -816,7 +837,7 @@ EOF
         1)
             clear
 
-            echo -e "${Az}Nota:${Bl}"
+            echo -e "${Bl}Nota:"
             echo -e "${Az_}  Puedes editar esta configuración en un futuro con el fichero '${Bl}/etc/exports${Az_}'.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
@@ -946,7 +967,7 @@ EOF
             echo -e "\n${Az}Verificando el estado del servicio '${Bl}script-python${Az}'...${Bl}"
             systemctl status --no-pager script-python.service
 
-            echo -e "${Am}Nota:${Bl}"
+            echo -e "${Bl}Nota:"
             echo -e "${Am_}  En caso de error utilice el siguiente comando: '${Bl}tail -f /var/log/script-python.log${Am_}'.${Bl}"
             
             ;;
@@ -1027,12 +1048,23 @@ EOF
         clear
 
         printf "%b\n" \
-            " | ${Az}PTERODACTYL - OPCIONES ${Bl}" \
-            " | ===================================================" \
-                "${Ne}1${Bl} | Configurar la BD del panel y Redis" \
-                "${Ne}2${Bl} | Configurar el panel web" \
-                "${Ne}3${Bl} | Añadir el nombre del nodo en el panel web" \
-                "${Ne}4${Bl} | Realizar una copia de segirudad de la BD del panel" \
+            " | ${Az}PTERODACTYL - OPCIONES - BASE DE DATOS ${Bl}" \
+            " | ==================================================" \
+                "${Ne}1${Bl} | Configurar la BD del panel + Redis" \
+                "${Ne}2${Bl} | Realizar una copia de seguridad de la BD del panel" \
+                | column --table --separator '|' --keep-empty-lines
+        echo ""
+        printf "%b\n" \
+            " | ${Az}PTERODACTYL - OPCIONES - PANEL WEB ${Bl}" \
+            " | =========================================" \
+                "${Ne}3${Bl} | Instalar el panel web" \
+                "${Ne}4${Bl} | Añadir el nombre del nodo en el panel web" \
+                | column --table --separator '|' --keep-empty-lines
+        echo ""
+        printf "%b\n" \
+            " | ${Az}PTERODACTYL - OPCIONES - WINGS ${Bl}" \
+            " | ===============================" \
+                "${Ne}5${Bl} | Instalar wings en un contenedor" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         read -p "Opción: ${Am}" var_sec
@@ -1041,7 +1073,7 @@ EOF
         case $var_sec in
 
         ##############################################################
-        # SERVICIOS - PTERODACTYL - CONFIGURAR LA BD DEL PANEL Y REDIS 
+        # SERVICIOS - PTERODACTYL - CONFIGURAR LA BD DEL PANEL + REDIS 
         ##############################################################
         1)
             clear
@@ -1133,10 +1165,36 @@ EOF
 
             ;;
 
+
+        ##############################################################
+        # SERVICIOS - PTERODACTYL - REALIZAR UNA COPIA DE SEGURIDAD DE LA BD DEL PANEL WEB 
+        ##############################################################
+        2)
+            clear
+
+            echo -e "${Bl}Nota:"
+            echo -e "${Az_}  NO incluye el fichero .env del panel, tokens/claves de Wings, archivos de los servidores/contenedores, caché y colas en Redis y los usuarios y permisos del servidor MariaDB.${Bl}"
+            echo -e ""
+            read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
+            echo -e ""
+
+            ruta="/root/panel_backup_$(date +%F_%H%M).sql"
+
+            echo -e "\n${Az}Realizando una copia de seguridad en '${Bl}${ruta}${Az}'...${Bl}"
+            if mariadb-dump --single-transaction --routines --triggers --events --hex-blob --default-character-set=utf8mb4 --set-gtid-purged=OFF panel > "${ruta}" && [[ -s "${ruta}" ]]; then
+                echo -e "${Ve}Copia completada:${Bl} $(du -h "${ruta}" | awk '{print $1}')"
+                tail -n 5 "${ruta}"
+            else
+                echo -e "${Ro}Error:${Bl} Falló la copia de seguridad o el archivo quedó vacío."
+                rm -f "${ruta}"
+            fi
+
+            ;;
+
         ##############################################################
         # SERVICIOS - PTERODACTYL - CONFIGURAR EL PANEL WEB 
         ##############################################################
-        2)
+        3)
             clear
 
             echo -e "${Am}Requisitos:${Bl}"
@@ -1380,7 +1438,7 @@ EOF
         ##############################################################
         # SERVICIOS - PTERODACTYL - AÑADIR EL NOMBRE DEL NODO EN EL PANEL WEB 
         ##############################################################
-        3)
+        4)
             clear
 
             echo -e "\n${Az}Realizando una copia de seguridad de '${Bl}public/index.php${Az}'...${Bl}"
@@ -1457,27 +1515,13 @@ EOF
             ;;
 
         ##############################################################
-        # SERVICIOS - PTERODACTYL - REALIZAR UNA COPIA DE SEGURIDAD DE LA BD DEL PANEL WEB 
+        # SERVICIOS - PTERODACTYL -  INSTALAR WINGS EN UN CONTENEDOR
         ##############################################################
-        4)
+        5)
             clear
 
-            echo -e "${Az}Nota:${Bl}"
-            echo -e "${Az_}  NO incluye el fichero .env del panel, tokens/claves de Wings, archivos de los servidores/contenedores, caché y colas en Redis y los usuarios y permisos del servidor MariaDB.${Bl}"
-            echo -e ""
-            read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
-            echo -e ""
-
-            ruta="/root/panel_backup_$(date +%F_%H%M).sql"
-
-            echo -e "\n${Az}Realizando una copia de seguridad en '${Bl}${ruta}${Az}'...${Bl}"
-            if mariadb-dump --single-transaction --routines --triggers --events --hex-blob --default-character-set=utf8mb4 --set-gtid-purged=OFF panel > "${ruta}" && [[ -s "${ruta}" ]]; then
-                echo -e "${Ve}Copia completada:${Bl} $(du -h "${ruta}" | awk '{print $1}')"
-                tail -n 5 "${ruta}"
-            else
-                echo -e "${Ro}Error:${Bl} Falló la copia de seguridad o el archivo quedó vacío."
-                rm -f "${ruta}"
-            fi
+            echo -e "\n${Az}Ejecutando el script de instalación de '${Bl}community-scripts/ProxmoxVE${Az}'...${Bl}"
+            bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/pterodactyl-wings.sh)"
 
             ;;
 
@@ -1785,10 +1829,16 @@ EOF
         ;;
 
     ##############################################################
+    # FIN DEL SWITCH CASE
+    ##############################################################
 
     *) echo -e "${Ro}Valor inválido${Bl}" ;;
     esac
 
-    echo
-    read -p "Pulse ENTER para reiniciar el programa: " _
+    echo ""
+
+    if [[ $omitir_enter == false ]]; then
+        read -p "Pulse ENTER para reiniciar el programa: " _
+    fi
+
 done
