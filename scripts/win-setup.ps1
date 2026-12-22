@@ -89,3 +89,11 @@ foreach ($Repositorio in $RepositoriosGitHub) {
     Write-Host "Clonando con GIT el repositorio $Repositorio..."
     git clone "https://github.com/$Repositorio"
 }
+
+##############################################################
+# CLONAR REPOSITORIOS
+##############################################################
+Write-Host "Configurando Git..."
+git config --global core.editor "code --wait"
+git config --global user.name "byAd12"
+git config --global user.email "byAd12@users.noreply.github.com"
