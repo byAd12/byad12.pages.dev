@@ -62,7 +62,7 @@ while true; do
     Az=$'\033[34;1m'    # Texto en negrita y en azul
     Az_=$'\033[22;34m'  # Quita negrita (22) y pone azul (34)
 
-    echo -e "\nScript hecho por ${Az}byAd12.pages.dev${Bl} para ${Az}www.${dominio}${Bl} en 2025\n${Bl}"
+    echo -e "\n${Bl}Script hecho por ${Az}byAd12.pages.dev${Bl} para ${Az}www.${dominio}${Bl} en 2025\n${Bl}"
 
     printf "%b\n" \
         " | ${Az}CONFIGURACIÓN BÁSICA ${Bl}" \
@@ -114,6 +114,12 @@ while true; do
     1)
         clear
 
+        echo -e "${Az}Nota:${Bl}"
+        echo -e "${Az_}  Este script configura la hora del sistema y personaliza '${Bl}~/.bashrc${Az_}' con '${Bl}clear${Az_}' y '${Bl}fastfetch${Az_}'.${Bl}"
+        echo -e ""
+        read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
+        echo -e ""
+
         echo -e "\n${Az}Configuración actual de '${Bl}timedatectl${Az}'...${Bl}"
         timedatectl
 
@@ -137,6 +143,7 @@ while true; do
             echo "fastfetch" >> ~/.bashrc
             echo "echo ''" >> ~/.bashrc
         fi
+
         ;;
 
     ##############################################################
@@ -146,14 +153,13 @@ while true; do
         clear
 
         echo -e "${Am}Requisitos:${Bl}"
-        echo -e "${Am_}  1.  Ejecutar la opción número '${Bl}1${Am_}' del script → '${Bl}Configuración inicial${Am_}'.${Bl}"
+        echo -e "${Am_}  1.  Ejecutar la opción número '${Bl}1${Am_}' del script ('${Bl}Configuración inicial${Am_}') para sincronizar la hora del sistema.${Bl}"
         echo -e ""
         read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
         echo -e ""
 
         read -p 'Hora a apagar (00-23): ' hora; [[ -z "${hora// /}" || "${hora}" == "exit" ]] && continue
         read -p 'Minutos a apagar (00-59): ' minuto; [[ -z "${minuto// /}" || "${minuto}" == "exit" ]] && continue
-        read -p 'Segundos a apagar (00-59): ' segundos; [[ -z "${segundos// /}" || "${segundos}" == "exit" ]] && continue
 
         echo -e "\n${Az}Verificando los valores recibidos...${Bl}"
         if [[ ! "${hora}" =~ ^[0-9]+$ || ! "${minuto}" =~ ^[0-9]+$ || ! "${segundos}" =~ ^[0-9]+$ ]]; then
@@ -162,15 +168,22 @@ while true; do
             continue
         fi
 
-        if [[ "${hora}" -gt 23 || "${minuto}" -gt 59 || "${segundos}" -gt 59 ]]; then
-            echo -e "${Ro}Error: ${Ro_}Hora, minuto o segundos fuera de rango.${Bl}\n"
+        if [[ "${hora}" -gt 23 || "${minuto}" -gt 59 ]]; then
+            echo -e "${Ro}Error: ${Ro_}La hora o minuto está fuera del rango esperado.${Bl}\n"
             read -p "Pulse ENTER para reiniciar el programa:"
             continue
         fi
 
-        echo -e "\n${Az}Añadiendo la regla de apagado con Crontab...${Bl}"
-        tarea="${minuto} ${hora} * * * /sbin/shutdown -h now"
-        (crontab -l 2>/dev/null; echo "${tarea}") | crontab -
+        echo -e "\n${Az}Instalando '${Bl}cron${Az}'...${Bl}"
+        apt-get install -y cron
+
+        echo -e "\n${Az}Añadiendo la regla de apagado en '${Bl}/etc/cron.d/apagado_programado${Az}'...${Bl}"
+        echo "${minuto} ${hora} * * * root /sbin/shutdown -h now" >> /etc/cron.d/apagado_programado
+
+        echo -e "\n${Az}Aplicando permisos al fichero '${Bl}/etc/cron.d/apagado_programado${Az}'...${Bl}"
+        chown root:root /etc/cron.d/apagado_programado
+        chmod 0644 /etc/cron.d/apagado_programado
+
         ;;
 
     ##############################################################
@@ -179,12 +192,17 @@ while true; do
     3)
         clear
 
+        echo -e "${Az}Nota:${Bl}"
+        echo -e "${Az_}  Este script descarga y ejecuta un script del repositorio de GitHub '${Bl}Happyrobot33/PVEThemes${Az_}'.${Bl}"
+        echo -e ""
+        read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
+        echo -e ""
+
         echo -e "${Az}Descargando '${Bl}PVEThemes${Az}' desde GitHub...${Bl}"
         git clone https://github.com/Happyrobot33/PVEThemes
 
         echo -e "\n${Az}Asignando permisos de ejecución al script '${Bl}install.sh${Az}'...${Bl}"
-        cd PVEThemes
-        chmod +x install.sh
+        chmod +x PVEThemes/install.sh
         
         echo -e "\n${Am}A continuación se ejecutará el script. Porfavor, ejecute la opción '${Bl}instalar${Am}'.${Bl}"
         echo -e ""
@@ -192,10 +210,11 @@ while true; do
         echo -e ""
 
         echo -e "${Az}Ejecutando el script '${Bl}install.sh${Az}'...${Bl}"
-        ./install.sh
+        ./PVEThemes/install.sh
 
         echo -e "\n${Am}Importante:${Bl}"
-        echo -e "${Am_}  -  Elimina la caché de la página web y luego vaya al apartado de '${Bl}temas${Am_}'.${Bl}"
+        echo -e "${Am_}  -  Elimina la caché de la página web y luego configure un tema personalizado en el apartado de '${Bl}temas${Am_}'.${Bl}"
+
         ;;
 
     ##############################################################
@@ -231,6 +250,7 @@ while true; do
 
             echo -e "\n${Az}Forzando la actualización de los certificados...${Bl}"
             pvecm updatecerts --force
+
             ;;
 
         ##############################################################
@@ -263,6 +283,7 @@ while true; do
 
             echo -e "\n${Az}Intentando unirse al clúster de '${Bl}${nodo_nombre}${Az}'...${Bl}"
             pvecm add "${nodo_nombre}"
+
             ;;
 
         ##############################################################
@@ -286,6 +307,7 @@ while true; do
             else
                 echo -e "${Ro}Error: ${Ro_}La contraseña es incorrecta.${Bl}"
             fi
+
             ;;
 
         ##############################################################
@@ -344,9 +366,7 @@ while true; do
         ##############################################################
         # PROXMOX - CLÚSTER - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -372,7 +392,6 @@ while true; do
         # PROXMOX - COROSYNC - EDITAR LA CONFIGURACIÓN
         ##############################################################
         1)
-
             clear
 
             echo -e "${Am}Requisitos:${Bl}"
@@ -396,14 +415,13 @@ while true; do
 
             echo -e "\n${Az}Iniciando los servicios '${Bl}pve-cluster${Az}', '${Bl}pvedaemon${Az}' y '${Bl}pvestatd${Az}'...${Bl}"
             systemctl start pve-cluster pvedaemon pvestatd
+
             ;;
 
         ##############################################################
         # PROXMOX - COROSYNC - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -439,6 +457,7 @@ while true; do
 
             echo -e "\n${Az}Creando el backup del contenedor con ID '${Bl}${id_ct}${Az}'...${Bl}"
             vzdump "${id_ct}" --mode stop --compress lzo --storage "${almacenamiento}"
+
             ;;
 
         ##############################################################
@@ -453,6 +472,7 @@ while true; do
 
             echo -e "\n${Az}Restaurando el backup del contenedor con ID '${Bl}${id_ct}${Az}'...${Bl}"
             pct restore "${id_ct}" "${ruta}" --storage "${almacenamiento}"
+
             ;;
 
         ##############################################################
@@ -474,14 +494,13 @@ while true; do
 
             echo -e "\n${Am}Si el contenedor sigue bloqueado, puede eliminar el bloqueo manualmente con el siguiente comando:${Bl}"
             echo -e "  rm /var/lock/lxc/${id_ct}.lock"
+
             ;;
 
         ##############################################################
         # PROXMOX - CONTENEDORES LXC - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -492,12 +511,16 @@ while true; do
     7)
         clear
 
+        esta_instalado=$(command -v cloudflared >/dev/null && echo 'Ya está instalado' || echo 'No está instalado')
+        version_actual=$(cloudflared --version 2>/dev/null | awk '{print $3}')
+        hay_tunel=$(pgrep -x cloudflared >/dev/null && echo 'Ya hay un túnel' || echo 'No hay ningún túnel')
+
         printf "%b\n" \
-            " | ${Az}CLOUDFLARED - OPCIONES ${Bl}" \
-            " | ===================================" \
-                "${Ne}1${Bl} | Instalar e iniciar sesión" \
-                "${Ne}2${Bl} | Crear un túnel - HTTP(S)" \
-                "${Ne}3${Bl} | Actualizar la versión del servicio" \
+            " | ${Az}CLOUDFLARED - OPCIONES | NOTA ${Bl}" \
+            " | =================================== | ===================" \
+                "${Ne}1${Bl} | Instalar e iniciar sesión | ${esta_instalado}" \
+                "${Ne}2${Bl} | Crear un túnel - HTTP(S) | ${hay_tunel}" \
+                "${Ne}3${Bl} | Actualizar la versión del servicio | ${version_actual}" \
                 "${Ne}4${Bl} | Desinstalar y purgar configuración" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
@@ -536,6 +559,7 @@ while true; do
 
             echo -e "\n${Az}Verificando la versión del servicio '${Bl}cloudflared${Az}'...${Bl}"
             cloudflared --version
+
             ;;
 
         ##############################################################
@@ -600,6 +624,7 @@ EOF
 
             echo -e "\n${Az}Verificando la sintaxis de '${Bl}/etc/cloudflared/config.yml${Az}'...${Bl}"
             cloudflared tunnel ingress validate
+
             ;;
 
         ##############################################################
@@ -627,6 +652,7 @@ EOF
 
             echo -e "\n${Az}Verificando la versión del servicio '${Bl}cloudflared${Az}'...${Bl}"
             cloudflared --version
+
             ;;
 
         ##############################################################
@@ -655,14 +681,13 @@ EOF
             echo -e "\n${Az}Eliminando las configuraciones de '${Bl}/etc/cloudflared/${Az}' y '${Bl}/root/.cloudflared/${Az}'...${Bl}"
             rm -rf /etc/cloudflared/*
             rm -rf /root/.cloudflared/*
+
             ;;
 
         ##############################################################
         # SERVICIOS - CLOUDFLARED - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -673,11 +698,14 @@ EOF
     8)
         clear
 
+        esta_instalado=$(command -v docker &>/dev/null && echo 'Ya está instalado' || echo 'No está instalado')
+        hay_ddns=$(docker ps | grep favonia/cloudflare-ddns &>/dev/null && echo 'Ya hay un contenedor' || echo 'No hay ningún contenedor')
+
         printf "%b\n" \
-            " | ${Az}DOCKER - OPCIONES ${Bl}" \
-            " | ====================================" \
-                "${Ne}1${Bl} | Instalar Docker en Debian" \
-                "${Ne}2${Bl} | Configurar 'favonia/cloudflare-ddns'" \
+            " | ${Az}DOCKER - OPCIONES ${Bl} | NOTA" \
+            " | ==================================== | ========================" \
+                "${Ne}1${Bl} | Instalar Docker en Debian | ${esta_instalado}" \
+                "${Ne}2${Bl} | Configurar 'favonia/cloudflare-ddns' | ${hay_ddns}" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         read -p "Opción: ${Am}" var_sec
@@ -723,6 +751,7 @@ EOF
 
             echo -e "\n${Az}Verificando el estado del servicio '${Bl}docker${Az}'...${Bl}"
             systemctl status --no-pager docker
+
             ;;
 
         ##############################################################
@@ -753,14 +782,13 @@ EOF
 
             echo -e "\n${Az}Verificando el estado del docker...${Bl}"
             docker ps -a | grep "cloudflare-ddns-${subdominio}"
+
             ;;
 
         ##############################################################
         # SERVICIOS - DOCKER - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -825,14 +853,13 @@ EOF
 
             echo -e "\n${Az}Reiniciando el servicio '${Am_}nfs-kernel-server${Az}'...${Bl}"
             systemctl restart nfs-kernel-server
+
             ;;
 
         ##############################################################
         # SERVICIOS - NFS - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -843,11 +870,13 @@ EOF
     10)
         clear
 
+        hay_alertas=$(wc -l /usr/local/bin/discord-alerta.sh &>/dev/null && echo 'Ya hay una alerta' || echo 'No hay alertas')
+
         printf "%b\n" \
-            " | ${Az}PYTHON - OPCIONES ${Bl}" \
-            " | =====================================" \
-                "${Ne}1${Bl} | Ejecutar un fichero .py como servicio" \
-                "${Ne}2${Bl} | Configurar alertas de Discord" \
+            " | ${Az}PYTHON - OPCIONES | NOTA ${Bl}" \
+            " | ===================================== | =================" \
+                "${Ne}1${Bl} | Ejecutar un fichero .py como servicio | " \
+                "${Ne}2${Bl} | Configurar alertas de Discord | ${hay_alertas}" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         read -p "Opción: ${Am}" var_sec
@@ -919,7 +948,7 @@ EOF
 
             echo -e "${Am}Nota:${Bl}"
             echo -e "${Am_}  En caso de error utilice el siguiente comando: '${Bl}tail -f /var/log/script-python.log${Am_}'.${Bl}"
-            echo -e ""
+            
             ;;
 
         ##############################################################
@@ -986,9 +1015,7 @@ EOF
         ##############################################################
         # SERVICIOS - PYTHON - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -1313,11 +1340,11 @@ EOF
 
             echo -e "\n${Az}Abriendo el fichero '${Bl}/etc/certs/fullchain.pem${Az}'. Porfavor, pon el contenido de la clave pública:${Bl}"
             read -p "Pulse ENTER para abrir el fichero: " respuesta_enter
-            nano /etc/certs/fullchain.pem
+            /usr/bin/nano /etc/certs/fullchain.pem
 
             echo -e "\n${Az}Abriendo el fichero '${Bl}/etc/certs/privkey.pem${Az}'. Porfavor, pon el contenido de la clave privada:${Bl}"
             read -p "Pulse ENTER para abrir el fichero: " respuesta_enter
-            nano /etc/certs/privkey.pem
+            /usr/bin/nano /etc/certs/privkey.pem
             
             echo -e "\n${Az}Comprobando al sintaxis de '${Bl}/etc/nginx/sites-enabled/pterodactyl.conf${Az}'...${Bl}"
             nginx -t
@@ -1457,9 +1484,7 @@ EOF
         ##############################################################
         # SERVICIOS - PTERODACTYL - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -1470,12 +1495,16 @@ EOF
     12)
         clear
 
+        esta_instalado=$(command -v netbird $>/dev/null && echo 'Ya está instalado' || echo 'No está instalado')
+        ip_actual=$(netbird status 2>/dev/null | grep 'NetBird IP:' | awk '{print $3}')
+        version_actual=$(netbird version 2>/dev/null)
+
         printf "%b\n" \
             " | ${Az}NETBIRD - OPCIONES ${Bl}" \
-            " | =====================================" \
-                "${Ne}1${Bl} | Instalar y entrar en la red" \
-                "${Ne}2${Bl} | Cambiar la IP de este peer en la red" \
-                "${Ne}3${Bl} | Actualizar la versión del servicio" \
+            " | ===================================== | =================" \
+                "${Ne}1${Bl} | Instalar y entrar en la red | ${esta_instalado}" \
+                "${Ne}2${Bl} | Cambiar la IP de este peer en la red | ${ip_actual}" \
+                "${Ne}3${Bl} | Actualizar la versión del servicio | ${version_actual}" \
                 "${Ne}4${Bl} | Desinstalar y purgar la configuración" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
@@ -1538,6 +1567,7 @@ EOF
 
             echo -e "\n${Az}Tu IPv4 actual en NetBird es:${Bl}"
             netbird status --ipv4
+
             ;;
 
         ##############################################################
@@ -1568,6 +1598,7 @@ EOF
 
             echo -e "\n${Az}Tu IPv4 actual en NetBird es:${Bl}"
             netbird status --ipv4
+
             ;;
 
         ##############################################################
@@ -1623,14 +1654,13 @@ EOF
             rm -rf /var/log/netbird
             rm -rf ~/.config/netbird
             rm -rf ~/.netbird
+
             ;;
 
         ##############################################################
         # VPN - NETBIRD - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
@@ -1717,6 +1747,7 @@ EOF
 
             echo -e "\n${Az}Verificando el puerto de '${Bl}openvpn${Az}'...${Bl}"
             pct exec "${id_ct}" -- ps aux | grep vpn
+
             ;;
 
         ##############################################################
@@ -1748,18 +1779,14 @@ EOF
         ##############################################################
         # VPN - OPENVPN - MENÚ
         ##############################################################
-        *)
-            echo -e "${Ro}Valor inválido${Bl}"
-            ;;
+        *) echo -e "${Ro}Valor inválido${Bl}" ;;
         
         esac
         ;;
 
     ##############################################################
 
-    *)
-        echo -e "${Ro}Valor inválido${Bl}"
-        ;;
+    *) echo -e "${Ro}Valor inválido${Bl}" ;;
     esac
 
     echo
