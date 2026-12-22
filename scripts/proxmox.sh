@@ -1074,14 +1074,32 @@ EOF
 
             # REDIS
 
+            echo -e "\n${Az}Realizando una copia de seguridad de '${Bl}/etc/redis/redis.conf${Az}'...${Bl}"
+            cp /etc/redis/redis.conf /etc/redis/redis.conf.bak
+
             echo -e "\n${Az}Asignando la IP de escucha en '${Bl}redis-server${Az}'...${Bl}"
             sed -i -E "s|^[[:space:]]*#?[[:space:]]*bind[[:space:]]+127\.0\.0\.1[[:space:]]+-::1([[:space:]]|$)|bind 127.0.0.1 ${ip_bd_vpn} -::1\1|" "/etc/redis/redis.conf"
 
             echo -e "\n${Az}Configurando la contraseña en '${Bl}redis-server${Az}'...${Bl}"
             sed -i -E "s|^[[:space:]]*#?[[:space:]]*requirepass.*|requirepass ${passwd_redis}|" "/etc/redis/redis.conf"
 
+            echo -e "\n${Az}Configurando que '${Bl}redis-server${Az}' arranque despues que '${Bl}netbird${Az}'...${Bl}"
+            mkdir -p /etc/systemd/system/redis-server.service.d
+cat <<'EOF' > /etc/systemd/system/redis-server.service.d/netbird.conf
+[Unit]
+After=network-online.target netbird.service
+Wants=network-online.target netbird.service
+
+[Service]
+RestartSec=5s
+EOF
+
             echo -e "\n${Az}Recargando el servicio '${Bl}redis-server${Az}'...${Bl}"
+            systemctl daemon-reload
             systemctl restart redis-server
+
+            echo -e "\n${Az}Verificación de la configuración del:${Bl}"
+            systemctl cat redis-server.service | grep -E 'After=|Wants=|RestartSec='
 
             echo -e "\n${Az}Verificación de que '${Bl}redis-server${Az}' escucha en el puerto '${Bl}6379${Az}':${Bl}"
             ss -tlnp | grep 6379
