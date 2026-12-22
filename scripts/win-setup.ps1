@@ -54,6 +54,7 @@ $ProgramasWinget = @(
     "ShareX.ShareX"
     "crmne.Spotifast"
     "gelenmedya.rustyfiles"
+    "JRSoftware.InnoSetup.7"
 )
 
 foreach ($Programa in $ProgramasWinget) {
