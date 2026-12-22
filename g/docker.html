@@ -635,7 +635,11 @@ Código por byAd12
 
                 <p>Como crear un contenedor con Docker Compose:</p>
                 <ol>
-                    <li>Hay que crear un fichero <span class="span_url" translate="no">.yml</span> (<a href="#sintaxis-de-un-fichero-de-docker-compose">guía para definir este fichero</a>).</li>
+                    <li>Hay que crear un fichero <span class="span_url" translate="no">.yml</span> (<a href="#sintaxis-de-un-fichero-de-docker-compose">guía para definir este fichero</a>).
+                        <ul>
+                            <li>Ten en cuenta que en una carpeta solo debe haber un docker compose.</li>
+                        </ul>
+                    </li>
                     <li>Con el comando <span class="span_contenido" translate="no">docker compose</span> hay que indicar que se quiere crear e iniciar los contenedores con <span class="span_contenido" translate="no">up</span>, además de indicar la ruta del fichero <span class="span_url" translate="no">.yml</span> con <span class="span_contenido" translate="no">-f</span>:</li>
                 </ol>
                 <pre class="codigo" translate="no"><code class="bash">docker compose -f [Ruta del fichero].yml up</code></pre>
@@ -646,6 +650,14 @@ Código por byAd12
 
                 <p>Para eliminar un contenedor utiliza el modo <span class="span_contenido" translate="no">rm</span>:</p>
                 <pre class="codigo" translate="no"><code class="bash">docker compose -f [Ruta del fichero].yml rm</code></pre>
+
+                <p>
+                    Con el modo <span class="span_contenido" translate="no">ps</span> se pueden visualizar los contenedores creados a partir de Docker Compose
+                    (se debe situar en la misma carpeta donde esté el Docker Compose):
+                </p>
+                <pre class="codigo" translate="no"><code class="bash">docker compose ps</code></pre>
+
+                <p><u>Nota</u>: Si el fichero de Docker Compose se llama exactamente <span class="span_url" translate="no">docker-compose.yml</span>, no hace falta indicar el parámetro <span class="span_contenido" translate="no">-f</span>.</p>
             
             </div>
 
@@ -710,13 +722,19 @@ Código por byAd12
                         <tr>
                             <td><pre translate="no"><code class="yml">    volumes:
       - [Nombre_del_volumen]:[Ruta donde montará el volumen]</code></pre></td>
-                            <td>Monta uno o varios volúmenes del sistema anfitrión en una ruta local dentro del contenedor.</td>
+                            <td>
+                                Monta uno o varios volúmenes del sistema anfitrión en una ruta local dentro del contenedor.
+                                Si una ruta no existe, la crea.
+                            </td>
                         </tr>
                         
                         <tr>
                             <td><pre translate="no"><code class="yml">    volumes:
       - [Ruta del sistema del anfitrión]:[Ruta del contenedor]</code></pre></td>
-                            <td>Monta una o varias rutas del sistema de ficheros del anfitrión en una ruta local dentro del contenedor.</td>
+                            <td>
+                                Monta una o varias rutas del sistema de ficheros del anfitrión en una ruta local dentro del contenedor.
+                                Si una ruta no existe, la crea.
+                            </td>
                         </tr>
                         
                         <tr>
@@ -753,6 +771,43 @@ volumes:
                 <p class="Expl">
                     Si no se indica la configuración de un volumen, este usará la configuración por defecto y almacenará sus datos en una carpeta en
                     <span class="span_url" translate="no">/var/lib/docker/volumes/</span>.
+                </p>
+
+            </div>
+
+            <div>
+                <h3>Como escalar un contenedor de Docker Compose</h3>
+
+                <p>
+                    Para que un servicio sea escalable hay que asignarle un rango con puertos suficientes para que cada réplica tenga un puerto libre en el host anfitrión.
+                    Para ello, en el fichero de Docker Compose hay que modificar la sección <span class="span_contenido" translate="no">ports:</span> y definir un rango:
+                </p>
+                <pre class="codigo" translate="no"><code class="yml">services:
+  [Nombre_del_contenedor]:
+    # ...
+    ports:
+      - "[Rango_inicio]-[Rango_final]:[Puerto_contenedor]"</code></pre>
+                <p class="Expl">
+                    Un ejemplo de rango es <span class="span_contenido" translate="no">8080-8089:80</span>, que asigna 10 puertos (del <b>8080</b> al <b>8089</b>) en el anfitrión para el puerto <b>80</b> del contenedor.
+                    Con esto se podría crear hasta <b>10</b> réplicas del mismo servicio.
+                </p>
+
+                <p>Además, para que todas las réplicas trabajen con los mismos datos hay que configurar un volumen.</p>
+
+                <p>
+                    Con el siguiente comando puedes levantar un número concreto de réplicas de un servicio.
+                    Es útil para repartir el tráfico entre varios contenedores:
+                </p>
+                <pre class="codigo" translate="no"><code class="bash">docker compose scale [Nombre_contenedor]=[Número]</code></pre>
+
+                <p>
+                    Para comprobar que se han creado, ejecuta <span class="span_contenido" translate="no">docker ps</span>: 
+                    verás varios contenedores con un número al final del nombre, que identifica a cada réplica.
+                </p>
+
+                <p>
+                    Hay servicios como Wordpress que necesitan una configuración adicional para utilizar múltiples réplicas. 
+                    Sin configurar, por defecto Wordpress redirigirá todas las réplicas a una sola.
                 </p>
 
             </div>
