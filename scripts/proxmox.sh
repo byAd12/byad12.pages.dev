@@ -1500,7 +1500,7 @@ EOF
         version_actual=$(netbird version 2>/dev/null)
 
         printf "%b\n" \
-            " | ${Az}NETBIRD - OPCIONES ${Bl}" \
+            " | ${Az}NETBIRD - OPCIONES | NOTA ${Bl}" \
             " | ===================================== | =================" \
                 "${Ne}1${Bl} | Instalar y entrar en la red | ${esta_instalado}" \
                 "${Ne}2${Bl} | Cambiar la IP de este peer en la red | ${ip_actual}" \
