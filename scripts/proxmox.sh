@@ -1078,12 +1078,28 @@ EOF
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
 
+            read -p 'Modo de funcionamiento (master/replica/solo_voto/sin_cluster): ' modo_funcionamiento; [[ -z "${modo_funcionamiento// /}" || "${modo_funcionamiento}" == "exit" ]] && continue
+            
+            if [[ "${modo_funcionamiento}" != "replica" && "${modo_funcionamiento}" != "master" && "${modo_funcionamiento}" != "solo_voto" && "${modo_funcionamiento}" != "sin_cluster" ]]; then
+                echo -e "${Ro}Error: opción inválida.${Bl}"
+                continue
+            fi
+
             read -p 'Contraseña para el usuario pelican: ' passwd_pelican; [[ -z "${passwd_pelican// /}" || "${passwd_pelican}" == "exit" ]] && continue
-            read -p 'Dirección IP de este panel en Netbird: ' ip_en_netbird; [[ -z "${ip_en_netbird// /}" || "${ip_en_netbird}" == "exit" ]] && continue
-            echo -e "${Am_}  -> Solo puede haber un master. El resto son réplicas. Si se selecciona 'solo_voto', no se instalará el panel.${Bl}"
-            read -p 'Modo de funcionamiento (master/replica/solo_voto): ' modo_funcionamiento; [[ -z "${modo_funcionamiento// /}" || "${modo_funcionamiento}" == "exit" ]] && continue
-            read -p 'Indique las IPs de todas las bases de datos para formar un clúster separado por comas (sin espacios): ' ips_cluster; [[ -z "${ips_cluster// /}" || "${ips_cluster}" == "exit" ]] && continue
-            read -p 'Indique el nombre de este nodo para el cluster: ' nombre_nodo_cluster; [[ -z "${nombre_nodo_cluster// /}" || "${nombre_nodo_cluster}" == "exit" ]] && continue
+
+            if [[ "${modo_funcionamiento}" != "sin_cluster" ]]; then
+                read -p 'Dirección IP de este panel en Netbird: ' ip_en_netbird; [[ -z "${ip_en_netbird// /}" || "${ip_en_netbird}" == "exit" ]] && continue
+                echo -e "${Am_}  -> Solo puede haber un master. El resto son réplicas. Si se selecciona 'solo_voto', no se instalará el panel.${Bl}"
+                read -p 'Indique las IPs de todas las bases de datos para formar un clúster separado por comas (sin espacios): ' ips_cluster; [[ -z "${ips_cluster// /}" || "${ips_cluster}" == "exit" ]] && continue
+                read -p 'Indique el nombre de este nodo para el cluster: ' nombre_nodo_cluster; [[ -z "${nombre_nodo_cluster// /}" || "${nombre_nodo_cluster}" == "exit" ]] && continue
+            
+                # AQUÍ HACER QUE DEBA ESTAR EN NETBIRD
+
+                if ! ip -4 addr show | grep -qE "inet ${ip_en_netbird}/"; then
+                    echo -e "${Ro}Error: la IP '${Bl}${ip_en_netbird}${Ro}' no está asignada a ninguna interfaz en este contenedor.${Bl}"
+                    continue
+                fi
+            fi
 
             if [[ "${modo_funcionamiento}" == "replica" || "${modo_funcionamiento}" == "solo_voto" ]]; then
                 read -p 'Indique la IP del master del clúster: ' ip_master_cluster; [[ -z "${ip_master_cluster// /}" || "${ip_master_cluster}" == "exit" ]] && continue
@@ -1093,38 +1109,34 @@ EOF
                 read -p 'Indique el dominio completo del panel alojado en el máster (X.chemahosting.eu | sin https://): ' dominio_master_panel; [[ -z "${dominio_master_panel// /}" || "${dominio_master_panel}" == "exit" ]] && continue
             fi
 
-            if [[ "${modo_funcionamiento}" != "replica" && "${modo_funcionamiento}" != "master" && "${modo_funcionamiento}" != "solo_voto" ]]; then
-                echo -e "${Ro}Error: opción inválida.${Bl}"
-                continue
-            fi
-
-            # AQUÍ HACER QUE DEBA ESTAR EN NETBIRD
-
-            if ! ip -4 addr show | grep -qE "inet ${ip_en_netbird}/"; then
-                echo -e "${Ro}Error: la IP '${Bl}${ip_en_netbird}${Ro}' no está asignada a ninguna interfaz en este contenedor.${Bl}"
-                continue
-            fi
-
             # DEPENDENCIAS - COMÚN
 
             echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
             
-            echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}', '${Bl}mariadb-client${Az}' y '${Bl}galera-4${Az}'...${Bl}"
-            apt-get install -y mariadb-server mariadb-client galera-4
+            if [[ "${modo_funcionamiento}" == "sin_cluster" ]]; then
+                echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}' y '${Bl}mariadb-client${Az}'...${Bl}"
+                apt-get install -y mariadb-server mariadb-client
+            else
+                echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}', '${Bl}mariadb-client${Az}' y '${Bl}galera-4${Az}'...${Bl}"
+                apt-get install -y mariadb-server mariadb-client galera-4
+            fi
 
             echo -e "\n${Az}Habilitando el servicio '${Bl}mariadb${Az}'...${Bl}"
             systemctl enable --now mariadb
 
-            # MARIADB - COMENTAR BIND-ADDRESS DEL FICHERO DEFAULT
 
-            echo -e "\n${Az}Comentando '${Bl}bind-address${Az}' en '${Bl}50-server.cnf${Az}'...${Bl}"
-            sed -i -E 's/^([[:space:]]*)bind-address([[:space:]]*=)/#\1bind-address\2/' /etc/mysql/mariadb.conf.d/50-server.cnf
+            if [[ "${modo_funcionamiento}" != "sin_cluster" ]]; then
 
-            # MARIADB - COMENTAR BIND-ADDRESS DEL FICHERO DEFAULT
+                # MARIADB - COMENTAR BIND-ADDRESS DEL FICHERO DEFAULT
+                
+                echo -e "\n${Az}Comentando '${Bl}bind-address${Az}' en '${Bl}50-server.cnf${Az}'...${Bl}"
+                sed -i -E 's/^([[:space:]]*)bind-address([[:space:]]*=)/#\1bind-address\2/' /etc/mysql/mariadb.conf.d/50-server.cnf
 
-            echo -e "\n${Az}Configurando el clúster de '${Bl}galera-4${Az}' en '${Bl}99-galera-test.cnf${Az}'...${Bl}"
-            cat <<EOF > /etc/mysql/mariadb.conf.d/99-galera-test.cnf
+                # MARIADB - CONFIGURAR EL CLÚSTER
+
+                echo -e "\n${Az}Configurando el clúster de '${Bl}galera-4${Az}' en '${Bl}99-galera-test.cnf${Az}'...${Bl}"
+                cat <<EOF > /etc/mysql/mariadb.conf.d/99-galera-test.cnf
 [mariadb]
 binlog_format=ROW
 default_storage_engine=InnoDB
@@ -1140,21 +1152,23 @@ wsrep_node_address="${ip_en_netbird}"
 wsrep_sst_method=rsync
 EOF
 
-            echo -e "\n${Az}Deteniendo el servicio '${Bl}mariadb${Az}'...${Bl}"
-            systemctl stop mariadb
+                echo -e "\n${Az}Deteniendo el servicio '${Bl}mariadb${Az}'...${Bl}"
+                systemctl stop mariadb
 
-            if [[ "${modo_funcionamiento}" == "master" ]]; then
-                galera_new_cluster
-            else
-                systemctl start mariadb
+                if [[ "${modo_funcionamiento}" == "master" ]]; then
+                    galera_new_cluster
+                else
+                    systemctl start mariadb
+                fi
+
+                echo -e "\n${Az}Verificación del clúster:${Bl}"
+                mariadb -e "SHOW STATUS LIKE 'wsrep_cluster_size'; SHOW STATUS LIKE 'wsrep_cluster_status'; SHOW STATUS LIKE 'wsrep_local_state_comment';"
+
             fi
 
-            echo -e "\n${Az}Verificación del clúster:${Bl}"
-            mariadb -e "SHOW STATUS LIKE 'wsrep_cluster_size'; SHOW STATUS LIKE 'wsrep_cluster_status'; SHOW STATUS LIKE 'wsrep_local_state_comment';"
+            # MARIADB - CREAR LOS ROLES SOLO EN EL MASTER
 
-            # MARIADB - CREAR LOS ROLES SOLO EN EL MASTER EN EL MASTER
-
-            if [[ "${modo_funcionamiento}" == "master" ]]; then
+            if [[ "${modo_funcionamiento}" == "master" || "${modo_funcionamiento}" == "sin_cluster" ]]; then
 
                 echo -e "\n${Az}Creando la base de datos '${Bl}pelican${Az}'...${Bl}"
                 mariadb -e "CREATE DATABASE IF NOT EXISTS pelican CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
@@ -1173,7 +1187,7 @@ EOF
             fi
 
             if [[ "${modo_funcionamiento}" == "solo_voto" ]]; then
-                continue # No se instala el panel (para el ct en coruna1)
+                continue # No se instala el panel asi que termina aquí (para el ct en coruna1)
             fi
 
             ##############################################################
@@ -1276,9 +1290,9 @@ EOF
 
             # .ENV
 
-            if [[ $modo_funcionamiento == "master" ]]; then
+            if [[ $modo_funcionamiento == "master" || $modo_funcionamiento == "sin_cluster" ]]; then
                 echo -e "\n${Az}Iniciando el script de configuración de '${Bl}artisan${Az}'. Porfavor, configure lo siguiente:${Bl}"
-                echo -e "\n${Az}  -  '${Bl}Application URL${Az}' = '${Bl}http://(dominio del worker de cloudflare)${Az}'.${Bl}"
+                echo -e "\n${Az}  -  '${Bl}Application URL${Az}' = '${Bl}https://(dominio del worker de cloudflare)${Az}'.${Bl}"
                 echo ""
                 cd /var/www/pelican
                 php artisan p:environment:setup
@@ -1291,6 +1305,7 @@ EOF
                     read -p "Pulse ENTER para volver al menú: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
                     continue
                 }
+
             fi
 
             echo -e "\n${Az}Limpiando la caché de configuración de '${Bl}artisan${Az}'...${Bl}"
@@ -1306,7 +1321,7 @@ EOF
             (crontab -l -u www-data 2>/dev/null; echo "* * * * * php /var/www/pelican/artisan schedule:run >> /dev/null 2>&1") | crontab -u www-data -
             php /var/www/pelican/artisan p:environment:queue-service
 
-            # CRONTAB - CONFIGURAR UN WATCHER PARA QUE SI MASTER CAE, LA REPLICA EMPIEZA A EJECUTAR JOBS DE LA BD
+            # CRONTAB - CONFIGURAR UN WATCHER PARA QUE SI EL MASTER CAE, LA REPLICA EMPIEZA A EJECUTAR JOBS DE LA BD
 
             if [[ "${modo_funcionamiento}" == "replica" ]]; then
                 echo -e "\n${Az}Deshabilitando el servicio '${Bl}pelican-queue${Az}'...${Bl}"
@@ -1441,8 +1456,10 @@ EOF
 
                 if [[ "${permit_root_login}" == "s" ]]; then
                     echo -e "\n${Az}Cambiando la política '${Bl}PermitRootLogin${Az}' a '${Bl}yes${Az}'...${Bl}"
-                    sudo sed -i.bak '/^[[:space:]]*#\?[[:space:]]*PermitRootLogin\b/d' /etc/ssh/sshd_config
+                    sed -i.bak '/^[[:space:]]*#\?[[:space:]]*PermitRootLogin\b/d' /etc/ssh/sshd_config
+                    sed -i.bak '/^[[:space:]]*#\?[[:space:]]*PasswordAuthentication\b/d' /etc/ssh/sshd_config
                     echo "PermitRootLogin yes" >> /etc/ssh/sshd_config
+                    echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
 
                     echo -e "\n${Az}Reiniciando el servicio '${Bl}sshd${Az}'...${Bl}"
                     systemctl restart sshd
@@ -1453,7 +1470,7 @@ EOF
 
             echo -e "\n${Az}Listo! Ahora debes configurar un túnel para este host en el puerto 80 (HTTP).${Bl}"
 
-            if [[ "${modo_funcionamiento}" == "master" ]]; then
+            if [[ "${modo_funcionamiento}" == "master" || "${modo_funcionamiento}" == "sin_cluster" ]]; then
                 echo -e "${Az}Al acceder al túnel debes configurar lo siguiente:"
                 echo -e "\n  -  '${Bl}Driver de la base de datos${Az}' = '${Bl}MariaDB${Az}'."
                 echo -e "\n  -  '${Bl}Host de la base de datos${Az}' = '${Bl}127.0.0.1${Az}'."
