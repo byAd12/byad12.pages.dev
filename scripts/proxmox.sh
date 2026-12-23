@@ -1101,7 +1101,7 @@ EOF
                 fi
             fi
 
-            if [[ "${modo_funcionamiento}" == "replica" || "${modo_funcionamiento}" == "solo_voto" ]]; then
+            if [[ "${modo_funcionamiento}" == "replica" ]]; then
                 read -p 'Indique la IP del master del clúster: ' ip_master_cluster; [[ -z "${ip_master_cluster// /}" || "${ip_master_cluster}" == "exit" ]] && continue
             fi
             
@@ -1282,7 +1282,7 @@ server {
     }
 }
 EOF
-            sed -i "s/__SERVER_NAME__/${ip_local_panel}/g" /etc/nginx/sites-available/pelican.conf
+            sed -i "s|__SERVER_NAME__|${ip_local_panel}|g" /etc/nginx/sites-available/pelican.conf
             ln -sf /etc/nginx/sites-available/pelican.conf /etc/nginx/sites-enabled/pelican.conf
 
             echo -e "\n${Az}Comprobando al sintaxis de '${Bl}/etc/nginx/sites-enabled/pelican.conf${Az}'...${Bl}"
@@ -1401,7 +1401,7 @@ else
 fi
 EOF
                 dominio_limpio="${dominio_master_panel#https://}"; dominio_limpio="${dominio_limpio#http://}"; dominio_limpio="${dominio_limpio%/}"; sed -i "s|__PANEL_MASTER_DOMINIO__|${dominio_limpio}|g" /usr/local/bin/pelican-failover-watch.sh
-                sed -i "s/__MASTER_IP__/${ip_master_cluster}/g" /usr/local/bin/pelican-failover-watch.sh
+                sed -i "s|__MASTER_IP__|${ip_master_cluster}|g" /usr/local/bin/pelican-failover-watch.sh
                 chmod +x /usr/local/bin/pelican-failover-watch.sh
 
                 echo -e "\n${Az}Creando el servicio '${Bl}pelican-failover-watch${Az}'...${Bl}"
@@ -1477,7 +1477,7 @@ EOF
                 echo -e "\n  -  '${Bl}Nombre de usuario de la base de datos${Az}' = '${Bl}pelican${Az}'."
                 echo -e "\n  -  '${Bl}Nombre de la base de datos${Az}' = '${Bl}pelican${Az}'."
                 echo -e "\n  -  '${Bl}Puerto de la base de datos${Az}' = '${Bl}3306${Az}'."
-                echo -e "\n  -  '${Bl}Contraseña de la base de datos${Az}' = ${Bl}${passwd_pelican}${Az}."
+                echo -e "\n  -  '${Bl}Contraseña de la base de datos${Az}' = '${Bl}${passwd_pelican}${Az}'."
                 echo -e "\n  -  '${Bl}Controlador de caché${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
                 echo -e "\n  -  '${Bl}Driver de cola${Az}' = ${Bl}'Database'${Az} + Seleccionar ${Bl}'He realizado los dos pasos siguientes.'${Az}."
                 echo -e "\n  -  '${Bl}Driver de sesión${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
@@ -1491,7 +1491,7 @@ EOF
         2)
             clear
 
-            echo -e "\n${Az}Iniciando el script de instalación (${Bl}community-scripts.org${Az})...${Bl}"
+            echo -e "${Az}Iniciando el script de instalación (${Bl}community-scripts.org${Az})...${Bl}"
             bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/pelican-wings.sh)"
 
             ;;
