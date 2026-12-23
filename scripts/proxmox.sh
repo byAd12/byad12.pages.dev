@@ -1054,14 +1054,15 @@ EOF
 
         printf "%b\n" \
             " | ${Az}PELICAN - OPCIONES - PANEL WEB ${Bl}" \
-            " | ==============================" \
+            " | ================================" \
                 "${Ne}1${Bl} | Instalar el panel web" \
+                "${Ne}2${Bl} | Modificar la configuración local" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         printf "%b\n" \
             " | ${Az}PELICAN - OPCIONES - WINGS ${Bl}" \
             " | ==================================" \
-                "${Ne}2${Bl} | Instalar el wings en un contenedor" \
+                "${Ne}3${Bl} | Instalar el wings en un contenedor" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         read -p "Opción: ${Am}" var_sec
@@ -1486,9 +1487,30 @@ EOF
             ;;
 
         ##############################################################
-        # SERVICIOS - PELICAN - INSTALAR WINGS EN UN CONTENEDOR 
+        # SERVICIOS - PELICAN - MODIFICAR LA CONFIGURACIÓN LOCAL 
         ##############################################################
         2)
+            clear
+
+            if [[ ! -f /var/www/pelican/.env ]]; then
+                echo -e "${Ro}Error: no existe /var/www/pelican/.env.${Bl}"
+                continue
+            fi
+
+            read -p 'Con que editor deseas abrir la configuración? (nano/vi/...) ' editor_texto; [[ -z "${editor_texto// /}" || "${editor_texto}" == "exit" ]] && continue
+
+            echo -e "${Az}Realizando una copia de seguridad de '${Bl}/var/www/pelican/.env${Az}' a '${Bl}/var/www/pelican/.env.bak${Az}'...${Bl}"
+            cp /var/www/pelican/.env /var/www/pelican/.env.bak 2>/dev/null
+
+            echo -e "${Az}Abriendo '${Bl}/var/www/pelican/.env${Az}' con '${Bl}${editor_texto}${Az}'...${Bl}"
+            $editor_texto /var/www/pelican/.env
+
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PELICAN - INSTALAR WINGS EN UN CONTENEDOR 
+        ##############################################################
+        3)
             clear
 
             echo -e "${Az}Iniciando el script de instalación (${Bl}community-scripts.org${Az})...${Bl}"
