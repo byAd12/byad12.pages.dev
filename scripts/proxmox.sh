@@ -1082,12 +1082,14 @@ EOF
             read -p 'Dirección IP de este panel en Netbird: ' ip_en_netbird; [[ -z "${ip_en_netbird// /}" || "${ip_en_netbird}" == "exit" ]] && continue
             echo -e "${Am_}  -> Solo puede haber un master. El resto son réplicas. Si se selecciona 'solo_voto', no se instalará el panel.${Bl}"
             read -p 'Modo de funcionamiento (master/replica/solo_voto): ' modo_funcionamiento; [[ -z "${modo_funcionamiento// /}" || "${modo_funcionamiento}" == "exit" ]] && continue
-            echo -e "${Am_}  -> Solo puede haber un master. El resto son réplicas.${Bl}"
             read -p 'Indique las IPs de todas las bases de datos para formar un clúster separado por comas (sin espacios): ' ips_cluster; [[ -z "${ips_cluster// /}" || "${ips_cluster}" == "exit" ]] && continue
             read -p 'Indique el nombre de este nodo para el cluster: ' nombre_nodo_cluster; [[ -z "${nombre_nodo_cluster// /}" || "${nombre_nodo_cluster}" == "exit" ]] && continue
 
-            if [[ "${modo_funcionamiento}" == "replica" ]]; then
+            if [[ "${modo_funcionamiento}" == "replica" || "${modo_funcionamiento}" == "solo_voto" ]]; then
                 read -p 'Indique la IP del master del clúster: ' ip_master_cluster; [[ -z "${ip_master_cluster// /}" || "${ip_master_cluster}" == "exit" ]] && continue
+            fi
+            
+            if [[ "${modo_funcionamiento}" == "replica" ]]; then
                 read -p 'Indique el dominio completo del panel alojado en el máster (X.chemahosting.eu | sin https://): ' dominio_master_panel; [[ -z "${dominio_master_panel// /}" || "${dominio_master_panel}" == "exit" ]] && continue
             fi
 
@@ -1106,10 +1108,10 @@ EOF
             # DEPENDENCIAS - COMÚN
 
             echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
-            apt-get update -qq
+            apt-get update
             
             echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}', '${Bl}mariadb-client${Az}' y '${Bl}galera-4${Az}'...${Bl}"
-            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq mariadb-server mariadb-client galera-4
+            apt-get install -y mariadb-server mariadb-client galera-4
 
             echo -e "\n${Az}Habilitando el servicio '${Bl}mariadb${Az}'...${Bl}"
             systemctl enable --now mariadb
@@ -1178,16 +1180,11 @@ EOF
             # EMPIEZA LA INSTALACIÓN DEL PANEL
             ##############################################################
 
+            echo ""
             read -p "Pulse ENTER para continuar con la instalación del panel: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  El panel web debe estar en la misma red que la base de datos (VPN o red local).${Bl}"
-            echo -e ""
-            read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
-            echo -e ""
-
-            read -rp "Dominio completo del panel (X.chemahosting.eu): " fqdn_panel; [[ -z "${fqdn_panel// /}" || "${fqdn_panel}" == "exit" ]] && continue
+            read -rp "IP local de este panel: " ip_local_panel; [[ -z "${ip_local_panel// /}" || "${ip_local_panel}" == "exit" ]] && continue
 
             # DEPENDENCIAS
 
@@ -1271,7 +1268,7 @@ server {
     }
 }
 EOF
-            sed -i "s/__SERVER_NAME__/${fqdn_panel}/g" /etc/nginx/sites-available/pelican.conf
+            sed -i "s/__SERVER_NAME__/${ip_local_panel}/g" /etc/nginx/sites-available/pelican.conf
             ln -sf /etc/nginx/sites-available/pelican.conf /etc/nginx/sites-enabled/pelican.conf
 
             echo -e "\n${Az}Comprobando al sintaxis de '${Bl}/etc/nginx/sites-enabled/pelican.conf${Az}'...${Bl}"
@@ -1281,7 +1278,8 @@ EOF
 
             if [[ $modo_funcionamiento == "master" ]]; then
                 echo -e "\n${Az}Iniciando el script de configuración de '${Bl}artisan${Az}'. Porfavor, configure lo siguiente:${Bl}"
-                echo -e "\n${Az}  -  '${Bl}Application URL${Az}' = '${Bl}${fqdn_panel}${Az}'.${Bl}"
+                echo -e "\n${Az}  -  '${Bl}Application URL${Az}' = '${Bl}http://(dominio del worker de cloudflare)${Az}'.${Bl}"
+                echo ""
                 cd /var/www/pelican
                 php artisan p:environment:setup
                 
@@ -1290,6 +1288,7 @@ EOF
                 read -p "Cuando hayas permitido el acceso de ROOT en SSH, pulse ENTER para utilizar SCP: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
                 scp root@${ip_master_cluster}:/var/www/pelican/.env /var/www/pelican/ || {
                     echo -e "${Ro}Error al copiar .env desde el máster con SCP.${Bl}"
+                    read -p "Pulse ENTER para volver al menú: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
                     continue
                 }
             fi
@@ -1435,18 +1434,37 @@ EOF
             echo -e "\n${Az}Recargando el servicio '${Bl}php8.5-fpm${Az}'...${Bl}"
             systemctl reload php8.5-fpm
 
+            # PERMITIR EL ACCESO DE ROOT EN SSH
+
+            if [[ "${modo_funcionamiento}" == "master" ]]; then
+                read -p 'Deseas activar el acceso por root a este equipo para poder usar SCP en las réplicas (s/n)? ' permit_root_login; [[ -z "${permit_root_login// /}" || "${permit_root_login}" == "exit" ]] && continue
+
+                if [[ "${permit_root_login}" == "s" ]]; then
+                    echo -e "\n${Az}Cambiando la política '${Bl}PermitRootLogin${Az}' a '${Bl}yes${Az}'...${Bl}"
+                    sudo sed -i.bak '/^[[:space:]]*#\?[[:space:]]*PermitRootLogin\b/d' /etc/ssh/sshd_config
+                    echo "PermitRootLogin yes" >> /etc/ssh/sshd_config
+
+                    echo -e "\n${Az}Reiniciando el servicio '${Bl}sshd${Az}'...${Bl}"
+                    systemctl restart sshd
+                fi
+            fi
+
             # LISTO
 
-            echo -e "\n${Az}Listo! Ahora debes configurar un túnel para este host en el puerto 80 (HTTP).\nAl acceder al túnel debes configurar lo siguiente:"
-            echo -e "\n  -  '${Bl}Driver de la base de datos${Az}' = '${Bl}MariaDB${Az}'."
-            echo -e "\n  -  '${Bl}Host de la base de datos${Az}' = '${Bl}127.0.0.1${Az}'."
-            echo -e "\n  -  '${Bl}Nombre de usuario de la base de datos${Az}' = '${Bl}pelican${Az}'."
-            echo -e "\n  -  '${Bl}Nombre de la base de datos${Az}' = '${Bl}pelican${Az}'."
-            echo -e "\n  -  '${Bl}Puerto de la base de datos${Az}' = '${Bl}3306${Az}'."
-            echo -e "\n  -  '${Bl}Contraseña de la base de datos${Az}' = ${Bl}${passwd_pelican}${Az}."
-            echo -e "\n  -  '${Bl}Controlador de caché${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
-            echo -e "\n  -  '${Bl}Driver de cola${Az}' = ${Bl}'Database'${Az} + Seleccionar ${Bl}'He realizado los dos pasos siguientes.'${Az}."
-            echo -e "\n  -  '${Bl}Driver de sesión${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
+            echo -e "\n${Az}Listo! Ahora debes configurar un túnel para este host en el puerto 80 (HTTP).${Bl}"
+
+            if [[ "${modo_funcionamiento}" == "master" ]]; then
+                echo -e "${Az}Al acceder al túnel debes configurar lo siguiente:"
+                echo -e "\n  -  '${Bl}Driver de la base de datos${Az}' = '${Bl}MariaDB${Az}'."
+                echo -e "\n  -  '${Bl}Host de la base de datos${Az}' = '${Bl}127.0.0.1${Az}'."
+                echo -e "\n  -  '${Bl}Nombre de usuario de la base de datos${Az}' = '${Bl}pelican${Az}'."
+                echo -e "\n  -  '${Bl}Nombre de la base de datos${Az}' = '${Bl}pelican${Az}'."
+                echo -e "\n  -  '${Bl}Puerto de la base de datos${Az}' = '${Bl}3306${Az}'."
+                echo -e "\n  -  '${Bl}Contraseña de la base de datos${Az}' = ${Bl}${passwd_pelican}${Az}."
+                echo -e "\n  -  '${Bl}Controlador de caché${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
+                echo -e "\n  -  '${Bl}Driver de cola${Az}' = ${Bl}'Database'${Az} + Seleccionar ${Bl}'He realizado los dos pasos siguientes.'${Az}."
+                echo -e "\n  -  '${Bl}Driver de sesión${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
+            fi
 
             ;;
 
