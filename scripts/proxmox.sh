@@ -1439,6 +1439,7 @@ EOF
 
             echo -e "\n${Az}Asignando permisos...${Bl}"
             chown -R www-data:www-data /var/www/pelican
+            chown -R www-data:www-data /var/www/pelican/storage /var/www/pelican/bootstrap/cache
             find /var/www/pelican/storage /var/www/pelican/bootstrap/cache -type d -exec chmod 775 {} +
             find /var/www/pelican/storage /var/www/pelican/bootstrap/cache -type f -exec chmod 664 {} +
 
@@ -1515,6 +1516,8 @@ EOF
 
             echo -e "${Az}Iniciando el script de instalación (${Bl}community-scripts.org${Az})...${Bl}"
             bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/pelican-wings.sh)"
+
+            echo -e "\n${Az}Listo! En el panel ve a la sección '${Bl}admin/nodes${Az}' y añade un nuevo nodo.\nTras configurar el nuevo nodo tendrás que añadir un fichero en el wings y luego reiniciar el servicio llamado '${Bl}wings${Az}'.${Bl}"
 
             ;;
 
