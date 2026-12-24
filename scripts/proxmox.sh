@@ -1326,6 +1326,16 @@ EOF
                 echo ""
                 cd /var/www/pelican
                 php artisan p:environment:setup
+
+                echo -e "\n${Az}Configurando '${Bl}TRUSTED_PROXIES${Az}' en '${Bl}/var/www/pelican/.env${Az}'...${Bl}"
+                if grep -qE '^[[:space:]]*TRUSTED_PROXIES[[:space:]]*=' /var/www/pelican/.env; then
+                    sed -i -E 's/^[[:space:]]*TRUSTED_PROXIES[[:space:]]*=[[:space:]]*(""|'\'''\''|[[:space:]]*)$/TRUSTED_PROXIES=*/' /var/www/pelican/.env
+                else
+                    printf '\nTRUSTED_PROXIES=*\n' >> /var/www/pelican/.env
+                fi
+
+                echo -e "\n${Az}Limpiando la caché de '${Bl}artisan${Az}'...${Bl}"
+                su -s /bin/bash www-data -c "php artisan config:clear"
                 
             elif [[ $modo_funcionamiento == "replica" ]]; then
                 echo -e "\n${Az}Obteniendo el fichero '${Bl}.env${Az}' del master con '${Bl}scp${Az}'...${Bl}"
