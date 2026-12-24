@@ -4,6 +4,32 @@
 # -- https://www.chemahosting.eu
 
 ##############################################################
+# COLORES
+##############################################################
+Ne=$'\033[1m' # Texto en negrita
+Bl=$'\033[0m' # Resetear formato
+
+Ro=$'\033[31;1m'    # Texto en negrita y en rojo
+Ro_=$'\033[22;31m'  # Quita negrita (22) y pone rojo (31)
+
+Ve=$'\033[32;1m'    # Texto en negrita y en verde
+Ve_=$'\033[22;32m'  # Quita negrita (22) y pone verde (32)
+
+Am=$'\033[33;1m'    # Texto en negrita y en amarillo
+Am_=$'\033[22;33m'  # Quita negrita (22) y pone amarillo (33)
+
+Az=$'\033[34;1m'    # Texto en negrita y en azul
+Az_=$'\033[22;34m'  # Quita negrita (22) y pone azul (34)
+
+##############################################################
+# VERIFICACIÓN DE ROOT
+##############################################################
+if [[ $(whoami) != "root" ]]; then
+    echo -e "${Ne}Error:\n  ${Ro_}Solo se puede ejecutar este script con root.${Bl}\n"
+    exit
+fi
+
+##############################################################
 # VARIABLES
 ##############################################################
 dominio="chemahosting.eu"
@@ -19,9 +45,7 @@ export LC_ALL=C.UTF-8
 ##############################################################
 PAQUETES=()
 
-#command -v /usr/games/cowsay >/dev/null 2>&1 || PAQUETES+=("cowsay")
 command -v cmatrix >/dev/null 2>&1 || PAQUETES+=("cmatrix")
-command -v curl >/dev/null 2>&1 || PAQUETES+=("curl")
 
 if [ ${#PAQUETES[@]} -gt 0 ]; then
     apt-get update
@@ -40,24 +64,6 @@ if command -v cmatrix &> /dev/null; then
     wait $PID 2>/dev/null
 fi
 clear
-
-##############################################################
-# COLORES
-##############################################################
-Ne=$'\033[1m' # Texto en negrita
-Bl=$'\033[0m' # Resetear formato
-
-Ro=$'\033[31;1m'    # Texto en negrita y en rojo
-Ro_=$'\033[22;31m'  # Quita negrita (22) y pone rojo (31)
-
-Ve=$'\033[32;1m'    # Texto en negrita y en verde
-Ve_=$'\033[22;32m'  # Quita negrita (22) y pone verde (32)
-
-Am=$'\033[33;1m'    # Texto en negrita y en amarillo
-Am_=$'\033[22;33m'  # Quita negrita (22) y pone amarillo (33)
-
-Az=$'\033[34;1m'    # Texto en negrita y en azul
-Az_=$'\033[22;34m'  # Quita negrita (22) y pone azul (34)
 
 ##############################################################
 # DEFINIR BUCLE
@@ -134,8 +140,8 @@ while true; do
     1)
         clear
 
-        echo -e "${Bl}Nota:"
-        echo -e "${Az_}  Este script configura la hora del sistema y personaliza '${Bl}~/.bashrc${Az_}' con '${Bl}clear${Az_}' y '${Bl}fastfetch${Az_}'.${Bl}"
+        echo -e "${Ne}Nota:${Az_}"
+        echo -e "  Este script configura la hora del sistema y personaliza '${Bl}~/.bashrc${Az_}' con '${Bl}clear${Az_}' y '${Bl}fastfetch${Az_}'.${Bl}"
         echo -e ""
         read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
 
@@ -171,8 +177,8 @@ while true; do
     2)
         clear
 
-        echo -e "${Am}Requisitos:${Bl}"
-        echo -e "${Am_}  1.  Ejecutar la opción número '${Bl}1${Am_}' del script ('${Bl}Configuración inicial${Am_}') para sincronizar la hora del sistema.${Bl}"
+        echo -e "${Ne}Requisitos:${Am_}"
+        echo -e "  1.  Ejecutar la opción número '${Bl}1${Am_}' del script ('${Bl}Configuración de bashrc + hora${Am_}') para sincronizar la hora del sistema.${Bl}"
         echo -e ""
         read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
         echo -e ""
@@ -182,18 +188,18 @@ while true; do
 
         echo -e "\n${Az}Verificando los valores recibidos...${Bl}"
         if [[ ! "${hora}" =~ ^[0-9]+$ || ! "${minuto}" =~ ^[0-9]+$ || ! "${segundos}" =~ ^[0-9]+$ ]]; then
-            echo -e "${Ro}Error: ${Ro_}Solo se permiten números.${Bl}\n"
+            echo -e "${Ne}Error:\n  ${Ro_}Solo se permiten números.${Bl}\n"
             read -p "Pulse ENTER para reiniciar el programa:"
             continue
         fi
 
         if [[ "${hora}" -gt 23 || "${minuto}" -gt 59 ]]; then
-            echo -e "${Ro}Error: ${Ro_}La hora o minuto está fuera del rango esperado.${Bl}\n"
+            echo -e "${Ne}Error:\n  ${Ro_}La hora o minuto está fuera del rango esperado.${Bl}\n"
             read -p "Pulse ENTER para reiniciar el programa:"
             continue
         fi
 
-        echo -e "\n${Az}Instalando '${Bl}cron${Az}'...${Bl}"
+        echo -e "\n${Az}Instalando la dependencia '${Bl}cron${Az}'...${Bl}"
         apt-get install -y cron
 
         echo -e "\n${Az}Añadiendo la regla de apagado en '${Bl}/etc/cron.d/apagado_programado${Az}'...${Bl}"
@@ -211,8 +217,8 @@ while true; do
     3)
         clear
 
-        echo -e "${Bl}Nota:"
-        echo -e "${Az_}  Este script descarga y ejecuta un script del repositorio de GitHub '${Bl}Happyrobot33/PVEThemes${Az_}'.${Bl}"
+        echo -e "${Ne}Nota:${Az_}"
+        echo -e "  Este script descarga y ejecuta un script del repositorio de GitHub '${Bl}Happyrobot33/PVEThemes${Az_}'.${Bl}"
         echo -e ""
         read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
         echo -e ""
@@ -231,8 +237,8 @@ while true; do
         echo -e "${Az}Ejecutando el script '${Bl}install.sh${Az}'...${Bl}"
         ./PVEThemes/install.sh
 
-        echo -e "\n${Am}Importante:${Bl}"
-        echo -e "${Am_}  -  Elimina la caché de la página web y luego configure un tema personalizado en el apartado de '${Bl}temas${Am_}'.${Bl}"
+        echo -e "\n${Ne}Importante:${Am_}"
+        echo -e "  -  Elimina la caché de la página web y luego configure un tema personalizado en el apartado de '${Bl}temas${Am_}'.${Bl}"
 
         ;;
 
@@ -278,11 +284,11 @@ while true; do
         2)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  No tener ningún CT ni VM creada en el sistema.${Bl}"
-            echo -e "${Am_}  2.  Ejecutar la opción '${Bl}Instalar y entrar en Netbird${Am_}' del apartado de '${Bl}Netbird${Am_}'.${Bl}"
-            echo -e "${Am_}  3.  Seleccionar el nodo máster que creó el clúster.${Bl}"
-            echo -e "${Am_}  4.  Saber la contraseña del nodo máster.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  No tener ningún CT ni VM creada en el sistema."
+            echo -e "  2.  Ejecutar la opción '${Bl}Instalar y entrar en Netbird${Am_}' del apartado de '${Bl}Netbird${Am_}'."
+            echo -e "  3.  Seleccionar el nodo máster que creó el clúster."
+            echo -e "  4.  Saber la contraseña del nodo máster.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -292,7 +298,7 @@ while true; do
             echo -e "\n${Az}Comprobando la conexión con el nodo máster con un PING...${Bl}"
             ping -c 2 "${nodo_nombre}"
             if [[ $? -ne 0 ]]; then
-                echo -e "${Ro}Error: ${Ro_}No se puede contactar con '${Bl}${nodo_nombre}${Ro}'.${Bl}\n"
+                echo -e "${Ne}Error:\n  ${Ro_}No se puede alcanzar el nodo '${Bl}${nodo_nombre}${Ro_}'.${Bl}\n"
                 read -p "Pulse ENTER para reiniciar el programa:"
                 continue
             fi
@@ -324,7 +330,7 @@ while true; do
                 echo -e "\n${Az}Intentando quitar del clúster al nodo '${Bl}${nodo_nombre}${Az}'...${Bl}"
                 pvecm del "${nodo_nombre}"
             else
-                echo -e "${Ro}Error: ${Ro_}La contraseña es incorrecta.${Bl}"
+                echo -e "${Ne}Error:\n  ${Ro_}La contraseña es incorrecta.${Bl}"
             fi
 
             ;;
@@ -335,8 +341,8 @@ while true; do
         4)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  Solo puedes ejecutar esta opción en el nodo maestro.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  Solo puedes ejecutar esta opción en el nodo maestro.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -377,7 +383,7 @@ while true; do
                 echo -e "\n${Az}Deshabilitando el servicio '${Bl}corosync${Az}'...${Bl}"
                 systemctl disable corosync
             else
-                echo -e "${Ro}Error: ${Ro_}La contraseña es incorrecta.${Bl}"
+                echo -e "${Ne}Error:\n  ${Ro_}La contraseña es incorrecta.${Bl}"
             fi
 
             ;;
@@ -414,8 +420,8 @@ while true; do
         1)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  Solo puedes ejecutar esta opción en el nodo maestro.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  Solo puedes ejecutar esta opción en el nodo maestro.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -557,12 +563,18 @@ while true; do
         1)
             clear
 
-            echo -e "${Am_}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  El administrador debe estar activo para permitir el inicio de sesión.${Bl}"
-            echo -e "${Am_}  2.  Tener un sistema Debian/Ubuntu con AMD64.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  El administrador debe estar activo para permitir el inicio de sesión."
+            echo -e "  2.  Tener un sistema Debian/Ubuntu con AMD64.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
+
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt-get update
+
+            echo -e "\n${Az}Instalando la dependencia '${Bl}curl${Az}'...${Bl}"
+            apt-get install -y curl
 
             echo -e "${Az}Instalando Cloudflared AMD64 desde GitHub...${Bl}"
             curl -L https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64.deb -o cloudflared.deb
@@ -590,10 +602,10 @@ while true; do
         2)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  Ejecutar la opción '${Bl}Instalar e iniciar sesión${Am_}' del apartado de '${Bl}Cloudflared${Am_}'.${Bl}"
-            echo -e "${Am_}  2.  El administrador debe eliminar el registro DNS si existe.${Bl}"
-            echo -e "${Am_}  3.  No tener ningún túnel previamente creado.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  Ejecutar la opción '${Bl}Instalar e iniciar sesión${Am_}' del apartado de '${Bl}Cloudflared${Am_}'."
+            echo -e "  2.  El administrador debe eliminar el registro DNS si existe."
+            echo -e "  3.  No tener ningún túnel previamente creado.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -655,6 +667,12 @@ EOF
         3)
             clear
 
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt-get update
+
+            echo -e "\n${Az}Instalando las dependencias '${Bl}ca-certificates${Az}' y '${Bl}curl${Az}'...${Bl}"
+            apt-get install -y ca-certificates curl
+
             echo -e "${Az}Versión del servicio '${Bl}cloudflared${Az}' antes de la actualización:${Bl}"
             cloudflared --version
 
@@ -663,7 +681,7 @@ EOF
             curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg | tee /etc/apt/keyrings/cloudflare-main.gpg >/dev/null
             echo "deb [signed-by=/etc/apt/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared bookworm main" | tee /etc/apt/sources.list.d/cloudflare-main.list
 
-            echo -e "\n${Az}Actualizando los paquetes con APT...${Bl}"
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
 
             echo -e "\n${Az}Actualizando el paquete '${Bl}cloudflared${Az}'...${Bl}"
@@ -683,9 +701,9 @@ EOF
         4)
             clear
 
-            echo -e "${Am}Aviso:${Bl}"
-            echo -e "${Am_}  -  Los túneles creados se eliminarán localmente, pero no en Cloudflare.${Bl}"
-            echo -e "${Am_}  -  Los registros DNS deben eliminarse manualmente.${Bl}"
+            echo -e "${Ne}Importante:${Am_}"
+            echo -e "  -  Los túneles creados se eliminarán localmente, pero no en Cloudflare."
+            echo -e "  -  Los registros DNS deben eliminarse manualmente.${Bl}"
             echo -e ""
 
             echo -e "\n${Az}Deteniendo el servicio '${Bl}cloudflared${Az}'...${Bl}"
@@ -742,15 +760,17 @@ EOF
         1)
             clear
 
-            echo -e "${Am}Aviso:${Bl}"
-            echo -e "${Am_}  -  Esta instalación se basa en un sistema Debian.${Bl}"
+            echo -e "${Ne}Importante:${Am_}"
+            echo -e "  -  Esta instalación se basa en un sistema Debian.${Bl}"
             echo -e ""
 
             echo -e "${Az}Desinstalando paquetes conflictivos...${Bl}"
             apt-get remove $(dpkg --get-selections docker.io docker-compose docker-doc podman-docker containerd runc | cut -f1)
 
-            echo -e "\n${Az}Instalando las dependencias '${Bl}ca-certificates${Az}' y '${Bl}curl${Az}'...${Bl}"
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
+
+            echo -e "\n${Az}Instalando las dependencias '${Bl}ca-certificates${Az}' y '${Bl}curl${Az}'...${Bl}"
             apt-get install -y ca-certificates curl
 
             echo -e "\n${Az}Añadiendo el repositorio oficial de Docker...${Bl}"
@@ -764,9 +784,10 @@ Suites: $(. /etc/os-release && echo "${VERSION_CODENAME}")
 Components: stable
 Signed-By: /etc/apt/keyrings/docker.asc
 EOF
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt-get update
 
             echo -e "\n${Az}Instalando docker mediante APT...${Bl}"
-            apt-get update
             apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
             
             echo -e "\n${Az}Habilitando el servicio '${Bl}docker${Az}'...${Bl}"
@@ -784,9 +805,9 @@ EOF
         2)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  El administrador debe eliminar el registro DNS si existe.${Bl}"
-            echo -e "${Am_}  2.  Debes tener el API TOKEN de Cloudflare.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  El administrador debe eliminar el registro DNS si existe."
+            echo -e "  2.  Debes tener el API TOKEN de Cloudflare.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -840,8 +861,8 @@ EOF
         1)
             clear
 
-            echo -e "${Bl}Nota:"
-            echo -e "${Az_}  Puedes editar esta configuración en un futuro con el fichero '${Bl}/etc/exports${Az_}'.${Bl}"
+            echo -e "${Bl}Nota:${Az_}"
+            echo -e "  Puedes editar esta configuración en un futuro con el fichero '${Bl}/etc/exports${Az_}'.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -849,7 +870,7 @@ EOF
             read -p 'Carpeta local a compartir: ' carpeta_local; [[ -z "${carpeta_local// /}" || "${carpeta_local}" == "exit" ]] && continue
 
             echo -e ""
-            echo -e "${Az}Tipo de permisos:${Bl}"
+            echo -e "${Ne}Tipo de permisos:"
             echo -e "${Az_}  '${Bl}rw${Az_}': READ + WRITE.${Bl}"
             echo -e "${Az_}  '${Bl}ro${Az_}': READ ONLY.${Bl}"
             echo -e ""
@@ -857,7 +878,7 @@ EOF
             read -p 'Permisos (rw,ro): ' permisos; [[ -z "${permisos// /}" || "${permisos}" == "exit" ]] && continue        
             
             echo -e ""
-            echo -e "${Az}A quien dar permisos:${Bl}"
+            echo -e "${Ne}A quien dar permisos:"
             echo -e "${Az_}  '${Bl}*${Az_}': Pueden acceder todos los equipos.${Bl}"
             echo -e "${Az_}  '${Bl}Dirección_red/Máscara${Az_}': Pueden acceder todos los equipos con una IP dentro de esta subred.${Bl}"
             echo -e "${Az_}  '${Bl}IPv4${Az_}': Solo puede acceder el equipo con esta IP.${Bl}"
@@ -915,9 +936,9 @@ EOF
         1)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  Hay que tener python previamente instalado.${Bl}"
-            echo -e "${Am_}  2.  Al principio del fichero .py debe haber esta línea: '${Bl}#!/usr/bin/env python3${Am_}'.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  Hay que tener python previamente instalado."
+            echo -e "  2.  Al principio del fichero .py debe haber esta línea: '${Bl}"'#!/usr/bin/env python3'"${Am_}'.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -926,7 +947,7 @@ EOF
 
             echo -e "\n${Az}Realizando las verificaciones necesarias...${Bl}"
             if [[ ! -f "${ruta_fichero}" ]]; then
-                echo -e "${Ro}Error: ${Ro_}El fichero no existe.${Bl}\n"
+                echo -e "${Ne}Error:\n  ${Ro_}El fichero no existe.${Bl}\n"
                 read -p "Pulse ENTER para reiniciar el programa:"
                 continue
             fi
@@ -971,8 +992,8 @@ EOF
             echo -e "\n${Az}Verificando el estado del servicio '${Bl}script-python${Az}'...${Bl}"
             systemctl status --no-pager script-python.service
 
-            echo -e "${Bl}Nota:"
-            echo -e "${Am_}  En caso de error utilice el siguiente comando: '${Bl}tail -f /var/log/script-python.log${Am_}'.${Bl}"
+            echo -e "${Ne}Nota:${Az_}"
+            echo -e "  En caso de error utilice el siguiente comando: '${Bl}tail -f /var/log/script-python.log${Az_}'.${Bl}"
             
             ;;
 
@@ -983,6 +1004,9 @@ EOF
             clear
 
             read -p 'Webhook de Discord: ' webhook; [[ -z "${webhook// /}" || "${webhook}" == "exit" ]] && continue
+
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt-get update
 
             echo -e "\n${Az}Instalando la dependencia '${Bl}curl${Az}'...${Bl}"
             apt-get install -y curl
@@ -1033,8 +1057,9 @@ EOF
                 echo -e "${Ro}El hook ya existe en '${Bl}/etc/bash.bashrc${Ro}', omitiendo...${Bl}"
             fi
 
-            echo -e "\n${Am}Importante:${Bl}"
-            echo -e "${Am_}  -  REINICIA LA SESIÓN para activar las alertas.${Bl}"
+            echo -e "\n${Ne}Importante:${Am_}"
+            echo -e "  -  REINICIA LA SESIÓN para activar las alertas.${Bl}"
+            
             ;;
 
         ##############################################################
@@ -1082,7 +1107,7 @@ EOF
             read -p 'Modo de funcionamiento (master/replica/solo_voto/sin_cluster): ' modo_funcionamiento; [[ -z "${modo_funcionamiento// /}" || "${modo_funcionamiento}" == "exit" ]] && continue
             
             if [[ "${modo_funcionamiento}" != "replica" && "${modo_funcionamiento}" != "master" && "${modo_funcionamiento}" != "solo_voto" && "${modo_funcionamiento}" != "sin_cluster" ]]; then
-                echo -e "${Ro}Error: opción inválida.${Bl}"
+                echo -e "${Ne}Error:\n  ${Ro_}Opción inválida.${Bl}"
                 continue
             fi
 
@@ -1097,7 +1122,7 @@ EOF
                 # AQUÍ HACER QUE DEBA ESTAR EN NETBIRD
 
                 if ! ip -4 addr show | grep -qE "inet ${ip_en_netbird}/"; then
-                    echo -e "${Ro}Error: la IP '${Bl}${ip_en_netbird}${Ro}' no está asignada a ninguna interfaz en este contenedor.${Bl}"
+                    echo -e "${Ne}Error:\n  ${Ro_}La dirección IP '${Bl}${ip_en_netbird}${Ro_}' no está asignada a ninguna interfaz en este contenedor.${Bl}"
                     continue
                 fi
             fi
@@ -1116,10 +1141,10 @@ EOF
             apt-get update
             
             if [[ "${modo_funcionamiento}" == "sin_cluster" ]]; then
-                echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}' y '${Bl}mariadb-client${Az}'...${Bl}"
+                echo -e "\n${Az}Instalando las dependencias '${Bl}mariadb-server${Az}' y '${Bl}mariadb-client${Az}'...${Bl}"
                 apt-get install -y mariadb-server mariadb-client
             else
-                echo -e "\n${Az}Instalando '${Bl}mariadb-server${Az}', '${Bl}mariadb-client${Az}' y '${Bl}galera-4${Az}'...${Bl}"
+                echo -e "\n${Az}Instalando las dependencias '${Bl}mariadb-server${Az}', '${Bl}mariadb-client${Az}' y '${Bl}galera-4${Az}'...${Bl}"
                 apt-get install -y mariadb-server mariadb-client galera-4
             fi
 
@@ -1189,10 +1214,25 @@ EOF
                 mariadb -e "GRANT ALL PRIVILEGES ON pelican.* TO 'pelican'@'%';"
                 mariadb -e "GRANT ALL PRIVILEGES ON pelican.* TO 'pelican'@'localhost';"
 
-                echo -e "\n${Az}Recargando los privilegios de mariadb...${Bl}"
+                echo -e "\n${Az}Recargando los privilegios de '${Bl}mariadb${Az}'...${Bl}"
                 mariadb -e "FLUSH PRIVILEGES;"
 
             fi
+
+            echo -e "\n${Az}Configurando que '${Bl}netbird${Az}' se inicie antes que '${Bl}mariadb${Az}'...${Bl}"
+            mkdir -p /etc/systemd/system/mariadb.service.d
+            cat <<'EOF' > /etc/systemd/system/mariadb.service.d/netbird.conf
+[Unit]
+After=netbird.service network-online.target
+Wants=netbird.service
+
+[Service]
+Restart=on-failure
+RestartSec=10s
+EOF
+
+            echo -e "\n${Az}Recargando la configuración del sistema...${Bl}"
+            systemctl daemon-reload
 
             if [[ "${modo_funcionamiento}" == "solo_voto" ]]; then
                 continue # No se instala el panel asi que termina aquí (para el ct en coruna1)
@@ -1213,7 +1253,7 @@ EOF
             echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
 
-            echo -e "\n${Az}Instalando las dependencias necesarias...${Bl}"
+            echo -e "\n${Az}Instalando las dependencias '${Bl}ca-certificates${Az}', '${Bl}gnupg${Az}', '${Bl}lsb-release${Az}', '${Bl}apt-transport-https${Az}', '${Bl}tar${Az}', '${Bl}unzip${Az}' y '${Bl}nginx${Az}'...${Bl}"
             apt-get install -y curl ca-certificates gnupg lsb-release apt-transport-https tar unzip nginx
             
             echo -e "\n${Az}Añadiendo repositorios en el sistema...${Bl}"
@@ -1224,7 +1264,7 @@ EOF
             echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
 
-            echo -e "\n${Az}Instalando '${Bl}php8.5${Az}'...${Bl}"
+            echo -e "\n${Az}Instalando la dependencia '${Bl}php8.5${Az}'...${Bl}"
             apt-get install -y php8.5 php8.5-{gd,mysql,mbstring,bcmath,xml,curl,zip,intl,sqlite3,fpm}
 
             # CREAR CARPETAS Y PANEL
@@ -1341,7 +1381,7 @@ EOF
                 echo -e "\n${Az}Obteniendo el fichero '${Bl}.env${Az}' del master con '${Bl}scp${Az}'...${Bl}"
                 read -p "Cuando hayas permitido el acceso de ROOT en SSH, pulse ENTER para utilizar SCP: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
                 scp root@${ip_master_cluster}:/var/www/pelican/.env /var/www/pelican/ || {
-                    echo -e "${Ro}Error al copiar .env desde el máster con SCP.${Bl}"
+                    echo -e "${Ne}Error:\n  ${Ro_}No se pudo copiar el fichero .env desde el nodo master mediante SCP.${Bl}"
                     read -p "Pulse ENTER para volver al menú: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
                     continue
                 }
@@ -1519,19 +1559,22 @@ EOF
 
             # LISTO
 
-            echo -e "\n${Az}Listo! Ahora debes configurar un túnel para este host en el puerto 80 (HTTP).${Bl}"
+            echo -e "\n${Ve}Listo! ${Bl}"
+
+            echo -e "\n${Ne}Pasos para realizar en la terminal del panel:${Az_}"
+            echo -e "  1.  Crear un nuevo túnel de Cloudflare con destino el puerto '${Bl}80${Az_}' (HTTP).${Bl}"
 
             if [[ "${modo_funcionamiento}" == "master" || "${modo_funcionamiento}" == "sin_cluster" ]]; then
-                echo -e "${Az}Al acceder al túnel debes configurar lo siguiente:"
-                echo -e "\n  -  '${Bl}Driver de la base de datos${Az}' = '${Bl}MariaDB${Az}'."
-                echo -e "\n  -  '${Bl}Host de la base de datos${Az}' = '${Bl}127.0.0.1${Az}'."
-                echo -e "\n  -  '${Bl}Nombre de usuario de la base de datos${Az}' = '${Bl}pelican${Az}'."
-                echo -e "\n  -  '${Bl}Nombre de la base de datos${Az}' = '${Bl}pelican${Az}'."
-                echo -e "\n  -  '${Bl}Puerto de la base de datos${Az}' = '${Bl}3306${Az}'."
-                echo -e "\n  -  '${Bl}Contraseña de la base de datos${Az}' = '${Bl}${passwd_pelican}${Az}'."
-                echo -e "\n  -  '${Bl}Controlador de caché${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
-                echo -e "\n  -  '${Bl}Driver de cola${Az}' = ${Bl}'Database'${Az} + Seleccionar ${Bl}'He realizado los dos pasos siguientes.'${Az}."
-                echo -e "\n  -  '${Bl}Driver de sesión${Az}' = ${Bl}'Filesystem'${Az}.${Bl}"
+                echo -e "\n${Ne}En el instalador web de pelican debes configurar los siguientes valores:${Az_}"
+                echo -e "  -  Driver de la base de datos = '${Bl}MariaDB${Az_}'."
+                echo -e "  -  Host de la base de datos = '${Bl}127.0.0.1${Az_}'."
+                echo -e "  -  Nombre de usuario de la base de datos = '${Bl}pelican${Az_}'."
+                echo -e "  -  Nombre de la base de datos = '${Bl}pelican${Az_}'."
+                echo -e "  -  Puerto de la base de datos = '${Bl}3306${Az_}'."
+                echo -e "  -  Contraseña de la base de datos = '${Bl}${passwd_pelican}${Az_}'."
+                echo -e "  -  Controlador de caché = ${Bl}'Filesystem'${Az_}."
+                echo -e "  -  Driver de cola = ${Bl}'Database'${Az_} + Seleccionar ${Bl}'He realizado los dos pasos siguientes.'${Az_}."
+                echo -e "  -  Driver de sesión = ${Bl}'Filesystem'${Az_}.${Bl}"
             fi
 
             ;;
@@ -1543,7 +1586,7 @@ EOF
             clear
 
             if [[ ! -f /var/www/pelican/.env ]]; then
-                echo -e "${Ro}Error: no existe /var/www/pelican/.env.${Bl}"
+                echo -e "${Ne}Error:\n  ${Ro_}No existe el fichero '/var/www/pelican/.env'.${Bl}"
                 continue
             fi
 
@@ -1563,10 +1606,30 @@ EOF
         3)
             clear
 
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt-get update
+
+            echo -e "\n${Az}Instalando la dependencia '${Bl}curl${Az}'...${Bl}"
+            apt-get install -y curl
+
             echo -e "${Az}Iniciando el script de instalación (${Bl}community-scripts.org${Az})...${Bl}"
             bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/pelican-wings.sh)"
 
-            echo -e "\n${Az}Listo! En el panel ve a la sección '${Bl}admin/nodes${Az}' y añade un nuevo nodo.\nTras configurar el nuevo nodo tendrás que añadir un fichero en el wings y luego reiniciar el servicio llamado '${Bl}wings${Az}'.${Bl}"
+            echo -e "\n${Ve}Listo! ${Bl}"
+
+            echo -e "\n${Ne}Pasos para realizar en el panel:${Az_}"
+            echo -e "  1.  Ir a la sección '${Bl}admin/nodes${Az_}' y pulsar en '${Bl}Crear node${Az_}'."
+            echo -e "  2.  Indicar el nombre de dominio, el puerto del daemon / API y seleccionar comunicación sobre '${Bl}HTTPS (SSL)${Az_}'."
+            echo -e "  3.  Indicar el puerto dedicado a SFTP."
+            echo -e "  4.  Copiar el contenido generado para el fichero '${Bl}/etc/pelican/config.yml${Az_}'.${Bl}"
+            
+            echo -e "\n${Ne}Pasos para realizar en la terminal del wings:${Az_}"
+            echo -e "  1.  Añadir un nuevo fichero (${Bl}/etc/pelican/config.yml${Az_})."
+            echo -e "        -  Modificar las rutas donde se situan los ficheros del certificado SSL."
+            echo -e "  2.  Reiniciar el servicio '${Bl}wings${Az_}' con '${Bl}systemctl${Az_}'."
+            echo -e "  3.  Crear la carpeta '${Bl}/etc/certs${Az_}'."
+            echo -e "  4.  Crear el certificado SSL: '${Bl}/etc/certs/fullchain.pem${Az_}' y '${Bl}/etc/certs/privkey.pem${Az_}'."
+            echo -e "  5.  Abrir los puertos necesarios en el router.${Bl}"
 
             ;;
 
@@ -1609,17 +1672,20 @@ EOF
         1)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  Debes tener el Set-up key de Netbird.${Bl}"
-            echo -e "${Am_}  2.  Un administrador debe cambiar la IPv4 desde el panel de administración.${Bl}"
-            echo -e "${Am_}  3.  La IPv4 que se vaya a configurar debe estar libre.${Bl}"
-            echo -e "${Am_}  4.  Se debe eliminar del fichero '${Bl}/etc/hosts${Am_}' cualquier registro antiguo.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  Debes tener el Set-up key de Netbird."
+            echo -e "  2.  Un administrador debe cambiar la IPv4 desde el panel de administración."
+            echo -e "  3.  La IPv4 que se vaya a configurar debe estar libre."
+            echo -e "  4.  Se debe eliminar del fichero '${Bl}/etc/hosts${Am_}' cualquier registro antiguo.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
 
             read -p 'Set-up key de Netbird: ' llave_netbird; [[ -z "${llave_netbird// /}" || "${llave_netbird}" == "exit" ]] && continue
             read -p 'Nombre que se le asignará en NetBird: ' nombre_equipo; [[ -z "${nombre_equipo// /}" || "${nombre_equipo}" == "exit" ]] && continue
+
+            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            apt-get update
 
             echo -e "\n${Az}Instalando la dependencia '${Bl}curl${Az}'...${Bl}"
             apt-get install -y curl
@@ -1666,11 +1732,11 @@ EOF
         2)
             clear
 
-            echo -e "${Am}Requisitos:${Bl}"
-            echo -e "${Am_}  1.  Debes tener el Set-up key de Netbird.${Bl}"
-            echo -e "${Am_}  2.  Un administrador debe cambiar la IPv4 desde el panel de administración.${Bl}"
-            echo -e "${Am_}  3.  La IPv4 que se vaya a configurar debe estar libre.${Bl}"
-            echo -e "${Am_}  4.  Se debe eliminar del fichero '${Bl}/etc/hosts${Am_}' cualquier registro antiguo.${Bl}"
+            echo -e "${Ne}Requisitos:${Am_}"
+            echo -e "  1.  Debes tener el Set-up key de Netbird."
+            echo -e "  2.  Un administrador debe cambiar la IPv4 desde el panel de administración."
+            echo -e "  3.  La IPv4 que se vaya a configurar debe estar libre."
+            echo -e "  4.  Se debe eliminar del fichero '${Bl}/etc/hosts${Am_}' cualquier registro antiguo.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
@@ -1697,9 +1763,9 @@ EOF
         3)
             clear
 
-            echo -e "${Am}Aviso:${Bl}"
-            echo -e "${Am_}  -  La conexión a la red de NetBird será interrumpida si hay una nueva versión disponible.${Bl}"
-            echo -e "${Am_}  -  Si se requiere, se deberá autentificar manualmente a la red.${Bl}"
+            echo -e "${Ne}Importante:${Am_}"
+            echo -e "  -  La conexión a la red de NetBird será interrumpida si hay una nueva versión disponible."
+            echo -e "  -  Si se requiere, se deberá autentificar manualmente a la red.${Bl}"
             echo -e ""
 
             echo -e "${Az}Versión del servicio '${Bl}netbird${Az}' antes de la actualización:${Bl}"
