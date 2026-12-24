@@ -1126,6 +1126,13 @@ EOF
             echo -e "\n${Az}Habilitando el servicio '${Bl}mariadb${Az}'...${Bl}"
             systemctl enable --now mariadb
 
+            echo -e "\n${Az}Esperando a que MariaDB acepte conexiones...${Bl}"
+            for i in $(seq 1 30); do
+                if mariadb -e "SELECT 1;" >/dev/null 2>&1; then
+                    break
+                fi
+                sleep 1
+            done
 
             if [[ "${modo_funcionamiento}" != "sin_cluster" ]]; then
 
@@ -1222,7 +1229,7 @@ EOF
 
             # CREAR CARPETAS Y PANEL
 
-            echo -e "\n${Az}Creando la carpeta '${Bl}/var/www/pterodactyl${Az}'...${Bl}"
+            echo -e "\n${Az}Creando la carpeta '${Bl}/var/www/pelican${Az}'...${Bl}"
             mkdir -p /var/www/pelican
             cd /var/www/pelican
 
@@ -1289,6 +1296,28 @@ EOF
             echo -e "\n${Az}Comprobando al sintaxis de '${Bl}/etc/nginx/sites-enabled/pelican.conf${Az}'...${Bl}"
             nginx -t
 
+            # MODIFICAR memory_limit EN PHP
+
+            echo -e "\n${Az}Modificando '${Bl}memory_limit${Az}' a '${Bl}1G${Az}'...${Bl}"
+            for ini_file in /etc/php/8.5/fpm/php.ini /etc/php/8.5/cli/php.ini; do
+                if [ -f "${ini_file}" ]; then
+                    sed -i -E 's/^[;[:space:]]*memory_limit[[:space:]]*=.*/memory_limit = 1G/' "${ini_file}"
+                    grep -qE '^[[:space:]]*memory_limit[[:space:]]*=' "${ini_file}" || echo 'memory_limit = 1G' >> "${ini_file}"
+                fi
+            done
+
+            pool_file="/etc/php/8.5/fpm/pool.d/www.conf"
+            if [ -f "${pool_file}" ]; then
+                sed -i -E '/^[;[:space:]]*php_admin_value\[memory_limit\][[:space:]]*=/d' "${pool_file}"
+                echo 'php_admin_value[memory_limit] = 1G' >> "${pool_file}"
+            fi
+
+            echo -e "\n${Az}Verificando configuración de PHP 8.5 FPM...${Bl}"
+            php-fpm8.5 -tt
+
+            echo -e "\n${Az}Recargando el servicio '${Bl}php8.5-fpm${Az}'...${Bl}"
+            systemctl reload php8.5-fpm
+
             # .ENV
 
             if [[ $modo_funcionamiento == "master" || $modo_funcionamiento == "sin_cluster" ]]; then
@@ -1319,7 +1348,11 @@ EOF
             echo -e "\n${Az}  -  '${Bl}Queue worker service name${Az}' = '${Bl}pelican-queue${Az}'.${Bl}"
             echo -e "\n${Az}  -  '${Bl}Webserver User${Az}' = '${Bl}www-data${Az}'.${Bl}"
             echo -e "\n${Az}  -  '${Bl}Webserver Group${Az}' = '${Bl}www-data${Az}'.${Bl}"
-            (crontab -l -u www-data 2>/dev/null; echo "* * * * * php /var/www/pelican/artisan schedule:run >> /dev/null 2>&1") | crontab -u www-data -
+            CRON_PELICAN="* * * * * php /var/www/pelican/artisan schedule:run >> /dev/null 2>&1"
+            CURRENT_CRON="$(crontab -l -u www-data 2>/dev/null || true)"
+            if ! printf '%s\n' "${CURRENT_CRON}" | grep -qF "${CRON_PELICAN}"; then
+                { printf '%s\n' "${CURRENT_CRON}" | sed '/^[[:space:]]*$/d'; printf '%s\n' "${CRON_PELICAN}"; } | crontab -u www-data -
+            fi
             php /var/www/pelican/artisan p:environment:queue-service
 
             # CRONTAB - CONFIGURAR UN WATCHER PARA QUE SI EL MASTER CAE, LA REPLICA EMPIEZA A EJECUTAR JOBS DE LA BD
@@ -1450,6 +1483,12 @@ EOF
 
             echo -e "\n${Az}Recargando el servicio '${Bl}php8.5-fpm${Az}'...${Bl}"
             systemctl reload php8.5-fpm
+
+            # LIMPIAR CACHÉ
+
+            echo -e "\n${Az}Limpiando la caché...${Bl}"
+            cd /var/www/pelican
+            su -s /bin/bash www-data -c "php artisan optimize:clear"
 
             # PERMITIR EL ACCESO DE ROOT EN SSH
 
