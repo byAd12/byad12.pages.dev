@@ -17,429 +17,428 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/sql.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>PostgreSQL</h1>
-        <p class="Resumen_Titulo">Sistema gestor de base de datos SQL</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración del servidor</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
 
-        <div class="parte1">
-            <div>
-
-                <h3>1. Instalación</h3>
-
-                <p>1. Hay que instalar el servicio de PostgreSQL y otras dependencias en el servidor:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y postgresql postgresql-contrib sudo</code></pre>
-
-                <p>2. Para verificar que se ha instalado correctamente se debe poder ejecutar el siguiente comando y también ver el estado del servicio de PostgreSQL:</p>
-                <pre class="codigo" translate="no"><code class="bash">psql --version</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">systemctl status postgresql</code></pre>
-
-                <p>En caso de que el servicio de un fallo al iniciar se debe realizar la siguiente comprobación:</p>
-                <p class="Expl">1. Ver los detalles exactos del fallo:</p>
-                <pre class="codigo Expl" translate="no"><code class="bash">journalctl -u postgresql -n 50 --no-pager</code></pre>
-                <p class="Expl">2. Consultar los logs de PostgreSQL:</p>
-                <pre class="codigo Expl" translate="no"><code class="bash">tail -f /var/log/postgresql/postgresql-*.log</code></pre>
-                <p class="Expl">3. Verificar que el puerto <span class="span_contenido" translate="no">5432</span> no esté en uso por otro programa:</p>
-                <pre class="codigo Expl" translate="no"><code class="bash">ss -tulpn | grep 5432</code></pre>
-                <p class="Expl">4. Verificar que el disco tiene espacio suficiente:</p>
-                <pre class="codigo Expl" translate="no"><code class="bash">df -h</code></pre>
-
-                <p>3. Para que el servicio de PostgreSQL se inicie automáticamente al iniciar el equipo hay que ejecutar:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl enable postgresql</code></pre>
-
-                <p>4. Luego que reiniciar el servicio:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl restart postgresql</code></pre>
-
-                <p>5. Por último, hay que verificar si el servidor está preparado para aceptar conexiones:</p>
-                <pre class="codigo" translate="no"><code class="bash">pg_isready -h [IP_servidor] -p [Puerto_servidor]</code></pre>
-
-            </div>
-
-            <div>
-                <h3>2. Asignar una IP estática</h3>
-
-                <p>En el servidor se puede asignar una IP estática desde la interfaz gráfica o, si es un sistema Ubuntu Server, modificando el fichero de configuración de Netplan.</p>
-
-                <p>1. Antes de editar el fichero se debe realizar una copia de seguridad:</p>
-                <pre class="codigo" translate="no"><code class="bash">cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.backup</code></pre>
-
-                <p>2. Tras la copia de seguridad hay que editar el fichero y asignar la siguiente configuración, modificando los valores con una configuración de red válida:</p>
-                <pre class="codigo" translate="no"><code class="bash">nano /etc/netplan/50-cloud-init.yaml</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">network:
-    version: 2
-    ethernets:
-        [Interfaz_de_red]
-            dhcp4: false
-            addresses:
-              - [IP_estática/Máscara_CIDR]
-            routes:
-              - to: default
-                via: [IP_default_gateway]
-            nameservers:
-              addresses:
-                - 1.1.1.1
-                - 1.0.0.1</code></pre>
-
-                <p>3. Al guardar el fichero hay que probar que la configuración sea válida:</p>
-                <pre class="codigo" translate="no"><code class="bash">netplan try</code></pre>
-
-                <p>4. Si el comando anterior no dió ningún error, se puede aplicar la nueva configuración:</p>
-                <pre class="codigo" translate="no"><code class="bash">netplan apply</code></pre>
-
-                <p>5. Para comprobar que la IP estática se configuró correctamente se puede ejecutar:</p>
-                <pre class="codigo" translate="no"><code class="bash">hostname -I</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>3. Como permitir conexiones remotas</h3>
-
-                <p>1. Primero debes copiar la ruta local que indique el comando <span class="span_contenido" translate="no">SHOW hba_file;</span>:</p>
-                <pre class="codigo" translate="no"><code class="sql">sudo -u postgres psql
-SHOW hba_file;
-\q</code></pre>
-                <p>2. Debes editar el fichero que se encuentra en la ruta del paso 1 con <span class="span_contenido" translate="no">nano</span>.</p>
-                
-                <p>3. Dentro del fichero del paso 2 hay que añadir una nueva línea indicando la dirección de red cuyos equipos tendrán permisos de hacer conexiones remotas:</p>
-                <pre class="codigo" translate="no"><code class="bash">host all all [Dirección_red/Máscara] scram-sha-256</code></pre>
-                
-                <p>4. Se debe reiniciar el servicio de PostgreSQL para aplicar los cambios:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl restart postgresql</code></pre>
-
-                <p>5. Si el firewall está activado, se debe crear una regla para permitir las conexiones de IPs que estén en el rango de la dirección de red hacia el puerto de PostgreSQL:</p>
-                <pre class="codigo" translate="no"><code class="bash">ufw allow from [Dirección_red/Máscara] to any port [puerto_postgresql] proto tcp
-ufw reload</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>Como conectarse a la base de datos local</h3>
-
-                <p>Para entrar a la base de datos local desde el propio servidor hay que ejecutar el comando <span class="span_contenido" translate="no">psql</span> con el usuario administrador <span class="span_contenido" translate="no">postgres</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">sudo -u postgres psql</code></pre>
-
-                <p>También se puede ejecutar comandos SQL directamente desde la terminal sin necesidad de entrar a la terminal de la base de datos:</p>
-                <pre class="codigo" translate="no"><code class="bash">sudo -u postgres psql -c '[Comando_SQL];'</code></pre>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración del cliente</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-
-        <div class="parte1">
-
-            <div>
-
-                <h3>Instalación</h3>
-
-                <p>Hay que instalar el servicio de PostgreSQL para clientes:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y postgresql-client</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>Como conectarse a una base de datos remota</h3>
-
-                <p>Para crear una conexión a una base de datos de un servidor remoto hay que ejecutar el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">psql -h [IP_servidor] -p [Puerto_servidor/:5432] -U [Nombre_usuario] -d [Nombre_base_de_datos]</code></pre>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Gestión de la base de datos</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-
-        <div class="parte1">
-
-            <div>
-
-                <h3>Gestionar los clústers</h3>
-
-                <p>En el servidor se puede ver ver la versión, <b>nombre</b> puerto, <b>estado</b>, propietario, ruta de datos y registros de cada clúster:</p>
-                <pre class="codigo" translate="no"><code class="bash">pg_lsclusters</code></pre>
-                <p class="Expl">
-                    En sistemas Debian y Ubuntu se permite gestionar varias versiones y clústers.
-                    <br>
-                    El clúster por defecto se llama <span class="span_contenido" translate="no">main</span>.
-                </p>
-
-                <p>Para detener un cluster primero se debe saber que nombre tiene con el comando anterior:</p>
-                <pre class="codigo" translate="no"><code class="bash">pg_ctlcluster [Versión_PostgreSQL] [Nombre_clúster] stop</code></pre>
-                <p>Para iniciar un clúster que se encuentra detenido:</p>
-                <pre class="codigo" translate="no"><code class="bash">pg_ctlcluster [Versión_PostgreSQL] [Nombre_clúster] start</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>para la base de datos</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Comandos básicos de SQL:</th>
-                        </tr>
-
-                        <tr>
-                            <td colspan="2" style="text-align: center;">
-                                Con <span class="span_contenido" translate="no">\?</span> se muestra una ayuda de los comandos.
-                                Con <span class="span_contenido" translate="no">\h</span> se muestra una ayuda de la sintaxis de SQL.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\l</code></pre></td>
-                            <td>Lista todas las bases de datos existentes en el clúster.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\c [Nombre_base_datos]</code></pre></td>
-                            <td>Se conecta a la base de datos indicada mediante su nombre.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\du</code></pre></td>
-                            <td>Lista los roles y usuarios, junto con sus atributos y permisos globales.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\dt</code></pre></td>
-                            <td>Lista las tablas visibles en una base de datos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\d [Nombre_tabla]</code></pre></td>
-                            <td>Muestra la estructura de la tabla con sus valores por defecto.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\conninfo</code></pre></td>
-                            <td>Muestra la información de la conexión actual con la base de datos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SELECT current_database(), current_user;</code></pre></td>
-                            <td>Muestra a que base de datos se está conectado y con que usuario.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SELECT current_timestamp;</code></pre></td>
-                            <td>Muestra la fecha y hora en la que se ejeucta esa consulta.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">\q</code></pre></td>
-                            <td>Cierra la sesión y finaliza el comando <span class="span_contenido" translate="no">psql</span>.</td>
-                        </tr>
-
-                    </table>
-                </div>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Configuraciones del sistema:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SELECT version();</code></pre></td>
-                            <td>Indica la versión del servicio de PostgreSQL en formato largo.</td>
-                        </tr>
-                        
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW server_version;</code></pre></td>
-                            <td>Indica la versión del servicio de PostgreSQL en formato numérico.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW data_directory;</code></pre></td>
-                            <td>Muestra la ruta del directorio de datos del clúster.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW config_file;</code></pre></td>
-                            <td>Devuelve la ruta absoluta del fichero principal de configuración.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW hba_file;</code></pre></td>
-                            <td>Devuelve la ruta absoluta del fichero de autenticación de clientes.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW ident_file;</code></pre></td>
-                            <td>Devuelve la ruta absoluta del fichero donde se mapean los usuarios del S.O. a roles internos de la base de datos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW port;</code></pre></td>
-                            <td>Muestra el puerto TCP/IP en el que el servidor está escuchando conexiones entrantes (por defecto suele ser <span class="span_contenido" translate="no">5432</span>).</td>
-                        </tr>
-
-                    </table>
-                </div>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Registros del sistema:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW log_destination;</code></pre></td>
-                            <td>Muestra la ruta del directorio donde se guardan los registros.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW logging_collector;</code></pre></td>
-                            <td>Indica si PostgreSQL está recopilando los mensajes de stderr y escribiéndolos en ficheros (on/off).</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW log_directory;</code></pre></td>
-                            <td>Muestra la ruta del directorio donde se guardan los ficheros de log.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">SHOW log_filename;</code></pre></td>
-                            <td>Muestra el patrón utilizado para nombrar los ficheros de log.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">pg_current_logfile</code></pre></td>
-                            <td>
-                                Comando de Linux.
-                                Muestra la ruta del fichero de log que está utilizando actualmente logging_collector.
-                                Si no devuelve nada entonces logging_collector está desactivado.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="sql">sudo grep -i 'error\|fatal\|panic' [Ruta_fichero_log]</code></pre></td>
-                            <td>
-                                Comando de Linux.
-                                Del fichero log filtra solo se muestran los errores.
-                            </td>
-                        </tr>
-
-                    </table>
-                </div>
-
-            </div>
-
-            <div>
-
-                <h3>SQL - Creación de usuarios</h3>
-
-                <p>Para crear un nuevo usuario en la base de datos:</p>
-                <pre class="codigo" translate="no"><code class="sql">CREATE USER [Nombre_usuario] WITH PASSWORD '[Contraseña_usuario]';</code></pre>
-                
-                <p>Una vez se haya creado el usuario, se puede comprobar que aparece en el siguiente listado:</p>
-                <pre class="codigo" translate="no"><code class="sql">\du</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>SQL - Creación de bases de datos</h3>
-
-                <p>Para crear una nueva base de datos se debe de especificar un usuario propietario:</p>
-                <pre class="codigo" translate="no"><code class="sql">CREATE DATABASE [Nombre_base_datos] OWNER [Nombre_usuario_propietario];</code></pre>
-                
-                <p>Una vez se haya creado la base de datos, se puede comprobar que aparece en el siguiente listado:</p>
-                <pre class="codigo" translate="no"><code class="sql">\l</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>SQL - Creación de una tabla</h3>
-
-                <p>Para crear una nueva tabla primero se debe especificar en que base de datos se creará:</p>
-                <pre class="codigo" translate="no"><code class="sql">\c [Nombre_base_datos]</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">CREATE TABLE [Nombre_tabla] (
-    [Nombre_columna] [Tipo_Valor] [Otras_opciones],
-    (...)
- );</code></pre>
-
-                <p>Una vez se haya creado la tabla, se puede comprobar que aparece en el siguiente listado:</p>
-                <pre class="codigo" translate="no"><code class="sql">\dt</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>SQL - Insertar valores en una columna de una tabla</h3>
-
-                <p>Para insertar datos en una tabla existente se debe usar los siguientes comandos:</p>
-                <pre class="codigo" translate="no"><code class="sql">\c [Nombre_base_datos]</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">INSERT INTO [Nombre_tabla] ([Nombre_columna])
-VALUES ('Valor_a_insertar');</code></pre>
-
-                <p>Una vez se haya insertado la columna, se puede comprobar una consulta SQL:</p>
-                <pre class="codigo" translate="no"><code class="sql">SELECT * FROM [Nombre_tabla];</code></pre>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>PostgreSQL</h1>
+            <p class="Resumen_Titulo">Sistema gestor de base de datos SQL</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Configuración del servidor</h2>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+                <div>
+
+                    <h3>1. Instalación</h3>
+
+                    <p>1. Hay que instalar el servicio de PostgreSQL y otras dependencias en el servidor:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y postgresql postgresql-contrib sudo</code></pre>
+
+                    <p>2. Para verificar que se ha instalado correctamente se debe poder ejecutar el siguiente comando y también ver el estado del servicio de PostgreSQL:</p>
+                    <pre class="codigo" translate="no"><code class="bash">psql --version</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl status postgresql</code></pre>
+
+                    <p>En caso de que el servicio de un fallo al iniciar se debe realizar la siguiente comprobación:</p>
+                    <p class="Expl">1. Ver los detalles exactos del fallo:</p>
+                    <pre class="codigo Expl" translate="no"><code class="bash">journalctl -u postgresql -n 50 --no-pager</code></pre>
+                    <p class="Expl">2. Consultar los logs de PostgreSQL:</p>
+                    <pre class="codigo Expl" translate="no"><code class="bash">tail -f /var/log/postgresql/postgresql-*.log</code></pre>
+                    <p class="Expl">3. Verificar que el puerto <span class="span_contenido" translate="no">5432</span> no esté en uso por otro programa:</p>
+                    <pre class="codigo Expl" translate="no"><code class="bash">ss -tulpn | grep 5432</code></pre>
+                    <p class="Expl">4. Verificar que el disco tiene espacio suficiente:</p>
+                    <pre class="codigo Expl" translate="no"><code class="bash">df -h</code></pre>
+
+                    <p>3. Para que el servicio de PostgreSQL se inicie automáticamente al iniciar el equipo hay que ejecutar:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl enable postgresql</code></pre>
+
+                    <p>4. Luego que reiniciar el servicio:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl restart postgresql</code></pre>
+
+                    <p>5. Por último, hay que verificar si el servidor está preparado para aceptar conexiones:</p>
+                    <pre class="codigo" translate="no"><code class="bash">pg_isready -h [IP_servidor] -p [Puerto_servidor]</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>2. Asignar una IP estática</h3>
+
+                    <p>En el servidor se puede asignar una IP estática desde la interfaz gráfica o, si es un sistema Ubuntu Server, modificando el fichero de configuración de Netplan.</p>
+
+                    <p>1. Antes de editar el fichero se debe realizar una copia de seguridad:</p>
+                    <pre class="codigo" translate="no"><code class="bash">cp /etc/netplan/50-cloud-init.yaml /etc/netplan/50-cloud-init.yaml.backup</code></pre>
+
+                    <p>2. Tras la copia de seguridad hay que editar el fichero y asignar la siguiente configuración, modificando los valores con una configuración de red válida:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nano /etc/netplan/50-cloud-init.yaml</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">network:
+        version: 2
+        ethernets:
+            [Interfaz_de_red]
+                dhcp4: false
+                addresses:
+                - [IP_estática/Máscara_CIDR]
+                routes:
+                - to: default
+                    via: [IP_default_gateway]
+                nameservers:
+                addresses:
+                    - 1.1.1.1
+                    - 1.0.0.1</code></pre>
+
+                    <p>3. Al guardar el fichero hay que probar que la configuración sea válida:</p>
+                    <pre class="codigo" translate="no"><code class="bash">netplan try</code></pre>
+
+                    <p>4. Si el comando anterior no dió ningún error, se puede aplicar la nueva configuración:</p>
+                    <pre class="codigo" translate="no"><code class="bash">netplan apply</code></pre>
+
+                    <p>5. Para comprobar que la IP estática se configuró correctamente se puede ejecutar:</p>
+                    <pre class="codigo" translate="no"><code class="bash">hostname -I</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>3. Como permitir conexiones remotas</h3>
+
+                    <p>1. Primero debes copiar la ruta local que indique el comando <span class="span_contenido" translate="no">SHOW hba_file;</span>:</p>
+                    <pre class="codigo" translate="no"><code class="sql">sudo -u postgres psql
+    SHOW hba_file;
+    \q</code></pre>
+                    <p>2. Debes editar el fichero que se encuentra en la ruta del paso 1 con <span class="span_contenido" translate="no">nano</span>.</p>
+                    
+                    <p>3. Dentro del fichero del paso 2 hay que añadir una nueva línea indicando la dirección de red cuyos equipos tendrán permisos de hacer conexiones remotas:</p>
+                    <pre class="codigo" translate="no"><code class="bash">host all all [Dirección_red/Máscara] scram-sha-256</code></pre>
+                    
+                    <p>4. Se debe reiniciar el servicio de PostgreSQL para aplicar los cambios:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl restart postgresql</code></pre>
+
+                    <p>5. Si el firewall está activado, se debe crear una regla para permitir las conexiones de IPs que estén en el rango de la dirección de red hacia el puerto de PostgreSQL:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ufw allow from [Dirección_red/Máscara] to any port [puerto_postgresql] proto tcp
+    ufw reload</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>Como conectarse a la base de datos local</h3>
+
+                    <p>Para entrar a la base de datos local desde el propio servidor hay que ejecutar el comando <span class="span_contenido" translate="no">psql</span> con el usuario administrador <span class="span_contenido" translate="no">postgres</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">sudo -u postgres psql</code></pre>
+
+                    <p>También se puede ejecutar comandos SQL directamente desde la terminal sin necesidad de entrar a la terminal de la base de datos:</p>
+                    <pre class="codigo" translate="no"><code class="bash">sudo -u postgres psql -c '[Comando_SQL];'</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Configuración del cliente</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+
+                <div>
+
+                    <h3>Instalación</h3>
+
+                    <p>Hay que instalar el servicio de PostgreSQL para clientes:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y postgresql-client</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>Como conectarse a una base de datos remota</h3>
+
+                    <p>Para crear una conexión a una base de datos de un servidor remoto hay que ejecutar el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">psql -h [IP_servidor] -p [Puerto_servidor/:5432] -U [Nombre_usuario] -d [Nombre_base_de_datos]</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Gestión de la base de datos</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+
+                <div>
+
+                    <h3>Gestionar los clústers</h3>
+
+                    <p>En el servidor se puede ver ver la versión, <b>nombre</b> puerto, <b>estado</b>, propietario, ruta de datos y registros de cada clúster:</p>
+                    <pre class="codigo" translate="no"><code class="bash">pg_lsclusters</code></pre>
+                    <p class="Expl">
+                        En sistemas Debian y Ubuntu se permite gestionar varias versiones y clústers.
+                        <br>
+                        El clúster por defecto se llama <span class="span_contenido" translate="no">main</span>.
+                    </p>
+
+                    <p>Para detener un cluster primero se debe saber que nombre tiene con el comando anterior:</p>
+                    <pre class="codigo" translate="no"><code class="bash">pg_ctlcluster [Versión_PostgreSQL] [Nombre_clúster] stop</code></pre>
+                    <p>Para iniciar un clúster que se encuentra detenido:</p>
+                    <pre class="codigo" translate="no"><code class="bash">pg_ctlcluster [Versión_PostgreSQL] [Nombre_clúster] start</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>para la base de datos</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Comandos básicos de SQL:</th>
+                            </tr>
+
+                            <tr>
+                                <td colspan="2" style="text-align: center;">
+                                    Con <span class="span_contenido" translate="no">\?</span> se muestra una ayuda de los comandos.
+                                    Con <span class="span_contenido" translate="no">\h</span> se muestra una ayuda de la sintaxis de SQL.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\l</code></pre></td>
+                                <td>Lista todas las bases de datos existentes en el clúster.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\c [Nombre_base_datos]</code></pre></td>
+                                <td>Se conecta a la base de datos indicada mediante su nombre.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\du</code></pre></td>
+                                <td>Lista los roles y usuarios, junto con sus atributos y permisos globales.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\dt</code></pre></td>
+                                <td>Lista las tablas visibles en una base de datos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\d [Nombre_tabla]</code></pre></td>
+                                <td>Muestra la estructura de la tabla con sus valores por defecto.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\conninfo</code></pre></td>
+                                <td>Muestra la información de la conexión actual con la base de datos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SELECT current_database(), current_user;</code></pre></td>
+                                <td>Muestra a que base de datos se está conectado y con que usuario.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SELECT current_timestamp;</code></pre></td>
+                                <td>Muestra la fecha y hora en la que se ejeucta esa consulta.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">\q</code></pre></td>
+                                <td>Cierra la sesión y finaliza el comando <span class="span_contenido" translate="no">psql</span>.</td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Configuraciones del sistema:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SELECT version();</code></pre></td>
+                                <td>Indica la versión del servicio de PostgreSQL en formato largo.</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW server_version;</code></pre></td>
+                                <td>Indica la versión del servicio de PostgreSQL en formato numérico.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW data_directory;</code></pre></td>
+                                <td>Muestra la ruta del directorio de datos del clúster.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW config_file;</code></pre></td>
+                                <td>Devuelve la ruta absoluta del fichero principal de configuración.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW hba_file;</code></pre></td>
+                                <td>Devuelve la ruta absoluta del fichero de autenticación de clientes.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW ident_file;</code></pre></td>
+                                <td>Devuelve la ruta absoluta del fichero donde se mapean los usuarios del S.O. a roles internos de la base de datos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW port;</code></pre></td>
+                                <td>Muestra el puerto TCP/IP en el que el servidor está escuchando conexiones entrantes (por defecto suele ser <span class="span_contenido" translate="no">5432</span>).</td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Registros del sistema:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW log_destination;</code></pre></td>
+                                <td>Muestra la ruta del directorio donde se guardan los registros.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW logging_collector;</code></pre></td>
+                                <td>Indica si PostgreSQL está recopilando los mensajes de stderr y escribiéndolos en ficheros (on/off).</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW log_directory;</code></pre></td>
+                                <td>Muestra la ruta del directorio donde se guardan los ficheros de log.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">SHOW log_filename;</code></pre></td>
+                                <td>Muestra el patrón utilizado para nombrar los ficheros de log.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">pg_current_logfile</code></pre></td>
+                                <td>
+                                    Comando de Linux.
+                                    Muestra la ruta del fichero de log que está utilizando actualmente logging_collector.
+                                    Si no devuelve nada entonces logging_collector está desactivado.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="sql">sudo grep -i 'error\|fatal\|panic' [Ruta_fichero_log]</code></pre></td>
+                                <td>
+                                    Comando de Linux.
+                                    Del fichero log filtra solo se muestran los errores.
+                                </td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <h3>SQL - Creación de usuarios</h3>
+
+                    <p>Para crear un nuevo usuario en la base de datos:</p>
+                    <pre class="codigo" translate="no"><code class="sql">CREATE USER [Nombre_usuario] WITH PASSWORD '[Contraseña_usuario]';</code></pre>
+                    
+                    <p>Una vez se haya creado el usuario, se puede comprobar que aparece en el siguiente listado:</p>
+                    <pre class="codigo" translate="no"><code class="sql">\du</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>SQL - Creación de bases de datos</h3>
+
+                    <p>Para crear una nueva base de datos se debe de especificar un usuario propietario:</p>
+                    <pre class="codigo" translate="no"><code class="sql">CREATE DATABASE [Nombre_base_datos] OWNER [Nombre_usuario_propietario];</code></pre>
+                    
+                    <p>Una vez se haya creado la base de datos, se puede comprobar que aparece en el siguiente listado:</p>
+                    <pre class="codigo" translate="no"><code class="sql">\l</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>SQL - Creación de una tabla</h3>
+
+                    <p>Para crear una nueva tabla primero se debe especificar en que base de datos se creará:</p>
+                    <pre class="codigo" translate="no"><code class="sql">\c [Nombre_base_datos]</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">CREATE TABLE [Nombre_tabla] (
+        [Nombre_columna] [Tipo_Valor] [Otras_opciones],
+        (...)
+    );</code></pre>
+
+                    <p>Una vez se haya creado la tabla, se puede comprobar que aparece en el siguiente listado:</p>
+                    <pre class="codigo" translate="no"><code class="sql">\dt</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>SQL - Insertar valores en una columna de una tabla</h3>
+
+                    <p>Para insertar datos en una tabla existente se debe usar los siguientes comandos:</p>
+                    <pre class="codigo" translate="no"><code class="sql">\c [Nombre_base_datos]</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">INSERT INTO [Nombre_tabla] ([Nombre_columna])
+    VALUES ('Valor_a_insertar');</code></pre>
+
+                    <p>Una vez se haya insertado la columna, se puede comprobar una consulta SQL:</p>
+                    <pre class="codigo" translate="no"><code class="sql">SELECT * FROM [Nombre_tabla];</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>
 

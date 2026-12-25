@@ -17,184 +17,183 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>Servicio SMTP</h1>
-        <p class="Resumen_Titulo">Simple Mail Transfer Protocol</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Postfix</h2>
-        <p class="Resumen_Titulo">Servidor SMTP - Linux</p>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-            <div>
-                <h3>1. Instalación</h3>
 
-                <p>En el servidor donde se enviarán los emails hay que instalar el servicio correspondiente:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y postfix</code></pre>
-                <p class="Expl"><u>Respuestas</u> que va a pedir: "Sitio de Internet"; Poner un dominio (real o ficticio).</p>
-            </div>
-
-            <div>
-                <h3>2. Comprobación</h3>
-
-                <p>Primero hay que verificar que el servicio <span class="span_contenido" translate="no">postfix</span> se esté ejecutando en el puerto 25:</p>
-                <pre class="codigo" translate="no"><code class="bash">ps -ef | grep postfix</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">netstat -ltn | grep 25</code></pre>
-
-                <p>También se puede iniciar una conexión mediante <span class="span_contenido" translate="no">telnet</span> desde el propio servidor a su puerto 25:</p>
-                <pre class="codigo" translate="no"><code class="bash">telnet localhost 25</code></pre>
-                <p class="Expl">Dentro de esa conexión se puede enviar el comando <span class="span_contenido" translate="no">HELO</span>, que debería devolver el código <span class="span_contenido" translate="no">250</span>.</p>
-            </div>
-
-            <div>
-                <h3>3. Configuración del firewall</h3>
-
-                <p>En el firewall hay que permitir el tráfico del puerto 25 - TCP (SMTP):</p>
-                <pre class="codigo" translate="no"><code class="bash">ufw allow 25</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Ficheros importantes</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/postfix/main.cf</code></pre></td>
-                            <td>Fichero de configuración principal</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/postfix/master.cf</code></pre></td>
-                            <td>
-                                Fichero de configuración del demonio maestro de postfix
-                                <br>
-                                Se encarga de interactuar con los procesos para enviar correos
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/aliases</code></pre></td>
-                            <td>Fichero para definir alias de correos</td>
-                        </tr>
-                    </table>
-                </div>
-
-                <p>Formato del fichero <span class="span_url" translate="no">/etc/postfix/main.cf</span>:</p>
-                <p class="Expl">
-                    <span class="span_contenido" translate="no">parametro=valor</span>: Si una línea empieza con un espacio, continúa a la línea anterior.
-                    <br>
-                    <span class="span_contenido" translate="no">$parámetro</span>: Asignar un valor de un parámetro a otro.
-                </p>
-
-            </div>
-
-            <div>
-                <h3>Ficheros de registros</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/var/log/mail.log</code></pre></td>
-                            <td>Registros sobre el envío de correos</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/var/log/mail.info</code></pre></td>
-                            <td>Registros sobre las acciones del servidor</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/var/log/mail.err</code></pre></td>
-                            <td>Registros sobre errores</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/var/log/mail.warn</code></pre></td>
-                            <td>Registros sobre avisos</td>
-                        </tr>
-                    </table>
-                </div>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Envío de correos</h2>
-        <p class="Resumen_Titulo">Uso de telnet y el comando "mail" en Linux</p>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <div class="parte1">
-
-            <div>
-                <h3>Envío de email con <span>telnet</span></h3>
-
-                <p>Para iniciar una conexión <span class="span_contenido" translate="no">telnet</span> hacia un servidor SMTP, como puede ser <span class="span_contenido" translate="no">postfix</span>, se debe indicar la dirección del servidor y su puerto:</p>
-                <pre class="codigo" translate="no"><code class="bash">telnet [IP/DNS/localhost] [Puerto_servidor_SMTP]</code></pre>
-                <p class="Expl">El puerto por defecto de SMTP es el puerto 25 (se debe especificar).</p>
-
-                <p>Dentro de la conexión telnet hay que poner los siguientes campos separando cada uno por una línea vacía:</p>
-                <pre class="codigo" translate="no"><code class="bash">MAIL FROM:[Dirección_remitente]</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">RCPT TO:[Dirección_destinatario]</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">DATA</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">SUBJECT:[Asunto]</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">[Mensaje a enviar]</code></pre>
-                <p class="Expl2">Para finalizar de escribir el campo del mensaje hay que dejar una línea en blanco con un punto (<span class="span_contenido" translate="no">.</span>).</p>
-                <pre class="codigo" translate="no"><code class="bash">QUIT</code></pre>
-            </div>
-
-            <div>
-                <h3>Envío de email con el comando <span translate="no">mail</span></h3>
-
-                <p>En el cliente donde se ejecutará el comando hay que instalar el siguiente paquete:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y mailutils</code></pre>
-                
-                <p>Para enviar un nuevo correo a otro usuario del sistema:</p>
-                <pre class="codigo" translate="no"><code class="bash">echo "[Cuerpo_del_mensaje]" | mail -s "[Asunto]" (-A [Ruta_del_fichero_a_adjuntar]) [Nombre_usuario_destinatario]</code></pre>
-                <p class="Expl">
-                    El destinatario puede ser cualquier usuario del sistema.
-                    <br>
-                    El parámetro <span class="span_contenido" translate="no">-A</span> (adjuntar un fichero) es opcional.
-                </p>
-                
-                <p>El destinatario puede ver los correos que ha recibido en la siguiente ruta, indicando su nombre de usuario:</p>
-                <pre class="codigo" translate="no"><code class="bash">cat /var/mail/[Nombre_usuario]</code></pre>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>Servicio SMTP</h1>
+            <p class="Resumen_Titulo">Simple Mail Transfer Protocol</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Postfix</h2>
+            <p class="Resumen_Titulo">Servidor SMTP - Linux</p>
+            <hr>
+            
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+                <div>
+                    <h3>1. Instalación</h3>
+
+                    <p>En el servidor donde se enviarán los emails hay que instalar el servicio correspondiente:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y postfix</code></pre>
+                    <p class="Expl"><u>Respuestas</u> que va a pedir: "Sitio de Internet"; Poner un dominio (real o ficticio).</p>
+                </div>
+
+                <div>
+                    <h3>2. Comprobación</h3>
+
+                    <p>Primero hay que verificar que el servicio <span class="span_contenido" translate="no">postfix</span> se esté ejecutando en el puerto 25:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ps -ef | grep postfix</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">netstat -ltn | grep 25</code></pre>
+
+                    <p>También se puede iniciar una conexión mediante <span class="span_contenido" translate="no">telnet</span> desde el propio servidor a su puerto 25:</p>
+                    <pre class="codigo" translate="no"><code class="bash">telnet localhost 25</code></pre>
+                    <p class="Expl">Dentro de esa conexión se puede enviar el comando <span class="span_contenido" translate="no">HELO</span>, que debería devolver el código <span class="span_contenido" translate="no">250</span>.</p>
+                </div>
+
+                <div>
+                    <h3>3. Configuración del firewall</h3>
+
+                    <p>En el firewall hay que permitir el tráfico del puerto 25 - TCP (SMTP):</p>
+                    <pre class="codigo" translate="no"><code class="bash">ufw allow 25</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Ficheros importantes</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/postfix/main.cf</code></pre></td>
+                                <td>Fichero de configuración principal</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/postfix/master.cf</code></pre></td>
+                                <td>
+                                    Fichero de configuración del demonio maestro de postfix
+                                    <br>
+                                    Se encarga de interactuar con los procesos para enviar correos
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/aliases</code></pre></td>
+                                <td>Fichero para definir alias de correos</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p>Formato del fichero <span class="span_url" translate="no">/etc/postfix/main.cf</span>:</p>
+                    <p class="Expl">
+                        <span class="span_contenido" translate="no">parametro=valor</span>: Si una línea empieza con un espacio, continúa a la línea anterior.
+                        <br>
+                        <span class="span_contenido" translate="no">$parámetro</span>: Asignar un valor de un parámetro a otro.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h3>Ficheros de registros</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/var/log/mail.log</code></pre></td>
+                                <td>Registros sobre el envío de correos</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/var/log/mail.info</code></pre></td>
+                                <td>Registros sobre las acciones del servidor</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/var/log/mail.err</code></pre></td>
+                                <td>Registros sobre errores</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/var/log/mail.warn</code></pre></td>
+                                <td>Registros sobre avisos</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Envío de correos</h2>
+            <p class="Resumen_Titulo">Uso de telnet y el comando "mail" en Linux</p>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <div class="parte1">
+
+                <div>
+                    <h3>Envío de email con <span>telnet</span></h3>
+
+                    <p>Para iniciar una conexión <span class="span_contenido" translate="no">telnet</span> hacia un servidor SMTP, como puede ser <span class="span_contenido" translate="no">postfix</span>, se debe indicar la dirección del servidor y su puerto:</p>
+                    <pre class="codigo" translate="no"><code class="bash">telnet [IP/DNS/localhost] [Puerto_servidor_SMTP]</code></pre>
+                    <p class="Expl">El puerto por defecto de SMTP es el puerto 25 (se debe especificar).</p>
+
+                    <p>Dentro de la conexión telnet hay que poner los siguientes campos separando cada uno por una línea vacía:</p>
+                    <pre class="codigo" translate="no"><code class="bash">MAIL FROM:[Dirección_remitente]</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">RCPT TO:[Dirección_destinatario]</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">DATA</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">SUBJECT:[Asunto]</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">[Mensaje a enviar]</code></pre>
+                    <p class="Expl2">Para finalizar de escribir el campo del mensaje hay que dejar una línea en blanco con un punto (<span class="span_contenido" translate="no">.</span>).</p>
+                    <pre class="codigo" translate="no"><code class="bash">QUIT</code></pre>
+                </div>
+
+                <div>
+                    <h3>Envío de email con el comando <span translate="no">mail</span></h3>
+
+                    <p>En el cliente donde se ejecutará el comando hay que instalar el siguiente paquete:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y mailutils</code></pre>
+                    
+                    <p>Para enviar un nuevo correo a otro usuario del sistema:</p>
+                    <pre class="codigo" translate="no"><code class="bash">echo "[Cuerpo_del_mensaje]" | mail -s "[Asunto]" (-A [Ruta_del_fichero_a_adjuntar]) [Nombre_usuario_destinatario]</code></pre>
+                    <p class="Expl">
+                        El destinatario puede ser cualquier usuario del sistema.
+                        <br>
+                        El parámetro <span class="span_contenido" translate="no">-A</span> (adjuntar un fichero) es opcional.
+                    </p>
+                    
+                    <p>El destinatario puede ver los correos que ha recibido en la siguiente ruta, indicando su nombre de usuario:</p>
+                    <pre class="codigo" translate="no"><code class="bash">cat /var/mail/[Nombre_usuario]</code></pre>
+                </div>
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>

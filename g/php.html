@@ -17,273 +17,271 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/php.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>PHP + Apache2</h1>
-        <p class="Resumen_Titulo">Hypertext Preprocessor</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración del servidor</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
 
-            <div>
-                <h3>1. Instalación</h3>
-
-                <p>En el servidor <a href="apache2.html">Apache2</a> hay que instalar el servicio correspondiente para PHP:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y php libapache2-mod-php</code></pre>
-
-            </div>
-
-            <div>
-                <h3>2. Comprobación</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2" class="efecto_ocultar">
-                                Comandos de verificación del servicio PHP:
-                            </th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">php -v</code></pre></td>
-                            <td>Muestra la versión del servicio PHP instalado en el sistema.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">php -m</code></pre></td>
-                            <td>Muestra los módulos PHP instalados en el sistema.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">php --ini</code></pre></td>
-                            <td>Muestra la ruta de los ficheros de configuración (.ini) del servicio PHP.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">php -i | grep 'Loaded Configuration File'</code></pre></td>
-                            <td>Muestra la ruta del fichero de configuración (.ini) del servicio PHP que está actualmente cargado.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">apache2ctl configtest</code></pre></td>
-                            <td>Verifica si hay errores de configuración.</td>
-                        </tr>
-
-                    </table>
-                </div>
-
-                <p>Si no hay errores hay que reiniciar el servicio de Apache2 para aplicar los módulos de PHP:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl restart apache2</code></pre>
-
-            </div>
-
-            <div>
-                <h3>3. Creación de ficheros PHP</h3>
-
-                <p>Dentro del <a href="apache2.html#directorio">directorio</a> del <a href="apache2.html#sitio-virtual">sitio virtual</a> hay que crear un fichero con extensión <span class="span_contenido" translate="no">.php</span> y dentro hay que poner el código PHP correspondiente:</p>
-                <pre class="codigo" translate="no"><code class="bash">nano /[Ruta_directorio]/[Nombre_fichero].php</code></pre>
-
-                <p>Para acceder al código PHP desde el cliente se debe visitar la siguiente URL en el navegador:</p>
-                <pre class="codigo" translate="no"><code class="bash">http(s)://[IP_servidor_Apache2](:Puerto)/[Nombre_fichero].php</code></pre>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Sintaxis de ficheros PHP</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <div class="parte1">
-
-            <div>
-                <h3>Etiqueta principal</h3>
-
-                <p>La primera etiqueta de un fichero <span class="span_contenido" translate="no">.php</span> tiene la siguiente sintaxis:</p>
-                <pre class="codigo" translate="no"><code class="php">&lt;?php (Comando/Variables) ?&gt;</code></pre>
-                <p class="Expl">Esta etiqueta tiene un inicio (&lt;?) y un cierre (?&gt;) y entre ellos puede haber saltos de líneas y espacios.</p>
-
-                <p>Dentro de esta etiqueta se pueden ejecutar uno o varios comandos (<a href="#comandos-php">ver comandos</a>):</p>
-                <pre class="codigo" translate="no"><code class="php">&lt;?php [Comando]; ... ?&gt;</code></pre>
-
-                <p>También se pueden definir una o varias variables con el siguiente formato:</p>
-                <pre class="codigo" translate="no"><code class="php">&lt;?php $[Nombre_variable] = [Valor_variable]; ... ?&gt;</code></pre>
-                <p class="Expl">El valor de la variable puede ser un valor estático (string, number, decimal, bool), una operación matemática (<a href="#operaciones-matematicas">ver operaciones matemáticas</a>) o una función que devuelva un valor (<a href="#funciones-php">ver funciones PHP</a>).</p>
-                
-                <p>Para definir los metados de un fichero se utiliza la siguiente función:</p>
-                <pre class="codigo" translate="no"><code class="php">&lt;?php header("Content-Type: [Tipo]; charset=utf-8"); ?&gt;</code></pre>
-                <p class="Expl">El tipo de contenido puede ser "text/plain" para ficheros de texto plano o "text/html" para ficheros HTML.</p>
-
-            </div>
-
-            <div>
-                <h3>Comandos PHP</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos UnicaColumna">
-
-                        <tr>
-                            <td><pre translate="no"><code class="php">echo "[Valor]"(,"Valor",...);</code></pre></td>
-                            <td>
-                                Muestra en el fichero .HTML resultante el texto que se indique.
-                                <br>
-                                Puede haber uno o varios argumentos separados por comas, como por ejemplo:
-                            </td>
-                            <td><pre translate="no"><code class="php">$nombre = "byAd12";
-echo "Hola ", $nombre, "!";</code></pre></td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="php">print "[Valor]";</code></pre></td>
-                            <td>
-                                Muestra en el fichero .HTML resultante los valores que se indiquen.
-                                <br>
-                                Solo puede haber un valor pero este se puede contatenar con variables mediante puntos, como por ejemplo:
-                            </td>
-                            <td><pre translate="no"><code class="php">$nombre = "byAd12";
-print "Hola " . $nombre . "!";</code></pre></td>
-                            <td>
-                                También se puede utilizar el comando print con paréntesis:
-                            </td>
-                            <td><pre translate="no"><code class="php">print (...);</code></pre></td>
-                        </tr>
-
-                    </table>
-                </div>
-
-            </div>
-
-            <div>
-                <h3>Operaciones matemáticas</h3>
-
-                <p>Sintaxis de una operación matemática:</p>
-                <pre class="codigo" translate="no"><code class="php">[Valor1] [Tipo_operación] [Valor2]</code></pre>
-                <p class="Expl"><span class="span_contenido" translate="no">Tipo_operación</span> puede ser una suma <span class="span_contenido" translate="no">+</span>, resta <span class="span_contenido" translate="no">-</span>, división <span class="span_contenido" translate="no">/</span>, multiplicación <span class="span_contenido" translate="no">*</span>, obtener el resto de una división <span class="span_contenido" translate="no">%</span> o elevar un número al exponente <span class="span_contenido" translate="no">**</span>.</p>
-
-                <p>Para aplicar la operación directamente sobre una variable y sobreescribir su valor se debe poner el símbolo igual tras el símbolo de la operación:</p>
-                <pre class="codigo" translate="no"><code class="php">[Nombre_variable] [Tipo_operación]= [Valor_a_sumar]</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Llamar a funciones propias de PHP</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr>
-                            <td><pre translate="no"><code class="php">gethostname()</code></pre></td>
-                            <td>Devuelve el hostname del servidor PHP.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="php">date("H:i:s")</code></pre></td>
-                            <td>Devuelve la fecha actual en formato "Hora:Minuto:Segundo".</td>
-                        </tr>
-
-                    </table>
-                </div>
-
-            </div>
-
-            <div>
-                <h3>Operadores PHP</h3>
-
-                <p>Operador <span class="span_contenido" translate="no">if</span> - si se cumple la condición ejecutará el código entre corchetes:</p>
-                <pre class="codigo" translate="no"><code class="php">if (Condición) {
-    # Código a ejecutar si la condición se cumple
-}</code></pre>
-
-                <p>Operador <span class="span_contenido" translate="no">else</span> - ejecutará su código entre corchetes si la condición <b>if</b> no se cumple:</p>
-                <pre class="codigo" translate="no"><code class="php">if (Condición) {
-    # Código a ejecutar si la condición se cumple
-} else {
-    # Código a ejecutar si la condición NO se cumple
-}</code></pre>
-
-                <p>Operador <span class="span_contenido" translate="no">for</span> - ejecutará su código entre corchetes un número determinado de veces:</p>
-                <pre class="codigo" translate="no"><code class="php">for (Inicio; Contador; Incremento) {
-    # Código a ejecutar
-}</code></pre>
-                <p class="Expl">Un ejemplo es el siguiente, donde se define una variable <span class="span_contenido" translate="no">i</span> que incrementa de valor cada vez que se finaliza de ejecutar el código (un máximo de 5 veces):</p>
-                <pre class="codigo" translate="no"><code class="php">for ($i = 1; $i &lt;= 5; $i++) {
-    # Código a ejecutar
-}</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Funciones PHP</h3>
-
-                <p>Las funciones permiten ejecutar un código que se ejecutará cada vez que se llame a la función. Sintaxis:</p>
-                <pre class="codigo" translate="no"><code class="php">function Nombre_función(Parámetro1, ...) {
-    # Código a ejecutar
-}</code></pre>
-
-                <p>Para llamar a una función se debe usar su nombre y también se le pueden pasar los valores que se necesiten:</p>
-                <pre class="codigo" translate="no"><code class="php">Nombre_función(Valores);</code></pre>
-
-                <p>Ejemplo:</p>
-                <pre class="codigo" translate="no"><code class="php">function saludar($nombre, $edad) {
-    echo "Hola, " . $nombre . "! Tienes " . $edad . " años.";
-}
-saludar("byAd12", 33);</code></pre>
-                
-            </div>
-
-            <div>
-                <h3>Arrays</h3>
-
-                <p>Los arrays permiten almacenar un conjunto de valores en una sola variable. Sintaxis:</p>
-                <pre class="codigo" translate="no"><code class="php">Nombre_variable = array(Valor1, ...);</code></pre>
-
-                <p>Para obtener un valor específico de un array se debe indicar su posición empezando desde el número 0:</p>
-                <pre class="codigo" translate="no"><code class="php">$Nombre_variable[Posición]</code></pre>
-                
-            </div>
-
-        </div>
-        
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>PHP + Apache2</h1>
+            <p class="Resumen_Titulo">Hypertext Preprocessor</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Configuración del servidor</h2>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>1. Instalación</h3>
+
+                    <p>En el servidor <a href="apache2.html">Apache2</a> hay que instalar el servicio correspondiente para PHP:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y php libapache2-mod-php</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>2. Comprobación</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2" class="efecto_ocultar">
+                                    Comandos de verificación del servicio PHP:
+                                </th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">php -v</code></pre></td>
+                                <td>Muestra la versión del servicio PHP instalado en el sistema.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">php -m</code></pre></td>
+                                <td>Muestra los módulos PHP instalados en el sistema.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">php --ini</code></pre></td>
+                                <td>Muestra la ruta de los ficheros de configuración (.ini) del servicio PHP.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">php -i | grep 'Loaded Configuration File'</code></pre></td>
+                                <td>Muestra la ruta del fichero de configuración (.ini) del servicio PHP que está actualmente cargado.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">apache2ctl configtest</code></pre></td>
+                                <td>Verifica si hay errores de configuración.</td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <p>Si no hay errores hay que reiniciar el servicio de Apache2 para aplicar los módulos de PHP:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl restart apache2</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>3. Creación de ficheros PHP</h3>
+
+                    <p>Dentro del <a href="apache2.html#directorio">directorio</a> del <a href="apache2.html#sitio-virtual">sitio virtual</a> hay que crear un fichero con extensión <span class="span_contenido" translate="no">.php</span> y dentro hay que poner el código PHP correspondiente:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nano /[Ruta_directorio]/[Nombre_fichero].php</code></pre>
+
+                    <p>Para acceder al código PHP desde el cliente se debe visitar la siguiente URL en el navegador:</p>
+                    <pre class="codigo" translate="no"><code class="bash">http(s)://[IP_servidor_Apache2](:Puerto)/[Nombre_fichero].php</code></pre>
+
+                </div>
+
+            </div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Sintaxis de ficheros PHP</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <div class="parte1">
+
+                <div>
+                    <h3>Etiqueta principal</h3>
+
+                    <p>La primera etiqueta de un fichero <span class="span_contenido" translate="no">.php</span> tiene la siguiente sintaxis:</p>
+                    <pre class="codigo" translate="no"><code class="php">&lt;?php (Comando/Variables) ?&gt;</code></pre>
+                    <p class="Expl">Esta etiqueta tiene un inicio (&lt;?) y un cierre (?&gt;) y entre ellos puede haber saltos de líneas y espacios.</p>
+
+                    <p>Dentro de esta etiqueta se pueden ejecutar uno o varios comandos (<a href="#comandos-php">ver comandos</a>):</p>
+                    <pre class="codigo" translate="no"><code class="php">&lt;?php [Comando]; ... ?&gt;</code></pre>
+
+                    <p>También se pueden definir una o varias variables con el siguiente formato:</p>
+                    <pre class="codigo" translate="no"><code class="php">&lt;?php $[Nombre_variable] = [Valor_variable]; ... ?&gt;</code></pre>
+                    <p class="Expl">El valor de la variable puede ser un valor estático (string, number, decimal, bool), una operación matemática (<a href="#operaciones-matematicas">ver operaciones matemáticas</a>) o una función que devuelva un valor (<a href="#funciones-php">ver funciones PHP</a>).</p>
+                    
+                    <p>Para definir los metados de un fichero se utiliza la siguiente función:</p>
+                    <pre class="codigo" translate="no"><code class="php">&lt;?php header("Content-Type: [Tipo]; charset=utf-8"); ?&gt;</code></pre>
+                    <p class="Expl">El tipo de contenido puede ser "text/plain" para ficheros de texto plano o "text/html" para ficheros HTML.</p>
+
+                </div>
+
+                <div>
+                    <h3>Comandos PHP</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos UnicaColumna">
+
+                            <tr>
+                                <td><pre translate="no"><code class="php">echo "[Valor]"(,"Valor",...);</code></pre></td>
+                                <td>
+                                    Muestra en el fichero .HTML resultante el texto que se indique.
+                                    <br>
+                                    Puede haber uno o varios argumentos separados por comas, como por ejemplo:
+                                </td>
+                                <td><pre translate="no"><code class="php">$nombre = "byAd12";
+    echo "Hola ", $nombre, "!";</code></pre></td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="php">print "[Valor]";</code></pre></td>
+                                <td>
+                                    Muestra en el fichero .HTML resultante los valores que se indiquen.
+                                    <br>
+                                    Solo puede haber un valor pero este se puede contatenar con variables mediante puntos, como por ejemplo:
+                                </td>
+                                <td><pre translate="no"><code class="php">$nombre = "byAd12";
+    print "Hola " . $nombre . "!";</code></pre></td>
+                                <td>
+                                    También se puede utilizar el comando print con paréntesis:
+                                </td>
+                                <td><pre translate="no"><code class="php">print (...);</code></pre></td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                </div>
+
+                <div>
+                    <h3>Operaciones matemáticas</h3>
+
+                    <p>Sintaxis de una operación matemática:</p>
+                    <pre class="codigo" translate="no"><code class="php">[Valor1] [Tipo_operación] [Valor2]</code></pre>
+                    <p class="Expl"><span class="span_contenido" translate="no">Tipo_operación</span> puede ser una suma <span class="span_contenido" translate="no">+</span>, resta <span class="span_contenido" translate="no">-</span>, división <span class="span_contenido" translate="no">/</span>, multiplicación <span class="span_contenido" translate="no">*</span>, obtener el resto de una división <span class="span_contenido" translate="no">%</span> o elevar un número al exponente <span class="span_contenido" translate="no">**</span>.</p>
+
+                    <p>Para aplicar la operación directamente sobre una variable y sobreescribir su valor se debe poner el símbolo igual tras el símbolo de la operación:</p>
+                    <pre class="codigo" translate="no"><code class="php">[Nombre_variable] [Tipo_operación]= [Valor_a_sumar]</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Llamar a funciones propias de PHP</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr>
+                                <td><pre translate="no"><code class="php">gethostname()</code></pre></td>
+                                <td>Devuelve el hostname del servidor PHP.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="php">date("H:i:s")</code></pre></td>
+                                <td>Devuelve la fecha actual en formato "Hora:Minuto:Segundo".</td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                </div>
+
+                <div>
+                    <h3>Operadores PHP</h3>
+
+                    <p>Operador <span class="span_contenido" translate="no">if</span> - si se cumple la condición ejecutará el código entre corchetes:</p>
+                    <pre class="codigo" translate="no"><code class="php">if (Condición) {
+        # Código a ejecutar si la condición se cumple
+    }</code></pre>
+
+                    <p>Operador <span class="span_contenido" translate="no">else</span> - ejecutará su código entre corchetes si la condición <b>if</b> no se cumple:</p>
+                    <pre class="codigo" translate="no"><code class="php">if (Condición) {
+        # Código a ejecutar si la condición se cumple
+    } else {
+        # Código a ejecutar si la condición NO se cumple
+    }</code></pre>
+
+                    <p>Operador <span class="span_contenido" translate="no">for</span> - ejecutará su código entre corchetes un número determinado de veces:</p>
+                    <pre class="codigo" translate="no"><code class="php">for (Inicio; Contador; Incremento) {
+        # Código a ejecutar
+    }</code></pre>
+                    <p class="Expl">Un ejemplo es el siguiente, donde se define una variable <span class="span_contenido" translate="no">i</span> que incrementa de valor cada vez que se finaliza de ejecutar el código (un máximo de 5 veces):</p>
+                    <pre class="codigo" translate="no"><code class="php">for ($i = 1; $i &lt;= 5; $i++) {
+        # Código a ejecutar
+    }</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Funciones PHP</h3>
+
+                    <p>Las funciones permiten ejecutar un código que se ejecutará cada vez que se llame a la función. Sintaxis:</p>
+                    <pre class="codigo" translate="no"><code class="php">function Nombre_función(Parámetro1, ...) {
+        # Código a ejecutar
+    }</code></pre>
+
+                    <p>Para llamar a una función se debe usar su nombre y también se le pueden pasar los valores que se necesiten:</p>
+                    <pre class="codigo" translate="no"><code class="php">Nombre_función(Valores);</code></pre>
+
+                    <p>Ejemplo:</p>
+                    <pre class="codigo" translate="no"><code class="php">function saludar($nombre, $edad) {
+        echo "Hola, " . $nombre . "! Tienes " . $edad . " años.";
+    }
+    saludar("byAd12", 33);</code></pre>
+                    
+                </div>
+
+                <div>
+                    <h3>Arrays</h3>
+
+                    <p>Los arrays permiten almacenar un conjunto de valores en una sola variable. Sintaxis:</p>
+                    <pre class="codigo" translate="no"><code class="php">Nombre_variable = array(Valor1, ...);</code></pre>
+
+                    <p>Para obtener un valor específico de un array se debe indicar su posición empezando desde el número 0:</p>
+                    <pre class="codigo" translate="no"><code class="php">$Nombre_variable[Posición]</code></pre>
+                    
+                </div>
+
+            </div>
+            
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>

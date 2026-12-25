@@ -17,126 +17,136 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>MongoDB</h1>
-        <p class="Resumen_Titulo">Sistema gestor de base de datos NoSQL</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración del servidor</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
 
-        <div class="parte1">
-            <div>
-
-                <h3>Instalación</h3>
-
-                <p>1. Hay que instalar MongoDB en el servidor:</p>
-                <pre class="codigo" translate="no"><code class="bash">wget https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/8.0/multiverse/binary-amd64/mongodb-org-server_8.0.9_amd64.deb</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">dpkg -i mongodb-org-server_8.0.9_amd64.deb</code></pre>
-
-                <p>2. Se debe habilitar e iniciar el servicio <span class="span_contenido" translate="no">mongodb</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl enable --now mongod</code></pre>
-
-                <p>3. Para poder crear conexiones a la base de datos es necesario instalar el paquete <span class="span_contenido" translate="no">mongosh</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">wget https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/8.0/multiverse/binary-amd64/mongodb-mongosh_2.9.2_amd64.deb</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">dpkg -i mongodb-mongosh_2.9.2_amd64.deb</code></pre>
-
-            </div>
-        
+        <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
         </div>
 
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Gestión de la base de datos</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
 
-        <div class="parte1">
-            <div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
 
-                <h3>Como conectarse a la base de datos</h3>
-
-                <p>Para entrar a la base de datos hay que ejecutar el comando <span class="span_contenido" translate="no">mongosh</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">mongosh</code></pre>
-
-                <p>También se pueden ejecutar comandos SQL directamente mediante CLI:</p>
-                <pre class="codigo" translate="no"><code class="bash">mongosh --quiet --eval '[Comando_a_ejecutar]'</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>Comandos básicos de MongoDB</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2" class="efecto_ocultar">
-                                Como navegar en la base de datos:
-                            </th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="mongodb">help</code></pre></td>
-                            <td>Muestra una ayuda de los comandos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="mongodb">show dbs</code></pre></td>
-                            <td>Lista todas las bases de datos existentes en el clúster.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="mongodb">use [Nombre_base_datos]</code></pre></td>
-                            <td>Se conecta a la base de datos indicada mediante su nombre.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="mongodb">show collections</code></pre></td>
-                            <td>Lista todas las colecciones existentes en la base de datos.</td>
-                        </tr>
-
-                    </table>
+            <h1>MongoDB</h1>
+            <p class="Resumen_Titulo">Sistema gestor de base de datos NoSQL</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Índice</h2>
+            <hr>
+            <div class="parte1 Parte1Indice">
+                <div>
+                    <script src="../resources/guides_automatic_index.js"></script>
+                    <nav id="indice-auto"></nav>
                 </div>
             </div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Configuración del servidor</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+                <div>
+
+                    <h3>Instalación</h3>
+
+                    <p>1. Hay que instalar MongoDB en el servidor:</p>
+                    <pre class="codigo" translate="no"><code class="bash">wget https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/8.0/multiverse/binary-amd64/mongodb-org-server_8.0.9_amd64.deb</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">dpkg -i mongodb-org-server_8.0.9_amd64.deb</code></pre>
+
+                    <p>2. Se debe habilitar e iniciar el servicio <span class="span_contenido" translate="no">mongodb</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl enable --now mongod</code></pre>
+
+                    <p>3. Para poder crear conexiones a la base de datos es necesario instalar el paquete <span class="span_contenido" translate="no">mongosh</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">wget https://repo.mongodb.org/apt/ubuntu/dists/noble/mongodb-org/8.0/multiverse/binary-amd64/mongodb-mongosh_2.9.2_amd64.deb</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">dpkg -i mongodb-mongosh_2.9.2_amd64.deb</code></pre>
+
+                </div>
+            
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Gestión de la base de datos</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+                <div>
+
+                    <h3>Como conectarse a la base de datos</h3>
+
+                    <p>Para entrar a la base de datos hay que ejecutar el comando <span class="span_contenido" translate="no">mongosh</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">mongosh</code></pre>
+
+                    <p>También se pueden ejecutar comandos SQL directamente mediante CLI:</p>
+                    <pre class="codigo" translate="no"><code class="bash">mongosh --quiet --eval '[Comando_a_ejecutar]'</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>Comandos básicos de MongoDB</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2" class="efecto_ocultar">
+                                    Como navegar en la base de datos:
+                                </th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="mongodb">help</code></pre></td>
+                                <td>Muestra una ayuda de los comandos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="mongodb">show dbs</code></pre></td>
+                                <td>Lista todas las bases de datos existentes en el clúster.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="mongodb">use [Nombre_base_datos]</code></pre></td>
+                                <td>Se conecta a la base de datos indicada mediante su nombre.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="mongodb">show collections</code></pre></td>
+                                <td>Lista todas las colecciones existentes en la base de datos.</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
         </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides.js"></script>
     </body>
 </html>
 

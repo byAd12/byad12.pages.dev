@@ -360,8 +360,10 @@ footer .Div_Contenido .Footer_Enlaces ul li a:hover, .a13 a:hover{text-decoratio
   .Seccion_Proyectos .Contenedor_Proyectos{flex-direction: column;}
   .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos,
   .Seccion_Proyectos .Contenedor_Proyectos .Lista_Paginas{width: 100%;}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos{border-right: none; border-bottom: .5px solid rgba(128, 128, 128, 0.5);}
   .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .Lista_Botones{display: flex; flex-direction: row; flex-wrap: wrap;}
   .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .Lista_Botones button{width: 50%;}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .TituloIndice{align-items: center;}
   .Proyecto_Individual .Abajo{flex-direction: column; gap: 20px;}
   .Proyecto_Individual .Abajo .Izquierda{justify-content: center; flex-wrap: wrap;}
 
@@ -424,6 +426,14 @@ footer .Div_Contenido .Footer_Enlaces ul li a:hover, .a13 a:hover{text-decoratio
   .Seccion_Barra_Navegacion .Div_Contenido ul li a{padding: 20px 0 20px 0; display: block;}
   .Seccion_Barra_Navegacion.active .Div_Contenido ul{display: flex;}
   .Seccion_Barra_Navegacion .Div_Contenido .logo{flex: 1; display: flex; justify-content: space-between; align-items: center;}
+
+  /* INDEX - PROYECTOS */
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .TituloIndice{gap: 10px; padding: 8px 10px;}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .TituloIndice .Metadato_Filas{font-size: 10px; white-space: nowrap;}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .Lista_Botones button{min-height: 64px; padding: 10px 8px;}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .Lista_Botones button .Izquierda{width: calc(100% - 24px);}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .Lista_Botones button .Izquierda span.Nombre_Proyecto{font-size: 16px; overflow-wrap: anywhere;}
+  .Seccion_Proyectos .Contenedor_Proyectos .Indice_Proyectos .Lista_Botones button .Derecha{width: 24px;}
 
   /* GUÍAS */
   .BlogEntradas{margin-left: 35px !important;}

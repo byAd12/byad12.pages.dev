@@ -2,20 +2,6 @@
 
 // ==========================================================
 // ==========================================================
-// CAMBIAR ESTILOS DE .menu_bar
-
-const menuBar = document.getElementById("menu_bar");
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 10) {
-        menuBar.classList.add("menu_bar_top");
-    } else {
-        menuBar.classList.remove("menu_bar_top");
-    }
-});
-
-// ==========================================================
-// ==========================================================
 // OCULTAR ".menu_bar"
 
 function ocultar() {
@@ -128,10 +114,12 @@ function aplicarColor(c){
     localStorage.setItem("navColor", c);
 }
 
-input.addEventListener("input", ()=>aplicarColor(input.value));
+if (input) {
+    input.addEventListener("input", ()=>aplicarColor(input.value));
 
-let c = localStorage.getItem("navColor");
-if(c){ input.value=c; aplicarColor(c); }
+    let c = localStorage.getItem("navColor");
+    if(c){ input.value=c; aplicarColor(c); }
+}
 
 // ==========================================================
 // ==========================================================
@@ -161,7 +149,7 @@ function agrandarImagen(imagen) {
     imagenAgrandada.onclick = cerrarImagen;
     document.body.appendChild(imagenAgrandada);
 
-    const imagenes = document.querySelectorAll(`#imagenes-${carruselActivo} .imagen`);
+    const imagenes = document.querySelectorAll(`#carrusel_imagenes-${carruselActivo} .carrusel_imagen`);
     indices[carruselActivo] = Array.from(imagenes).indexOf(imagen);
 }
 

@@ -74,7 +74,6 @@ async function datos_guias() {
     const guias = document.querySelectorAll('.BlogEntradas > a');
     let contador_activos = 0;
     let primeraGuiaVisible = null;
-    let contador_categorias = 0;
 
     guias.forEach(link => {
         if (!link.classList.contains('oculto')) {
@@ -85,15 +84,17 @@ async function datos_guias() {
         }
     });
 
-    document.getElementById("InformacionGuiasVisibles").innerText = contador_activos;
+    if (document.getElementById("InformacionGuiasVisibles")){ document.getElementById("InformacionGuiasVisibles").innerText = contador_activos; }
 
-    const contenedorFecha = document.getElementById("InformacionGuiasUltimaFecha");
-    
-    if (primeraGuiaVisible) {
-        const fechaTxt = primeraGuiaVisible.querySelector('div p.fecha');
-        contenedorFecha.innerText = fechaTxt ? fechaTxt.innerText : "--";
-    } else {
-        contenedorFecha.innerText = "(sin datos)";
+    if (document.getElementById("InformacionGuiasUltimaFecha")){
+        const contenedorFecha = document.getElementById("InformacionGuiasUltimaFecha");
+        
+        if (primeraGuiaVisible) {
+            const fechaTxt = primeraGuiaVisible.querySelector('div p.fecha');
+            contenedorFecha.innerText = fechaTxt ? fechaTxt.innerText : "--";
+        } else {
+            contenedorFecha.innerText = "(sin datos)";
+        }
     }
 
     try {
@@ -105,15 +106,15 @@ async function datos_guias() {
         const InformacionGuiasTotal = (items.filter(item => item.type === "file").length);
 
         // Ahora ambos valores están disponibles y definidos
-        document.getElementById("InformacionGuiasTotal").innerText = InformacionGuiasTotal;
-        document.getElementById("InformacionGuiasOcultas").innerText = InformacionGuiasTotal - contador_activos;
+        if (document.getElementById("InformacionGuiasTotal")){ document.getElementById("InformacionGuiasTotal").innerText = InformacionGuiasTotal; }
+        if (document.getElementById("InformacionGuiasOcultas")){ document.getElementById("InformacionGuiasOcultas").innerText = InformacionGuiasTotal - contador_activos; }
 
     } catch (err) {
         console.error("No se pudo obtener el total:", err);
-        document.getElementById("InformacionGuiasOcultas").innerText = "--";
+        if (document.getElementById("InformacionGuiasOcultas")){ document.getElementById("InformacionGuiasOcultas").innerText = "--"; }
     }
 
-    document.getElementById("InformacionCategorias").innerText = document.querySelectorAll(".Nivel1_categoria").length;
+    if (document.getElementById("InformacionCategorias")){ document.getElementById("InformacionCategorias").innerText = document.querySelectorAll(".Nivel1_categoria").length; }
 
 }
 
@@ -376,9 +377,11 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     const decoder = new TextDecoder();
     
-    if (document.getElementById("EmailBoton")){document.getElementById("EmailBoton").href = 'mailto:' + decoder.decode(bytes);}
-    if (document.getElementById("EmailBoton2")){document.getElementById("EmailBoton2").href = 'mailto:' + decoder.decode(bytes);}
-    if (document.getElementById("EmailBoton2")){document.getElementById("EmailBoton2").text = decoder.decode(bytes);}
+    if (document.getElementById("EmailBoton")){ document.getElementById("EmailBoton").href = 'mailto:' + decoder.decode(bytes); }
+    if (document.getElementById("EmailBoton2")){ 
+        document.getElementById("EmailBoton2").href = 'mailto:' + decoder.decode(bytes); 
+        document.getElementById("EmailBoton2").text = decoder.decode(bytes).replaceAll("@", " [at] ").replaceAll(".", " [dot] "); 
+    }
 });
 
 // ==========================================================

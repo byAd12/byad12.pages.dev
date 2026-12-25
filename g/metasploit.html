@@ -17,146 +17,156 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>Metasploit</h1>
-        <p class="Resumen_Titulo">Investigación y explotación de vulnerabilidades</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Fases de auditoría</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
 
-        <div class="parte1">
-            <div>
-
-                <h3>1. Escaneo de Nmap</h3>
-
-                <p>Antes de ejecutar Metasploit se puede saber con Nmap los servicios y sus versiones de la máquina a atacar:</p>
-                <pre class="codigo" translate="no"><code class="bash">nmap -sV --top-ports 1000 [Máquina_a_atacar]</code></pre>
-                <p class="Expl">Con esta información se puede buscar en la web de <a href="https://www.cve.org/" target="_blank">cve.org</a> cada servicio y versión para poder averiguar si hay alguna versión vulnerable.</p>
-            
-                <p>Si no se sabe que máquina se va a atacar, se puede buscar las IPs activas de una dirección de red para luego buscar la version de servicios que ejecutan:</p>
-                <pre class="codigo" translate="no"><code class="bash">nmap -sn -oG - [Dirección_red] | grep "Status: Up" | awk '{print $2}' > hosts_activos.txt</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">nmap -sV -iL hosts_activos.txt</code></pre>
-
-                <p>Para más escaneos puedes consultar la <a href="nmap.html">guía de Nmap</a>.</p>
-
-            </div>
-
-            <div>
-
-                <h3>2. Comandos básicos de Metasploit</h3>
-                
-                <p>Para iniciar una consola interactiva de Metasploit hay que ejecutar:</p>
-                <pre class="codigo" translate="no"><code class="bash">msfconsole</code></pre>
-
-                <p>Dentro de la consola se pueden buscar scripts como escaneos de puerto, servicios específicos, etc:</p>
-                <pre class="codigo" translate="no"><code class="bash">search [Búsqueda]</code></pre>
-
-                <p>Para usar un script que se haya encontrado con el comando <span class="span_contenido" translate="no">search</span> solo hay que indicar el número que tiene asignado en la lista de búsqueda o también se puede indicar directamente el nombre del script:</p>
-                <pre class="codigo" translate="no"><code class="bash">use [Número_search/Nombre_script]</code></pre>
-                <div class="TablaDivScroll Expl">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Escaneos importantes:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">auxiliary/scanner/portscan/tcp</code></pre></td>
-                            <td>Escaneo de puertos TCP abiertos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">auxiliary/scanner/portscan/xmas</code></pre></td>
-                            <td>Escaneo de puertos abiertos y la versión del servicio que se ejecuta en el.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">auxiliary/scanner/smb/smb_version</code></pre></td>
-                            <td>Verifica la versión del SO y de SAMBA.</td>
-                        </tr>
-                        
-                    </table>
-                </div>
-
-                <p>Una vez se tenga el script seleccionado se pueden ver los parámetros disponibles. Se dividen en "Module options" (parámetros de la máquina remota) y "Payload" (código a ejecutar si se puede contactar con la máquina remota):</p>
-                <pre class="codigo" translate="no"><code class="bash">show options</code></pre>
-
-                <div class="TablaDivScroll Expl">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros importantes:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">RHOSTS</code></pre></td>
-                            <td>IP del equipo o lista de equipos remotos sobre los que se ejecutará el script.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">LHOSTS</code></pre></td>
-                            <td>IP del equipo que se utiliza para crear una conexión inversa hacia RHOST una vez el ataque tenga éxito.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">LPORT</code></pre></td>
-                            <td>El puerto que se utilizará para crear una conexión inversa hacia RHOST una vez el ataque tenga éxito.</td>
-                        </tr>
-                        
-                    </table>
-                </div>
-
-                <p>Para asignar un nuevo valor a un parámetro se debe usar el comando <span class="span_contenido" translate="no">set</span> seguido del nombre del parámetro y el valor a asignar:</p>
-                <pre class="codigo" translate="no"><code class="bash">set [Nombre_parámetro] [Valor_a_asignar]</code></pre>
-
-                <p>Una vez se hayan configurado los parámetros necesarios hay que ejecutar el script con el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">run</code></pre>
-
-                <p>
-                    Algunos exploits abrirán una shell automáticamente en el host de destino. 
-                    Si el exploit contiene <span class="span_contenido" translate="no">meterpreter</span>, se deberá abrir esta shell manualmente:
-                </p>
-                <pre class="codigo" translate="no"><code class="bash">shell</code></pre>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>Metasploit</h1>
+            <p class="Resumen_Titulo">Investigación y explotación de vulnerabilidades</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Índice</h2>
+            <hr>
+            <div class="parte1 Parte1Indice">
+                <div>
+                    <script src="../resources/guides_automatic_index.js"></script>
+                    <nav id="indice-auto"></nav>
+                </div>
+            </div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Fases de auditoría</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+                <div>
+
+                    <h3>1. Escaneo de Nmap</h3>
+
+                    <p>Antes de ejecutar Metasploit se puede saber con Nmap los servicios y sus versiones de la máquina a atacar:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nmap -sV --top-ports 1000 [Máquina_a_atacar]</code></pre>
+                    <p class="Expl">Con esta información se puede buscar en la web de <a href="https://www.cve.org/" target="_blank">cve.org</a> cada servicio y versión para poder averiguar si hay alguna versión vulnerable.</p>
+                
+                    <p>Si no se sabe que máquina se va a atacar, se puede buscar las IPs activas de una dirección de red para luego buscar la version de servicios que ejecutan:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nmap -sn -oG - [Dirección_red] | grep "Status: Up" | awk '{print $2}' > hosts_activos.txt</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">nmap -sV -iL hosts_activos.txt</code></pre>
+
+                    <p>Para más escaneos puedes consultar la <a href="nmap.html">guía de Nmap</a>.</p>
+
+                </div>
+
+                <div>
+
+                    <h3>2. Comandos básicos de Metasploit</h3>
+                    
+                    <p>Para iniciar una consola interactiva de Metasploit hay que ejecutar:</p>
+                    <pre class="codigo" translate="no"><code class="bash">msfconsole</code></pre>
+
+                    <p>Dentro de la consola se pueden buscar scripts como escaneos de puerto, servicios específicos, etc:</p>
+                    <pre class="codigo" translate="no"><code class="bash">search [Búsqueda]</code></pre>
+
+                    <p>Para usar un script que se haya encontrado con el comando <span class="span_contenido" translate="no">search</span> solo hay que indicar el número que tiene asignado en la lista de búsqueda o también se puede indicar directamente el nombre del script:</p>
+                    <pre class="codigo" translate="no"><code class="bash">use [Número_search/Nombre_script]</code></pre>
+                    <div class="TablaDivScroll Expl">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Escaneos importantes:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">auxiliary/scanner/portscan/tcp</code></pre></td>
+                                <td>Escaneo de puertos TCP abiertos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">auxiliary/scanner/portscan/xmas</code></pre></td>
+                                <td>Escaneo de puertos abiertos y la versión del servicio que se ejecuta en el.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">auxiliary/scanner/smb/smb_version</code></pre></td>
+                                <td>Verifica la versión del SO y de SAMBA.</td>
+                            </tr>
+                            
+                        </table>
+                    </div>
+
+                    <p>Una vez se tenga el script seleccionado se pueden ver los parámetros disponibles. Se dividen en "Module options" (parámetros de la máquina remota) y "Payload" (código a ejecutar si se puede contactar con la máquina remota):</p>
+                    <pre class="codigo" translate="no"><code class="bash">show options</code></pre>
+
+                    <div class="TablaDivScroll Expl">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros importantes:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">RHOSTS</code></pre></td>
+                                <td>IP del equipo o lista de equipos remotos sobre los que se ejecutará el script.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">LHOSTS</code></pre></td>
+                                <td>IP del equipo que se utiliza para crear una conexión inversa hacia RHOST una vez el ataque tenga éxito.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">LPORT</code></pre></td>
+                                <td>El puerto que se utilizará para crear una conexión inversa hacia RHOST una vez el ataque tenga éxito.</td>
+                            </tr>
+                            
+                        </table>
+                    </div>
+
+                    <p>Para asignar un nuevo valor a un parámetro se debe usar el comando <span class="span_contenido" translate="no">set</span> seguido del nombre del parámetro y el valor a asignar:</p>
+                    <pre class="codigo" translate="no"><code class="bash">set [Nombre_parámetro] [Valor_a_asignar]</code></pre>
+
+                    <p>Una vez se hayan configurado los parámetros necesarios hay que ejecutar el script con el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">run</code></pre>
+
+                    <p>
+                        Algunos exploits abrirán una shell automáticamente en el host de destino. 
+                        Si el exploit contiene <span class="span_contenido" translate="no">meterpreter</span>, se deberá abrir esta shell manualmente:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash">shell</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>
 

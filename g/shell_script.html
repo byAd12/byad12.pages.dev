@@ -17,585 +17,686 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>Scripts sh</h1>
-        <p class="Resumen_Titulo">Scripts de Bash en Linux</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Básico</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
 
-            <div>
-                <h3>Estructura inicial</h3>
-
-                <p>
-                    Un script de shell puede tener cualquier nombre.
-                    Se recomienda añadir una extensión <span class="span_url" translate="no">.sh</span> al final del nombre del script para poder reconocerlo.
-                </p>
-
-                <p>
-                    Para definir el intérprete que ejecutará el script hay que añadir en la primera línea del fichero el siguiente contenido.
-                    El intérprete puede ser <span class="span_url" translate="no">/bin/bash</span>, <span class="span_url" translate="no">/bin/sh</span> u otro:
-                </p>
-
-                <pre class="codigo" translate="no"><code class="bash">#!/bin/bash
-# Aquí se añadirán todos los comandos necesarios</code></pre>
-                <p class="Expl">Puedes utilizar espacios o el tabulador en todo el script para tener un mejor formato, pero también es válido no utilizarlo ya que no afecta al contenido.</p>
-
-            </div>
-
-            <div>
-                <h3>Cómo ejecutar un script</h3>
-
-
-                <p>Para poder ejecutar el script hay que asignar permisos de ejecución:</p>
-                <pre class="codigo" translate="no"><code class="bash">chmod +x [Ruta_script].sh</code></pre>
-
-                <p>Para ejecutar el script hay que indicar la ruta relativa o absoluta de donde se encuentre:</p>
-                <pre class="codigo" translate="no"><code class="bash">./[Ruta_script].sh</code></pre>
-                <p class="Expl">
-                    Puedes evitar poner la ruta relativa o absoluta si añades la ruta de la carpeta de donde se encuentre el script en la variable <span class="span_contenido" translate="no">$PATH</span>,
-                    que contiene todas las carpetas donde se buscan los scripts si no se especifica una ruta para acceder a él:
-                </p>
-                <pre class="codigo" translate="no"><code class="bash">PATH=$PATH:[Ruta_absoluta_carpeta]</code></pre>
-                <p class="Expl">
-                    O también puedes ejecutar el script llamando directamente al intérprete (este método no requiere asignar permisos de ejecución al script):
-                </p>
-                <pre class="codigo" translate="no"><code class="bash">bash [Ruta_al_script]</code></pre>
-
-                <p>
-                    Ten en cuenta que los comandos que contenga el script, como puede ser <span class="span_contenido" translate="no">mkdir</span> u otro comando, se ejecutarán sobre la ruta donde se llame al script si estos comandos utilizan rutas relativas.
-                    Con rutas absolutas siempre se ejecutarán en los lugares especificados sin importar desde donde se ejecute el script.
-                </p>
-
-            </div>
-
-            <div>
-                <h3>Argumentos</h3>
-
-                <p>Al ejecutar un fichero se le puede pasar varios argumentos separados por espacios como, por ejemplo:</p>
-                <pre class="codigo" translate="no"><code class="bash">[Ruta_script].sh param1 param2 ...</code></pre>
-                
-                <p>Dentro del script se puede hacer referencia a estos estos argumentos:</p>
-                <p class="Expl">
-                    <span class="span_contenido" translate="no">$num</span>: Devuelve el valor de un argumento según su posición - "num".
-                    Valor mínimo: <span class="span_contenido" translate="no">1</span>.
-                    Valor máximo: <span class="span_contenido" translate="no">9</span>.
-                    <br>
-                    <span class="span_contenido" translate="no">$0</span>: Devuelve el nombre del script / función.
-                    <br>
-                    <span class="span_contenido" translate="no">$*</span>: Devuelve todos los argumentos separados por espacios.
-                    <br>
-                    <span class="span_contenido" translate="no">$#</span>: Devuelve el número total de argumentos que se pasaron al script.
-                </p>
-
-            </div>
-
-            <div>
-                <h3>Comandos útiles</h3>
-
-                <p>Como enseñar un texto en pantalla:</p>
-                <pre class="codigo" translate="no"><code class="bash">echo 'texto'</code></pre>
-                
-                <p>Como solicitar un valor para guardarlo en una variable <span class="span_contenido" translate="no">nombre_var</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">read -p 'texto' nombre_var</code></pre>
-                <p class="Expl">
-                    El texto será el prompt que solicitará el valor a ingresar.
-                    Como debe ser un único parámetro se utilizan las comillas.
-                </p>
-                
-                <p>Como esperar cierto tiempo antes de hacer una acción:</p>
-                <pre class="codigo" translate="no"><code class="bash">sleep &lt;Segundos&gt;</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Como verificar el estado de ejecución de un comando anterior</h3>
-
-                <p>
-                    Después de ejecutar un comando se puede verificar su estado de ejecución con <span class="span_contenido" translate="no">$?</span>, 
-                    que devuelve un número (<span class="span_contenido" translate="no">0</span> - OK; Otro número - Error):
-                </p>
-                <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
-
-if [[ $? -eq 0 ]]; then
-    # Qué hacer si el último comando se ejecutó sin errores
-else
-    # Qué hacer si el último comando produjo algún error
-fi</code></pre>
-                <p class="Expl">Si se van a realizar más comandos antes de la comprobación se debería guardar el estado en una variable:</p>
-                <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
-status_comando=$?
-
-# otros comandos ...
-
-if [[ $status_comando -eq 0 ]]; then
-    # Qué hacer si el comando se ejecutó sin errores
-else
-    # Qué hacer si el comando produjo algún error
-fi</code></pre>
-
-                <p>O también puedes comprobar directamente el estado del comando sin utilizar <span class="span_contenido" translate="no">$?</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">if comando; then
-    # Qué hacer si el comando se ejecutó sin errores
-else
-    # Qué hacer si el comando produjo algún error
-fi</code></pre>
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Variables</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-            <div>
-                <h3>Como definir una variable</h3>
-
-                <p>El <span class="span_contenido" translate="no">=</span> separa el nombre de la variable (izquierda) del valor que se asigne (derecha):</p>
-                <pre class="codigo" translate="no"><code class="bash">nombre_var=valor</code></pre>
-                <p class="Expl">No se debe poner un espacio antes ni después del <span class="span_contenido" translate="no">=</span>.</p>
-
-                <p>Tipos de valores:</p>
-                <ul>
-                    <li><span class="span_contenido" translate="no">string</span> - Texto. Si contiene espacios, se debe englobar el valor entre comillas (<span class="span_contenido" translate="no">" "</span>).</li>
-                    <li><span class="span_contenido" translate="no">number</span> - Número entero o decimal (punteado) sin comillas.</li>
-                    <li><span class="span_contenido" translate="no">true/false</span> - Valor true o false sin comillas.</li>
-                    <li><span class="span_contenido" translate="no">array</span> - Lista de valores separados entre espacios dentro de un paréntesis.</li>
-                </ul>
-
-                <p>Puedes guardar en una variable el resultado de otro comando con el siguiente formato:</p>
-                <pre class="codigo" translate="no"><code class="bash">nombre_var=$(aquí van el comando o secuencia de comandos)</code></pre>
-
-                <p>Para guardar el resultado de una operación matemática (suma, resta, ...) se usa doble paréntesis:</p>
-                <pre class="codigo" translate="no"><code class="bash">nombre_var=$((aquí van la operación aritmética))</code></pre>
-                <p class="Expl">Las operaciones aritméticas deben ser solo con números <b>enteros</b>.</p>
-
-            </div>
-
-            <div>
-                <h3>Como llamar a una variable local o de entorno</h3>
-
-                <p>Todo lo que esté dentro de <span class="span_contenido" translate="no">" "</span> se interpreta como variables y texto:</p>
-                <pre class="codigo" translate="no"><code class="bash">echo "$nombre_var"</code></pre>
-                <p class="Expl">En este ejemplo devolverá el valor que almacene la variable llamada <span class="span_contenido" translate="no">nombre_var</span>.</p>
-                <p class="Expl">También se puede obtener el valor de la variable de entorno que se especifique, como puede ser <span class="span_contenido" translate="no">SHELL</span>, <span class="span_contenido" translate="no">HOME</span>.</p>
-                
-                <p>Con las llaves se permite delimitar el nombre de la variable del texto sin necesidad de utilizar espacios:</p>
-                <pre class="codigo" translate="no"><code class="bash">echo "id_${nombre_var}"</code></pre>
-                <p class="Expl">En este ejemplo devolverá <span class="span_contenido" translate="no">id_</span> seguido del valor que almacene la variable llamada <span class="span_contenido" translate="no">nombre_var</span> (sin espacios de por medio).</p>
-
-                <p>En cambio todo lo que se encuentre entre <span class="span_contenido" translate="no">' '</span> se interpreta solo como texto:</p>
-                <pre class="codigo" translate="no"><code class="bash">echo '$nombre_var'</code></pre>
-                <p class="Expl">En este ejemplo devolverá literalmente <span class="span_contenido" translate="no">$nombre_var</span>.</p>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Listas / Arrays</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-            <div>
-                <h3>Como acceder a una lista/array</h3>
-
-                <p>Primero hay que definir la lista a la que se quiera acceder:</p>
-                <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)</code></pre>
-
-                <ul class="Expl">
-                    <li><span class="span_contenido" translate="no">nombre_var[num]</span> - Se obtiene el valor de un elemento de la lista según su número (la primera posición es la <b>0</b>).</li>
-                    <li><span class="span_contenido" translate="no">nombre_var[@]</span> - Devuelve todos los elementos de la lista separado por espacios.</li>
-                    <li><span class="span_contenido" translate="no">#nombre_var[@]</span> - Devuelve el número de elementos que hay en total.</li>
-                </ul>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Condicionales, switches y bucles</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-
-            <div>
-                <h3>Condicionales</h3>
-
-                <p>Estructura básica:</p>
-                <pre class="codigo" translate="no"><code class="bash">if [[ condición1 ]]; then
-    # Qué hacer si se cumple la condición 1
-
-elif [[ condición2 ]]; then
-    # Qué hacer si se cumple la condición 2
-
-else
-    # Qué hacer si no se cumple ninguna condición
-
-fi</code></pre>
-                <p class="Expl">Es importante que el contenido de las condiciones se separen de los corchetes con un espacio.</p>
-                <p class="Expl">
-                    Si el intérprete es <b>bash</b>, se debe usar siempre corchetes dobles <span class="span_contenido" translate="no">[[ ... ]]</span>.
-                    Si el intérprete es <b>sh</b>, se debe usar siempre corchetes simples <span class="span_contenido" translate="no">[ ... ]</span>.
-                </p>
-
-                <p>Si se cumplen ambas condiciones (AND):</p>
-                <pre class="codigo" translate="no"><code class="bash">if [[ condición1 && condición2 ]]; then
-    # Qué hacer si se cumple la condición 1 Y la condición 2
-fi</code></pre>
-
-                <p>Una condición u la otra (OR):</p>
-                <pre class="codigo" translate="no"><code class="bash">if [[ condición1 || condición2 ]]; then
-    # Qué hacer si se cumple la condición 1 o la condición 2
-fi</code></pre>
-
-                <p>Si no se cumple la condición:</p>
-                <pre class="codigo" translate="no"><code class="bash">if ! [[ condición1 ]]; then
-    # Qué hacer si NO se cumple la condición 1
-fi</code></pre>
-
-                <p>Para indicar el final de un condicional hay que utilizar <span class="span_contenido" translate="no">fi</span>, que es <span class="span_contenido" translate="no">if</span> pero invertido.</p>
-            </div>
-
-            <div>
-                <h3>Switch <span>CASE</span></h3>
-
-                <p>Este switch permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
-                <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
-case $var in
-
-1)
-echo 'El valor es 1'
-;;
-
-"rojo")
-echo 'El valor es rojo (si 'rojo' no contiene espacios, no hace falta las comillas)'
-;;
-
-*)
-echo 'Este valor no estaba en ningún _)'
-;;
-
-esac
-</code></pre>
-                <p class="Expl">Para indicar el final de la función hay que utilizar <span class="span_contenido" translate="no">esac</span>, que es <span class="span_contenido" translate="no">case</span> pero invertido.</p>
-
-                <p>Para indicar si el valor es igual a un valor u otro hay que usar el operador OR:</p>
-                <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
-case $var in
-
-1|2)
-echo 'El valor es 1 o 2'
-;;
-
-esac
-</code></pre>
-
-                <p>También se puede indicar si el valor está dentro de un rango numérico:</p>
-                <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
-case $var in
-
-[1-4])
-echo 'El valor está entre 1 y 4'
-;;
-
-esac
-</code></pre>
-
-                <p>El fichero <span class="span_url" translate="no">/etc/init.d/networking</span> es un script de bash del sistema en el que puedes ver un ejemplo completo del <a href="#switch-case">switch CASE</a>.</p>
-
-            </div>
-
-            <div>
-                <h3>Bucle <span>FOR</span></h3>
-
-                <p>Este bucle recorre un conjunto de valores (number, string, ...) separados por espacios hasta llegar al final:</p>
-                <pre class="codigo" translate="no"><code class="bash">for nombre_var in conjunto; do
-    # Qué hacer por cada valor del conjunto
-done</code></pre>
-                <p class="Expl"><u>Usos</u>: Recorrer listas de archivos, arrays, rangos numéricos o argumentos.</p>
-
-                <p>Ejemplos que imprimen los números del 1 al 5:</p>
-                <pre class="codigo" translate="no"><code class="bash">for numero in 1 2 3 4 5; do
-    echo "$numero"
-done</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">for numero in {1..5}; do
-    echo "$numero"
-done</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">for numero in $(seq 1 5); do
-    echo "$numero"
-done</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">for ((numero=1;numero<=5;numero++)); do
-    echo "$numero"
-done</code></pre>
-
-                <p>Ejemplo donde se utiliza un array de una variable:</p>
-                <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
-
-for elemento in "${nombre_var[@]}"; do
-    echo "$elemento"
-done</code></pre>
-            </div>
-
-            <div>
-                <h3>Bucle <span>WHILE</span></h3>
-
-                <p>Este bucle ejecuta su contenido si la condición es verdadera indefinidamente hasta que se pare:</p>
-                <pre class="codigo" translate="no"><code class="bash">while [[ condición ]]; do
-    # Qué hacer mientras se cumpla la condición
-done</code></pre>
-                <p class="Expl"><u>Usos</u>: Leer un fichero línea a línea, crear menús interactivos o repetir mientras algo siga activo.</p>
-
-                <p>También se puede ejecutar el contenido del bucle por cada línea de un fichero:</p>
-                <pre class="codigo" translate="no"><code class="bash">while read linea; do
-    # Qué hacer por cada línea del fichero
-done &lt; Ruta_fichero</code></pre>
-                <p class="Expl">La variable <span class="span_contenido" translate="no">linea</span> almacena el contenido de cada linea.</p>
-
-            </div>
-
-            <div>
-                <h3>Bucle <span>UNTIL</span></h3>
-
-                <p>Este bucle ejecuta su contenido hasta que la condición sea verdadera:</p>
-                <pre class="codigo" translate="no"><code class="bash">until [[ condición ]]; do
-    # Qué hacer mientras la condición sea falsa
-done</code></pre>
-                <p class="Expl"><u>Usos</u>: Esperar a que exista un archivo, arranque un servicio o responda una conexión.</p>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Funciones</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-            <div>
-
-                <h3>Cómo crear una función</h3>
-
-                <p>Esta es la estructura mínima de una función:</p>
-                <pre class="codigo" translate="no"><code class="bash">function nombre_función() {
-    # Qué hacer cuando se llame la función
-}</code></pre>
-
-            </div>
-
-            <div>
-
-                <h3>Cómo llamar a una función</h3>
-
-                <p>Para llamar a una función solo hay que seguir esta sintaxis:</p>
-                <pre class="codigo" translate="no"><code class="bash">nombre_función parámetro1 parámetro2 ...</code></pre>
-                <p class="Expl">Los parámetros (opcionales) sirven para pasar distintos valores a la función con el fin de que sean procesados.</p>
-
-                <p>Para llamar a una función dentro del comando <span class="span_contenido" translate="no">echo</span> hay que usar las llaves como, por ejemplo:</p>
-                <pre class="codigo" translate="no"><code class="bash">function sumar() {
-    echo $(($1 + $2))
-}
-
-echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
-                <p class="Expl">
-                    En este caso se utilizan un segundo paréntesis dentro de la función para realizar operaciones matemáticas. 
-                    Sin ese paréntesis se intentaría ejecutar un comando inexistente llamado <span class="span_error">1</span> con los parámetros <span class="span_error">+</span> y <span class="span_error">2</span>.
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Comparadores</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-            <div>
-                <h3>Comparadores para texto y números</h3>
-
-                <div class="TablaDivScroll TablaKeepCol">
-                    <table class="TablaComandos">
-                        <tr class="Titulo">
-                            <th>
-                                Tipo de comparador:
-                            </th>
-                            <th>
-                                Comparadores - <b>cadenas de texto</b>:
-                            </th>
-                            <th>
-                                Comparadores - <b>números</b>:
-                            </th>
-                        </tr>
-                        
-                        <tr>
-                            <td>Igual a</td>
-                            <td><pre translate="no"><code class="bash">valor = valor</code></pre></td>
-                            <td><pre translate="no"><code class="bash">valor -eq valor</code></pre></td>
-                        </tr>
-
-                        <tr>
-                            <td>Igual a (comodines)</td>
-                            <td><pre translate="no"><code class="bash">valor == valor</code></pre></td>
-                            <td></td>
-
-                        </tr>
-
-                        <tr>
-                            <td>No igual a</td>
-                            <td><pre translate="no"><code class="bash">valor != valor</code></pre></td>
-                            <td><pre translate="no"><code class="bash">valor -ne valor</code></pre></td>
-
-                        </tr>
-
-                        <tr>
-                            <td>Menor que</td>
-                            <td><pre translate="no"><code class="bash">valor &lt; valor</code></pre></td>
-                            <td><pre translate="no"><code class="bash">valor -lt valor</code></pre></td>
-
-                        </tr>
-
-                        <tr>
-                            <td>Mayor que</td>
-                            <td><pre translate="no"><code class="bash">valor &gt; valor</code></pre></td>
-                            <td><pre translate="no"><code class="bash">valor -gt valor</code></pre></td>
-                        </tr>
-
-                        <tr>
-                            <td>Menor o igual que</td>
-                            <td></td>
-                            <td><pre translate="no"><code class="bash">valor -le valor</code></pre></td>
-                        </tr>
-
-                        <tr>
-                            <td>Mayor o igual que</td>
-                            <td></td>
-                            <td><pre translate="no"><code class="bash">valor -ge valor</code></pre></td>
-                        </tr>
-
-                        <tr>
-                            <td>No es nulo</td>
-                            <td><pre translate="no"><code class="bash">-n valor</code></pre></td>
-                            <td></td>
-                        </tr>
-
-                        <tr>
-                            <td>Es nulo</td>
-                            <td><pre translate="no"><code class="bash">-z valor</code></pre></td>
-                            <td></td>
-                        </tr>
-                    </table>
-                </div>
-            
-                <p>Si se utilizan <a href="#argumentos">argumentos</a> se debería verificar si se pasa el número correcto de parámetros antes de ejecutar comandos como, por ejemplo:</p>
-                <pre class="codigo" translate="no"><code class="bash">if [[ $# -eq 2 ]]; then
-    echo "Parámetros correctos"
-else
-    echo "Se pasaron $# parámetros. Se requiere pasar exactamente 2 parámetros."
-fi</code></pre>
-            
-            </div>
-
-            <div>
-                <h3>Comparadores para ficheros y carpetas</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr class="Titulo">
-                            <th colspan="2">
-                                Comparadores - <b>ficheros</b> y <b>carpetas</b>:
-                            </th>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">-e ruta</code></pre></td>
-                            <td>Si existe un fichero o carpeta</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">-r ruta</code></pre></td>
-                            <td>Si tiene permisos de lectura</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">-w ruta</code></pre></td>
-                            <td>Si tiene permisos de escritura</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">-x ruta</code></pre></td>
-                            <td>Si tiene permisos de ejecución</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">-d ruta</code></pre></td>
-                            <td>Si la ruta es un directorio</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">-f ruta</code></pre></td>
-                            <td>Si la ruta es un fichero</td>
-                        </tr>
-                    </table>
-                </div>
-
-                <p>Para leer un fichero con un script es importante que se verifique si existe (<span class="span_contenido" translate="no">-e</span>) y si tiene permisos de lectura (<span class="span_contenido" translate="no">-r</span>).</p>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>Scripts sh</h1>
+            <p class="Resumen_Titulo">Scripts de Bash en Linux</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Básico</h2>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Estructura inicial</h3>
+
+                    <p>
+                        Un script de shell puede tener cualquier nombre.
+                        Se recomienda añadir una extensión <span class="span_url" translate="no">.sh</span> al final del nombre del script para poder reconocerlo.
+                    </p>
+
+                    <p>
+                        Para definir el intérprete que ejecutará el script hay que añadir en la primera línea del fichero el siguiente contenido.
+                        El intérprete puede ser <span class="span_url" translate="no">/bin/bash</span>, <span class="span_url" translate="no">/bin/sh</span> u otro:
+                    </p>
+
+                    <pre class="codigo" translate="no"><code class="bash">#!/bin/bash
+    # Aquí se añadirán todos los comandos necesarios</code></pre>
+                    <p class="Expl">Puedes utilizar espacios o el tabulador en todo el script para tener un mejor formato, pero también es válido no utilizarlo ya que no afecta al contenido.</p>
+
+                </div>
+
+                <div>
+                    <h3>Cómo ejecutar un script</h3>
+
+
+                    <p>Para poder ejecutar el script hay que asignar permisos de ejecución:</p>
+                    <pre class="codigo" translate="no"><code class="bash">chmod +x [Ruta_script].sh</code></pre>
+
+                    <p>Para ejecutar el script hay que indicar la ruta relativa o absoluta de donde se encuentre:</p>
+                    <pre class="codigo" translate="no"><code class="bash">./[Ruta_script].sh</code></pre>
+                    <p class="Expl">
+                        Puedes evitar poner la ruta relativa o absoluta si añades la ruta de la carpeta de donde se encuentre el script en la variable <span class="span_contenido" translate="no">$PATH</span>,
+                        que contiene todas las carpetas donde se buscan los scripts si no se especifica una ruta para acceder a él:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash">PATH=$PATH:[Ruta_absoluta_carpeta]</code></pre>
+                    <p class="Expl">
+                        O también puedes ejecutar el script llamando directamente al intérprete (este método no requiere asignar permisos de ejecución al script):
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash">bash [Ruta_al_script]</code></pre>
+
+                    <p>
+                        Ten en cuenta que los comandos que contenga el script, como puede ser <span class="span_contenido" translate="no">mkdir</span> u otro comando, se ejecutarán sobre la ruta donde se llame al script si estos comandos utilizan rutas relativas.
+                        Con rutas absolutas siempre se ejecutarán en los lugares especificados sin importar desde donde se ejecute el script.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h3>Argumentos</h3>
+
+                    <p>Al ejecutar un fichero se le puede pasar varios argumentos separados por espacios como, por ejemplo:</p>
+                    <pre class="codigo" translate="no"><code class="bash">[Ruta_script].sh param1 param2 ...</code></pre>
+                    
+                    <p>Dentro del script se puede hacer referencia a estos estos argumentos:</p>
+                    <p class="Expl">
+                        <span class="span_contenido" translate="no">$num</span>: Devuelve el valor de un argumento según su posición - "num".
+                        Valor mínimo: <span class="span_contenido" translate="no">1</span>.
+                        Valor máximo: <span class="span_contenido" translate="no">9</span>.
+                        <br>
+                        <span class="span_contenido" translate="no">$0</span>: Devuelve el nombre del script / función.
+                        <br>
+                        <span class="span_contenido" translate="no">$*</span>: Devuelve todos los argumentos separados por espacios.
+                        <br>
+                        <span class="span_contenido" translate="no">$#</span>: Devuelve el número total de argumentos que se pasaron al script.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h3>Comandos útiles</h3>
+
+                    <p>Como enseñar un texto en pantalla:</p>
+                    <pre class="codigo" translate="no"><code class="bash">echo 'texto'</code></pre>
+                    
+                    <p>Como solicitar un valor para guardarlo en una variable <span class="span_contenido" translate="no">nombre_var</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">read -p 'texto' nombre_var</code></pre>
+                    <p class="Expl">
+                        El texto será el prompt que solicitará el valor a ingresar.
+                        Como debe ser un único parámetro se utilizan las comillas.
+                    </p>
+                    
+                    <p>Como esperar cierto tiempo antes de hacer una acción:</p>
+                    <pre class="codigo" translate="no"><code class="bash">sleep &lt;Segundos&gt;</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Como verificar el estado de ejecución de un comando anterior</h3>
+
+                    <p>
+                        Después de ejecutar un comando se puede verificar su estado de ejecución con <span class="span_contenido" translate="no">$?</span>, 
+                        que devuelve un número (<span class="span_contenido" translate="no">0</span> - OK; Otro número - Error):
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
+
+    if [[ $? -eq 0 ]]; then
+        # Qué hacer si el último comando se ejecutó sin errores
+    else
+        # Qué hacer si el último comando produjo algún error
+    fi</code></pre>
+                    <p class="Expl">Si se van a realizar más comandos antes de la comprobación se debería guardar el estado en una variable:</p>
+                    <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
+    status_comando=$?
+
+    # otros comandos ...
+
+    if [[ $status_comando -eq 0 ]]; then
+        # Qué hacer si el comando se ejecutó sin errores
+    else
+        # Qué hacer si el comando produjo algún error
+    fi</code></pre>
+
+                    <p>O también puedes comprobar directamente el estado del comando sin utilizar <span class="span_contenido" translate="no">$?</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if comando; then
+        # Qué hacer si el comando se ejecutó sin errores
+    else
+        # Qué hacer si el comando produjo algún error
+    fi</code></pre>
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Variables</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Como definir una variable</h3>
+
+                    <p>El <span class="span_contenido" translate="no">=</span> separa el nombre de la variable (izquierda) del valor que se asigne (derecha):</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=valor</code></pre>
+                    <p class="Expl">No se debe poner un espacio antes ni después del <span class="span_contenido" translate="no">=</span>.</p>
+
+                    <p>Tipos de valores:</p>
+                    <ul>
+                        <li><span class="span_contenido" translate="no">string</span> - Texto. Si contiene espacios, se debe englobar el valor entre comillas (<span class="span_contenido" translate="no">" "</span>).</li>
+                        <li><span class="span_contenido" translate="no">number</span> - Número entero o decimal (punteado) sin comillas.</li>
+                        <li><span class="span_contenido" translate="no">true/false</span> - Valor true o false sin comillas.</li>
+                        <li><span class="span_contenido" translate="no">array</span> - Lista de valores separados entre espacios dentro de un paréntesis.</li>
+                    </ul>
+
+                    <p>Puedes guardar en una variable el resultado de otro comando con el siguiente formato:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=$(aquí van el comando o secuencia de comandos)</code></pre>
+
+                    <p>Para guardar el resultado de una operación matemática (suma, resta, ...) se usa doble paréntesis:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=$((aquí van la operación aritmética))</code></pre>
+                    <p class="Expl">Las operaciones aritméticas deben ser solo con números <b>enteros</b>.</p>
+
+                </div>
+
+                <div>
+                    <h3>Como llamar a una variable local o de entorno</h3>
+
+                    <p>Todo lo que esté dentro de <span class="span_contenido" translate="no">" "</span> se interpreta como variables y texto:</p>
+                    <pre class="codigo" translate="no"><code class="bash">echo "$nombre_var"</code></pre>
+                    <p class="Expl">En este ejemplo devolverá el valor que almacene la variable llamada <span class="span_contenido" translate="no">nombre_var</span>.</p>
+                    <p class="Expl">También se puede obtener el valor de la variable de entorno que se especifique, como puede ser <span class="span_contenido" translate="no">SHELL</span>, <span class="span_contenido" translate="no">HOME</span>.</p>
+                    
+                    <p>Con las llaves se permite delimitar el nombre de la variable del texto sin necesidad de utilizar espacios:</p>
+                    <pre class="codigo" translate="no"><code class="bash">echo "id_${nombre_var}"</code></pre>
+                    <p class="Expl">En este ejemplo devolverá <span class="span_contenido" translate="no">id_</span> seguido del valor que almacene la variable llamada <span class="span_contenido" translate="no">nombre_var</span> (sin espacios de por medio).</p>
+
+                    <p>En cambio todo lo que se encuentre entre <span class="span_contenido" translate="no">' '</span> se interpreta solo como texto:</p>
+                    <pre class="codigo" translate="no"><code class="bash">echo '$nombre_var'</code></pre>
+                    <p class="Expl">En este ejemplo devolverá literalmente <span class="span_contenido" translate="no">$nombre_var</span>.</p>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Listas / Arrays</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Como acceder a una lista/array</h3>
+
+                    <p>Primero hay que definir la lista a la que se quiera acceder:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)</code></pre>
+
+                    <ul class="Expl">
+                        <li><span class="span_contenido" translate="no">nombre_var[num]</span> - Se obtiene el valor de un elemento de la lista según su número (la primera posición es la <b>0</b>).</li>
+                        <li><span class="span_contenido" translate="no">nombre_var[@]</span> - Devuelve todos los elementos de la lista separado por espacios.</li>
+                        <li><span class="span_contenido" translate="no">#nombre_var[@]</span> - Devuelve el número de elementos que hay en total.</li>
+                    </ul>
+
+                </div>
+
+                <div>
+                    <h3>Como añadir un valor a una lista/array existente</h3>
+
+                    <p>Para añadir un valor a un array existente hay que usar <span class="span_contenido" translate="no">+=</span>, que junta el array existente con uno nuevo:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
+    nombre_var+=(valor3)</code></pre>
+                    <p class="Expl">Puedes guardar el conjunto de los 2 arrays en la misma variable o en otra distinta.</p>
+
+                </div>
+
+                <div>
+                    <h3>Como eliminar un valor de una lista/array existente</h3>
+
+                    <p>Para eliminar un valor de un array existente es crear un nuevo array sin ese valor y al final reemplazar el array antiguo con el nuevo array:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
+    eliminar=valor_a_eliminar
+    nuevo_array=()
+
+    for elemento in "${nombre_var[@]}"; do
+        if [[ "$elemento" != "$eliminar" ]]; then
+            nuevo_array+=("$elemento")
+        fi
+    done
+
+    nombre_var=("${nuevo_array[@]}")</code></pre>
+
+                    <p>También se podría eliminar un argumento de la lista de argumentos pasados al script (<span class="span_contenido" translate="no">$@</span>) y al final reempazar esta misma lista con el nuevo array con <span class="span_contenido" translate="no">set --</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">eliminar=valor_a_eliminar
+    nuevo_array=()
+
+    for elemento in "$@"; do
+        if [[ "$elemento" != "$eliminar" ]]; then
+            nuevo_array+=("$elemento")
+        fi
+    done
+
+    set -- "${nuevo_array[@]}"</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Condicionales, switches y bucles</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+
+                <div>
+                    <h3>Condicionales</h3>
+
+                    <p>Estructura básica:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ condición1 ]]; then
+        # Qué hacer si se cumple la condición 1
+
+    elif [[ condición2 ]]; then
+        # Qué hacer si se cumple la condición 2
+
+    else
+        # Qué hacer si no se cumple ninguna condición
+
+    fi</code></pre>
+                    <p class="Expl">Es importante que el contenido de las condiciones se separen de los corchetes con un espacio.</p>
+                    <p class="Expl">
+                        Si el intérprete es <b>bash</b>, se debe usar siempre corchetes dobles <span class="span_contenido" translate="no">[[ ... ]]</span>.
+                        Si el intérprete es <b>sh</b>, se debe usar siempre corchetes simples <span class="span_contenido" translate="no">[ ... ]</span>.
+                    </p>
+
+                    <p>Si se cumplen ambas condiciones (AND):</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ condición1 && condición2 ]]; then
+        # Qué hacer si se cumple la condición 1 Y la condición 2
+    fi</code></pre>
+
+                    <p>Una condición u la otra (OR):</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ condición1 || condición2 ]]; then
+        # Qué hacer si se cumple la condición 1 o la condición 2
+    fi</code></pre>
+
+                    <p>Si no se cumple la condición:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if ! [[ condición1 ]]; then
+        # Qué hacer si NO se cumple la condición 1
+    fi</code></pre>
+
+                    <p>Para indicar el final de un condicional hay que utilizar <span class="span_contenido" translate="no">fi</span>, que es <span class="span_contenido" translate="no">if</span> pero invertido.</p>
+                </div>
+
+                <div>
+                    <h3>Switch <span>CASE</span></h3>
+
+                    <p>Este switch permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
+                    <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
+    case $var in
+
+    1)
+    echo 'El valor es 1'
+    ;;
+
+    "rojo")
+    echo 'El valor es rojo (si 'rojo' no contiene espacios, no hace falta las comillas)'
+    ;;
+
+    *)
+    echo 'Este valor no estaba en ningún _)'
+    ;;
+
+    esac
+    </code></pre>
+                    <p class="Expl">Para indicar el final de la función hay que utilizar <span class="span_contenido" translate="no">esac</span>, que es <span class="span_contenido" translate="no">case</span> pero invertido.</p>
+
+                    <p>Para indicar si el valor es igual a un valor u otro hay que usar el operador OR:</p>
+                    <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
+    case $var in
+
+    1|2)
+    echo 'El valor es 1 o 2'
+    ;;
+
+    esac
+    </code></pre>
+
+                    <p>También se puede indicar si el valor está dentro de un rango numérico:</p>
+                    <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
+    case $var in
+
+    [1-4])
+    echo 'El valor está entre 1 y 4'
+    ;;
+
+    esac
+    </code></pre>
+
+                    <p>El fichero <span class="span_url" translate="no">/etc/init.d/networking</span> es un script de bash del sistema en el que puedes ver un ejemplo completo del <a href="#switch-case">switch CASE</a>.</p>
+
+                </div>
+
+                <div>
+                    <h3>Bucle <span>FOR</span></h3>
+
+                    <p>Este bucle recorre un conjunto de valores (number, string, ...) separados por espacios hasta llegar al final:</p>
+                    <pre class="codigo" translate="no"><code class="bash">for nombre_var in conjunto; do
+        # Qué hacer por cada valor del conjunto
+    done</code></pre>
+                    <p class="Expl"><u>Usos</u>: Recorrer listas de archivos, arrays, rangos numéricos o argumentos.</p>
+
+                    <p>Ejemplos que imprimen los números del 1 al 5:</p>
+                    <pre class="codigo" translate="no"><code class="bash">for numero in 1 2 3 4 5; do
+        echo "$numero"
+    done</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">for numero in {1..5}; do
+        echo "$numero"
+    done</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">for numero in $(seq 1 5); do
+        echo "$numero"
+    done</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">for ((numero=1;numero<=5;numero++)); do
+        echo "$numero"
+    done</code></pre>
+
+                    <p>Ejemplo donde se utiliza un array de una variable:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
+
+    for elemento in "${nombre_var[@]}"; do
+        echo "$elemento"
+    done</code></pre>
+                </div>
+
+                <div>
+                    <h3>Bucle <span>WHILE</span></h3>
+
+                    <p>Este bucle ejecuta su contenido si la condición es verdadera indefinidamente hasta que se pare:</p>
+                    <pre class="codigo" translate="no"><code class="bash">while [[ condición ]]; do
+        # Qué hacer mientras se cumpla la condición
+    done</code></pre>
+                    <p class="Expl"><u>Usos</u>: Leer un fichero línea a línea, crear menús interactivos o repetir mientras algo siga activo.</p>
+
+                    <p>También se puede ejecutar el contenido del bucle por cada línea de un fichero:</p>
+                    <pre class="codigo" translate="no"><code class="bash">while read linea; do
+        # Qué hacer por cada línea del fichero
+    done &lt; Ruta_fichero</code></pre>
+                    <p class="Expl">La variable <span class="span_contenido" translate="no">linea</span> almacena el contenido de cada linea.</p>
+
+                </div>
+
+                <div>
+                    <h3>Bucle <span>UNTIL</span></h3>
+
+                    <p>Este bucle ejecuta su contenido hasta que la condición sea verdadera:</p>
+                    <pre class="codigo" translate="no"><code class="bash">until [[ condición ]]; do
+        # Qué hacer mientras la condición sea falsa
+    done</code></pre>
+                    <p class="Expl"><u>Usos</u>: Esperar a que exista un archivo, arranque un servicio o responda una conexión.</p>
+
+                </div>
+
+                <div>
+                    <h3>Creación de menús interactivos (WHILE + CASE)</h3>
+
+                    <p>Se suele utilizar el <a href="#bucle-while">bucle WHILE</a> junto al <a href="#switch-case">switch CASE</a> para crear un menú interactivo que se repita.</p>
+                    
+                    <p>
+                        Un ejemplo de menú interactivo es el siguiente, donde se ejecuta el menú hasta que se detenga pulsando la opción <span class="span_contenido" translate="no">0</span> 
+                        o se detenga el proceso con <span class="span_contenido" translate="no">CTRL + C</span>:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash">while true; do
+
+        clear
+        echo "1. Ejecutar 'whoami'"
+        echo "2. Ejecutar 'hostname'"
+        echo "0. Salir del script"
+        read -p "Opción: " opc
+        echo ""
+
+        case $opc in
+        1) whoami ;;
+        2) hostname ;;
+        0) exit ;;
+        *) echo "Respuesta inválida" ;;
+        esac
+
+        echo ""
+        read -p "Pulse ENTER para reiniciar el menú: " res
+
+    done</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Funciones</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+
+                    <h3>Cómo crear una función</h3>
+
+                    <p>Esta es la estructura mínima de una función:</p>
+                    <pre class="codigo" translate="no"><code class="bash">function nombre_función() {
+        # Qué hacer cuando se llame la función
+    }</code></pre>
+
+                </div>
+
+                <div>
+
+                    <h3>Cómo llamar a una función</h3>
+
+                    <p>Para llamar a una función solo hay que seguir esta sintaxis:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nombre_función parámetro1 parámetro2 ...</code></pre>
+                    <p class="Expl">Los parámetros (opcionales) sirven para pasar distintos valores a la función con el fin de que sean procesados.</p>
+
+                    <p>Para llamar a una función dentro del comando <span class="span_contenido" translate="no">echo</span> hay que usar las llaves como, por ejemplo:</p>
+                    <pre class="codigo" translate="no"><code class="bash">function sumar() {
+        echo $(($1 + $2))
+    }
+
+    echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
+                    <p class="Expl">
+                        En este caso se utilizan un segundo paréntesis dentro de la función para realizar operaciones matemáticas. 
+                        Sin ese paréntesis se intentaría ejecutar un comando inexistente llamado <span class="span_error">1</span> con los parámetros <span class="span_error">+</span> y <span class="span_error">2</span>.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Comparadores</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Comparadores para texto y números</h3>
+
+                    <div class="TablaDivScroll TablaKeepCol">
+                        <table class="TablaComandos">
+                            <tr class="Titulo">
+                                <th>
+                                    Tipo de comparador:
+                                </th>
+                                <th>
+                                    Comparadores - <b>cadenas de texto</b>:
+                                </th>
+                                <th>
+                                    Comparadores - <b>números</b>:
+                                </th>
+                            </tr>
+                            
+                            <tr>
+                                <td>Igual a</td>
+                                <td><pre translate="no"><code class="bash">valor = valor</code></pre></td>
+                                <td><pre translate="no"><code class="bash">valor -eq valor</code></pre></td>
+                            </tr>
+
+                            <tr>
+                                <td>Igual a (comodines)</td>
+                                <td><pre translate="no"><code class="bash">valor == valor</code></pre></td>
+                                <td></td>
+
+                            </tr>
+
+                            <tr>
+                                <td>No igual a</td>
+                                <td><pre translate="no"><code class="bash">valor != valor</code></pre></td>
+                                <td><pre translate="no"><code class="bash">valor -ne valor</code></pre></td>
+
+                            </tr>
+
+                            <tr>
+                                <td>Menor que</td>
+                                <td><pre translate="no"><code class="bash">valor &lt; valor</code></pre></td>
+                                <td><pre translate="no"><code class="bash">valor -lt valor</code></pre></td>
+
+                            </tr>
+
+                            <tr>
+                                <td>Mayor que</td>
+                                <td><pre translate="no"><code class="bash">valor &gt; valor</code></pre></td>
+                                <td><pre translate="no"><code class="bash">valor -gt valor</code></pre></td>
+                            </tr>
+
+                            <tr>
+                                <td>Menor o igual que</td>
+                                <td></td>
+                                <td><pre translate="no"><code class="bash">valor -le valor</code></pre></td>
+                            </tr>
+
+                            <tr>
+                                <td>Mayor o igual que</td>
+                                <td></td>
+                                <td><pre translate="no"><code class="bash">valor -ge valor</code></pre></td>
+                            </tr>
+
+                            <tr>
+                                <td>No es nulo</td>
+                                <td><pre translate="no"><code class="bash">-n valor</code></pre></td>
+                                <td></td>
+                            </tr>
+
+                            <tr>
+                                <td>Es nulo</td>
+                                <td><pre translate="no"><code class="bash">-z valor</code></pre></td>
+                                <td></td>
+                            </tr>
+                        </table>
+                    </div>
+                
+                    <p>Si se utilizan <a href="#argumentos">argumentos</a> se debería verificar si se pasa el número correcto de parámetros antes de ejecutar comandos como, por ejemplo:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ $# -eq 2 ]]; then
+        echo "Parámetros correctos"
+    else
+        echo "Se pasaron $# parámetros. Se requiere pasar exactamente 2 parámetros."
+    fi</code></pre>
+                
+                </div>
+
+                <div>
+                    <h3>Comparadores para ficheros y carpetas</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr class="Titulo">
+                                <th colspan="2">
+                                    Comparadores - <b>ficheros</b> y <b>carpetas</b>:
+                                </th>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">-e ruta</code></pre></td>
+                                <td>Si existe un fichero o carpeta</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">-r ruta</code></pre></td>
+                                <td>Si tiene permisos de lectura</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">-w ruta</code></pre></td>
+                                <td>Si tiene permisos de escritura</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">-x ruta</code></pre></td>
+                                <td>Si tiene permisos de ejecución</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">-d ruta</code></pre></td>
+                                <td>Si la ruta es un directorio</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">-f ruta</code></pre></td>
+                                <td>Si la ruta es un fichero</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p>Para leer un fichero con un script es importante que se verifique si existe (<span class="span_contenido" translate="no">-e</span>) y si tiene permisos de lectura (<span class="span_contenido" translate="no">-r</span>).</p>
+
+                </div>
+
+                <div>
+                    <h3>Otros comparadores</h3>
+
+                    <p>No existe un comparador propio para ver si un usuario o un grupo existe. </p>
+
+                    <p>Para poder ver si un usuario existe hay 2 maneras:</p>
+                    <p class="Expl">1. Ver si el comando <span class="span_contenido" translate="no">getent passwd</span> devuelve una línea que empiece con el nombre del usuario seguido de "<span class="span_contenido" translate="no">:</span>":</p>
+                    <pre class="codigo" translate="no"><code class="bash">if getent passwd | grep "^NOMBRE_USUARIO:"; then
+        echo "El usuario existe"
+    else
+        echo "El usuario NO existe"
+    fi</code></pre>
+                    <p class="Expl">2. Ver si el comando <span class="span_contenido" translate="no">id</span> no devuelve un error:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if id NOMBRE_USUARIO; then
+        echo "El usuario existe"
+    else
+        echo "El usuario NO existe"
+    fi</code></pre>
+
+                    <p>Para poder ver si un grupo existe hay que comparar si el comando <span class="span_contenido" translate="no">getent group</span> devuelve una línea que empiece con el nombre del grupo:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if getent group | grep "^NOMBRE_GRUPO:"; then
+        echo "El grupo existe"
+    else
+        echo "El grupo NO existe"
+    fi</code></pre>
+
+                    <p>Suele ser necesario verificar que el ID del usuario actual (<span class="span_contenido" translate="no">$EUID</span>) sea igual a <span class="span_contenido" translate="no">0</span> (root) para realizar acciones que solo root pueda ejecutar:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ $EUID -eq 0 ]]; then
+        # Qué hacer como root
+    fi</code></pre>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>

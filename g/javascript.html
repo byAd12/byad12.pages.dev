@@ -17,367 +17,367 @@ Código por byAd12
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>JavaScript</h1>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Básico</h2>
-        <p class="Resumen_Titulo">Términos básicos de JavaScript</p>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <div class="parte1">
-            <div>
-                <h3>Tipos de datos</h3>
 
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">true | false</code></pre></td>
-                            <td>Boolean</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">1 | 1.2</code></pre></td>
-                            <td>Number</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">NaN</code></pre></td>
-                            <td>Not A Number</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">"Texto"</code></pre></td>
-                            <td>String</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">Undefined</code></pre></td>
-                            <td>Valor no definido</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">null</code></pre></td>
-                            <td>Valor vacío</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">Infinity</code></pre></td>
-                            <td>Valor infinito</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">{nombre: "Iván", edad: 99}</code></pre></td>
-                            <td>Object</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">[1, 2, 3, 4, 5]</code></pre></td>
-                            <td>Array</td>
-                        </tr>
-                    </table>
-                </div>
-                
-            </div>
-            <div>
-                <h3>Operaciones</h3>
-                
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a + b</code></pre></td>
-                            <td>Suma</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a - b</code></pre></td>
-                            <td>Resta</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a = b</code></pre></td>
-                            <td>Asignación de un valor a una variable</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a != b</code></pre></td>
-                            <td>Distinto a</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a == b</code></pre></td>
-                            <td>Igual a</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a === b</code></pre></td>
-                            <td>Igualdad estricta - es igual si también el tipo de valor coincide</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a &gt; b</code></pre></td>
-                            <td>Mayor que</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a &lt; b</code></pre></td>
-                            <td>Menor que</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a &gt;= b</code></pre></td>
-                            <td>Mayor o igual que</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a &lt;= b</code></pre></td>
-                            <td>Menor o igual que</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a &amp;&amp; b</code></pre></td>
-                            <td>Una condición y la otra</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="javascript">a || b</code></pre></td>
-                            <td>Una condición o la otra</td>
-                        </tr>
-                    </table>
-                </div>
-                
-            </div>
-
-            <div>
-                <h3>Sintaxis</h3>
-
-                <p>Cada línea, menos las vacías y al abrir o cerrar un "{}" se debe poner un <span class="span_contenido" translate="no">;</span> al final:</p>
-                <pre class="codigo" translate="no"><code class="js">linea;</code></pre>
-
-                <p>Al especificar un string y si contiene un <span class="span_contenido" translate="no">${}</span>, se debe poner entre Template Literals - <span class="span_contenido" translate="no">`</span>:</p>
-                <pre class="codigo" translate="no"><code class="js">console.log(`${1 + 1}`);</code></pre>
-
-                <p>Imprimir texto en la consola:</p>
-                <pre class="codigo" translate="no"><code class="js">console.log("Texto");</code></pre>
-            </div>
-
-            <div>
-                <h3>Variables</h3>
-
-                <p>Para definir una variable se sigue este formato:</p>
-                <pre class="codigo" translate="no"><code class="js">nombre_variable = valor;</code></pre>
-
-                <p>Para tener una variable que puede cambiarse de valor después de definirla se añade <span class="span_contenido" translate="no">let</span>:</p>
-                <pre class="codigo" translate="no"><code class="js">let nombre_variable = valor;</code></pre>
-            </div>
-
-
-            <div>
-                <h3>Condicionales</h3>
-
-                <p>Formato:</p>
-                <pre class="codigo" translate="no"><code class="js">if (condición1) {
-    // Qué hacer si se cumple condición1
-
-} else if (condición2) {
-    // Qué hacer si no se cumple pero sí cumple la condición2
-    
-} else {
-    // Qué hacer si no se cumple ninguna condición
-}</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Recorrer Listas</h3>
-
-                <p>Ejemplo:</p>
-                <pre class="codigo" translate="no"><code class="js">Lista.forEach((value, key) => {
-    console.log(`${key}: ${value}`);
-});</code></pre>
-                <p class="Expl">La lista puede ser de una de estas formas:</p>
-                <pre class="codigo" translate="no"><code class="js">Lista = new Map([['Iván', '99'], ['Chema', '98'], ['Iván', '97']]);</code></pre>
-                <pre class="codigo" translate="no"><code class="js">Lista = ['David', 'Chema', 'Iván'];</code></pre>
-                <p class="Expl">La última imprimirá como <span class="span_contenido" translate="no">key</span> la posición que ocupa en el array.</p>
-
-            </div>
-
-            <div>
-                <h3>Funciones</h3>
-
-                <p>Formato:</p>
-                <pre class="codigo" translate="no"><code class="js">function nombre_funcion (parámetros) {
-    // Dentro de la función
-}</code></pre>
-                <p>Para usar un parámetro pasado a la función se llama con su nombre o con <span class="span_contenido" translate="no">${nombre_funcion}</span> si está dentro de un string:</p>
-                <pre class="codigo" translate="no"><code class="js">function nombre_funcion(nombre) {
-    console.log(nombre);
-    console.log(`${nombre}`);
-}</code></pre>
-
-                <p>Se puede devolver un valor con <span class="span_contenido" translate="no">return [valor]</span>:</p>
-                <pre class="codigo" translate="no"><code class="js">function nombre_funcion(nombre) {
-    return `hola ${nombre}`;
-}
-console.log(nombre_funcion('Iván'));
-</code></pre>
-
-
-            </div>
-            
-            <div>
-                <h3>Bucle FOR</h3>
-
-                <p>Formato:</p>
-                <pre class="codigo" translate="no"><code class="js">function a(){
-    let cantidad = 5;
-    const contenedor = document.getElementById("contenedor");
-    for (let i = 1; i &lt;= cantidad; i++) {
-        let nuevoElemento = document.createElement("div");
-        nuevoElemento.classList.add("elemento");
-        nuevoElemento.textContent = "Elemento " + i;
-        contenedor.appendChild(nuevoElemento);
-    }
-}</code></pre>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>HTML</h2>
-        <p class="Resumen_Titulo">Implementación de JavaScript en HTML</p>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <div class="parte1">
-            <div>
-                <h3>Como cargar un fichero JS</h3>
-
-                <p>En un .html se puede poner de varias formas:</p>
-                <pre class="codigo" translate="no"><code class="js">&lt;script&gt;
-    CÓDIGO DE JS          
-&lt;/script&gt;</code></pre>
-                <pre class="codigo" translate="no"><code class="js">&lt;script src="fichero.js"&gt;&lt;/script&gt;</code></pre>
-                <pre class="codigo" translate="no"><code class="js">&lt;button onclick="funcion(parámetros)"&gt;BOTÓN&lt;/button&gt;</code></pre>
-                <pre class="codigo" translate="no"><code class="js">&lt;input onchange="funcion(parámetros)"&gt;</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Mensajes del navegador</h3>
-
-                <p>Poner una alerta del navegador:</p>
-                <pre class="codigo" translate="no"><code class="js">alert("Texto");</code></pre>
-
-                <p>El navegador abre una confirmación devolviendo en <span class="span_contenido" translate="no">var1</span> true o false:</p>
-                <pre class="codigo" translate="no"><code class="js">const var1 = confirm("Texto");</code></pre>
-
-                <p>El navegador pregunta un valor al usuario y se guarda en <span class="span_contenido" translate="no">var2</span>:</p>
-                <pre class="codigo" translate="no"><code class="js">const var2 = prompt("Edad");</code></pre>
-            </div>
-            
-            <div>
-                <h3>Seleccionar un Elemento: <span translate="no">getElementby?</span></h3>
-
-                <p>Seleccionar un elemento por ID:</p>
-                <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
-
-                <p>Seleccionar un elemento por su nombre de clase:</p>
-                <pre class="codigo" translate="no"><code class="js">const var2 = document.getElementsByClassName("CLASE");</code></pre>
-
-                <p>Seleccionar todos los elementos que coincidan, Pej.: "h1", "p, div":</p>
-                <pre class="codigo" translate="no"><code class="js">const var1 = document.querySelectorAll("BLOQUE");
-var1.forEach(elemento => {
-    elemento.style.color = "blue";
-});</code></pre>
-            </div>
-
-            <div>
-                <h3>Cambiar un estilo de un objeto: <span translate="no">objeto.style.?</span></h3>
-
-                <p>1. Primero seleccionamos el objeto:</p>
-                <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
-
-                <p>2. Luego cambiamos de su estilo una propiedad (Pej.: color, backgroundColor..):</p>
-                <pre class="codigo" translate="no"><code class="js">var1.style.propiedad = "valor";</code></pre>
-            </div>
-
-            <div>
-                <h3>Coger un estilo de un bloque: <span translate="no">objeto.getComputedStyle.?</span></h3>
-
-                <p>1. Se cogen todos los estilos del elemento y se coge solo el valor "<span class="span_contenido" translate="no">propiedad</span>":</p>
-                <pre class="codigo" translate="no"><code class="js">var3 = window.getComputedStyle(document.getElementById("ID")).getPropertyValue("nombre-de-la-propiedad");</code></pre>
-            </div>
-
-            <div>
-                <h3>Insertar texto en un objeto tipo texto: <span translate="no">objeto.innerHTML.?</span></h3>
-
-                <p>1. Primero seleccionamos el objeto:</p>
-                <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
-
-                <p>2. Luego cambiamos de su estilo una propiedad (Pej.: color, backgroundColor..):</p>
-                <pre class="codigo" translate="no"><code class="js">var1.innerHTML = "Texto a insertar";</code></pre>
-            </div>
-
-            <div>
-                <h3>Cambiar el <span>src=""</span> de una imagen: <span translate="no">objeto.src</span></h3>
-
-                <p>1. Primero seleccionamos el objeto:</p>
-                <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
-
-                <p>2. Luego cambiamos su propiedad "src":</p>
-                <pre class="codigo" translate="no"><code class="js">var1.src = "ruta/imagen.png";</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Cambiar el valor de un input: <span translate="no">objeto.?</span></h3>
-
-                <p><b>Si es de tipo <u>texto</u></b>:</p>
-
-                <p class="Expl">1. Primero seleccionamos el objeto:</p>
-                <pre class="codigo Expl2" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
-
-                <p class="Expl">2. Luego cambiamos su propiedad "src":</p>
-                <pre class="codigo Expl2" translate="no"><code class="js">var1.value = "Nuevo valor";</code></pre>
-
-                <p><b>Si es de tipo <u>seleccionar</u></b>:</p>
-
-                <p class="Expl">1. Primero seleccionamos el objeto:</p>
-                <pre class="codigo Expl2" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
-
-                <p class="Expl">2. Luego cambiamos su propiedad "checked" a true o false:</p>
-                <pre class="codigo Expl2" translate="no"><code class="js">var1.checked = true / false</code></pre>
-
-
-            </div>
-
-            <div>
-                <h3>Reemplazar lo que coincida: <span translate="no">texto.replace()</span></h3>
-
-                <p>Seleccionamos el objeto y reemplazamos todas las cadenas que coincidan por otras.:</p>
-                <pre class="codigo" translate="no"><code class="js">let texto = "palabra1__palabra2__palabra3";
-console.log(texto.replace(/__/g, "\n"));</code></pre>
-                <p class="Expl">En este caso se reemplazan todos los <span class="span_contenido" translate="no">__</span> por <span class="span_contenido" translate="no">\n</span>.</p>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>JavaScript</h1>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Básico</h2>
+            <p class="Resumen_Titulo">Términos básicos de JavaScript</p>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+                <div>
+                    <h3>Tipos de datos</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">true | false</code></pre></td>
+                                <td>Boolean</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">1 | 1.2</code></pre></td>
+                                <td>Number</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">NaN</code></pre></td>
+                                <td>Not A Number</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">"Texto"</code></pre></td>
+                                <td>String</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">Undefined</code></pre></td>
+                                <td>Valor no definido</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">null</code></pre></td>
+                                <td>Valor vacío</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">Infinity</code></pre></td>
+                                <td>Valor infinito</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">{nombre: "Iván", edad: 99}</code></pre></td>
+                                <td>Object</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">[1, 2, 3, 4, 5]</code></pre></td>
+                                <td>Array</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                </div>
+                <div>
+                    <h3>Operaciones</h3>
+                    
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a + b</code></pre></td>
+                                <td>Suma</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a - b</code></pre></td>
+                                <td>Resta</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a = b</code></pre></td>
+                                <td>Asignación de un valor a una variable</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a != b</code></pre></td>
+                                <td>Distinto a</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a == b</code></pre></td>
+                                <td>Igual a</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a === b</code></pre></td>
+                                <td>Igualdad estricta - es igual si también el tipo de valor coincide</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a &gt; b</code></pre></td>
+                                <td>Mayor que</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a &lt; b</code></pre></td>
+                                <td>Menor que</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a &gt;= b</code></pre></td>
+                                <td>Mayor o igual que</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a &lt;= b</code></pre></td>
+                                <td>Menor o igual que</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a &amp;&amp; b</code></pre></td>
+                                <td>Una condición y la otra</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="javascript">a || b</code></pre></td>
+                                <td>Una condición o la otra</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                </div>
+
+                <div>
+                    <h3>Sintaxis</h3>
+
+                    <p>Cada línea, menos las vacías y al abrir o cerrar un "{}" se debe poner un <span class="span_contenido" translate="no">;</span> al final:</p>
+                    <pre class="codigo" translate="no"><code class="js">linea;</code></pre>
+
+                    <p>Al especificar un string y si contiene un <span class="span_contenido" translate="no">${}</span>, se debe poner entre Template Literals - <span class="span_contenido" translate="no">`</span>:</p>
+                    <pre class="codigo" translate="no"><code class="js">console.log(`${1 + 1}`);</code></pre>
+
+                    <p>Imprimir texto en la consola:</p>
+                    <pre class="codigo" translate="no"><code class="js">console.log("Texto");</code></pre>
+                </div>
+
+                <div>
+                    <h3>Variables</h3>
+
+                    <p>Para definir una variable se sigue este formato:</p>
+                    <pre class="codigo" translate="no"><code class="js">nombre_variable = valor;</code></pre>
+
+                    <p>Para tener una variable que puede cambiarse de valor después de definirla se añade <span class="span_contenido" translate="no">let</span>:</p>
+                    <pre class="codigo" translate="no"><code class="js">let nombre_variable = valor;</code></pre>
+                </div>
+
+
+                <div>
+                    <h3>Condicionales</h3>
+
+                    <p>Formato:</p>
+                    <pre class="codigo" translate="no"><code class="js">if (condición1) {
+        // Qué hacer si se cumple condición1
+
+    } else if (condición2) {
+        // Qué hacer si no se cumple pero sí cumple la condición2
+        
+    } else {
+        // Qué hacer si no se cumple ninguna condición
+    }</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Recorrer Listas</h3>
+
+                    <p>Ejemplo:</p>
+                    <pre class="codigo" translate="no"><code class="js">Lista.forEach((value, key) => {
+        console.log(`${key}: ${value}`);
+    });</code></pre>
+                    <p class="Expl">La lista puede ser de una de estas formas:</p>
+                    <pre class="codigo" translate="no"><code class="js">Lista = new Map([['Iván', '99'], ['Chema', '98'], ['Iván', '97']]);</code></pre>
+                    <pre class="codigo" translate="no"><code class="js">Lista = ['David', 'Chema', 'Iván'];</code></pre>
+                    <p class="Expl">La última imprimirá como <span class="span_contenido" translate="no">key</span> la posición que ocupa en el array.</p>
+
+                </div>
+
+                <div>
+                    <h3>Funciones</h3>
+
+                    <p>Formato:</p>
+                    <pre class="codigo" translate="no"><code class="js">function nombre_funcion (parámetros) {
+        // Dentro de la función
+    }</code></pre>
+                    <p>Para usar un parámetro pasado a la función se llama con su nombre o con <span class="span_contenido" translate="no">${nombre_funcion}</span> si está dentro de un string:</p>
+                    <pre class="codigo" translate="no"><code class="js">function nombre_funcion(nombre) {
+        console.log(nombre);
+        console.log(`${nombre}`);
+    }</code></pre>
+
+                    <p>Se puede devolver un valor con <span class="span_contenido" translate="no">return [valor]</span>:</p>
+                    <pre class="codigo" translate="no"><code class="js">function nombre_funcion(nombre) {
+        return `hola ${nombre}`;
+    }
+    console.log(nombre_funcion('Iván'));
+    </code></pre>
+
+
+                </div>
+                
+                <div>
+                    <h3>Bucle FOR</h3>
+
+                    <p>Formato:</p>
+                    <pre class="codigo" translate="no"><code class="js">function a(){
+        let cantidad = 5;
+        const contenedor = document.getElementById("contenedor");
+        for (let i = 1; i &lt;= cantidad; i++) {
+            let nuevoElemento = document.createElement("div");
+            nuevoElemento.classList.add("elemento");
+            nuevoElemento.textContent = "Elemento " + i;
+            contenedor.appendChild(nuevoElemento);
+        }
+    }</code></pre>
+
+                </div>
+
+            </div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>HTML</h2>
+            <p class="Resumen_Titulo">Implementación de JavaScript en HTML</p>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <div class="parte1">
+                <div>
+                    <h3>Como cargar un fichero JS</h3>
+
+                    <p>En un .html se puede poner de varias formas:</p>
+                    <pre class="codigo" translate="no"><code class="js">&lt;script&gt;
+        CÓDIGO DE JS          
+    &lt;/script&gt;</code></pre>
+                    <pre class="codigo" translate="no"><code class="js">&lt;script src="fichero.js"&gt;&lt;/script&gt;</code></pre>
+                    <pre class="codigo" translate="no"><code class="js">&lt;button onclick="funcion(parámetros)"&gt;BOTÓN&lt;/button&gt;</code></pre>
+                    <pre class="codigo" translate="no"><code class="js">&lt;input onchange="funcion(parámetros)"&gt;</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Mensajes del navegador</h3>
+
+                    <p>Poner una alerta del navegador:</p>
+                    <pre class="codigo" translate="no"><code class="js">alert("Texto");</code></pre>
+
+                    <p>El navegador abre una confirmación devolviendo en <span class="span_contenido" translate="no">var1</span> true o false:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var1 = confirm("Texto");</code></pre>
+
+                    <p>El navegador pregunta un valor al usuario y se guarda en <span class="span_contenido" translate="no">var2</span>:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var2 = prompt("Edad");</code></pre>
+                </div>
+                
+                <div>
+                    <h3>Seleccionar un Elemento: <span translate="no">getElementby?</span></h3>
+
+                    <p>Seleccionar un elemento por ID:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
+
+                    <p>Seleccionar un elemento por su nombre de clase:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var2 = document.getElementsByClassName("CLASE");</code></pre>
+
+                    <p>Seleccionar todos los elementos que coincidan, Pej.: "h1", "p, div":</p>
+                    <pre class="codigo" translate="no"><code class="js">const var1 = document.querySelectorAll("BLOQUE");
+    var1.forEach(elemento => {
+        elemento.style.color = "blue";
+    });</code></pre>
+                </div>
+
+                <div>
+                    <h3>Cambiar un estilo de un objeto: <span translate="no">objeto.style.?</span></h3>
+
+                    <p>1. Primero seleccionamos el objeto:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
+
+                    <p>2. Luego cambiamos de su estilo una propiedad (Pej.: color, backgroundColor..):</p>
+                    <pre class="codigo" translate="no"><code class="js">var1.style.propiedad = "valor";</code></pre>
+                </div>
+
+                <div>
+                    <h3>Coger un estilo de un bloque: <span translate="no">objeto.getComputedStyle.?</span></h3>
+
+                    <p>1. Se cogen todos los estilos del elemento y se coge solo el valor "<span class="span_contenido" translate="no">propiedad</span>":</p>
+                    <pre class="codigo" translate="no"><code class="js">var3 = window.getComputedStyle(document.getElementById("ID")).getPropertyValue("nombre-de-la-propiedad");</code></pre>
+                </div>
+
+                <div>
+                    <h3>Insertar texto en un objeto tipo texto: <span translate="no">objeto.innerHTML.?</span></h3>
+
+                    <p>1. Primero seleccionamos el objeto:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
+
+                    <p>2. Luego cambiamos de su estilo una propiedad (Pej.: color, backgroundColor..):</p>
+                    <pre class="codigo" translate="no"><code class="js">var1.innerHTML = "Texto a insertar";</code></pre>
+                </div>
+
+                <div>
+                    <h3>Cambiar el <span>src=""</span> de una imagen: <span translate="no">objeto.src</span></h3>
+
+                    <p>1. Primero seleccionamos el objeto:</p>
+                    <pre class="codigo" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
+
+                    <p>2. Luego cambiamos su propiedad "src":</p>
+                    <pre class="codigo" translate="no"><code class="js">var1.src = "ruta/imagen.png";</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Cambiar el valor de un input: <span translate="no">objeto.?</span></h3>
+
+                    <p><b>Si es de tipo <u>texto</u></b>:</p>
+
+                    <p class="Expl">1. Primero seleccionamos el objeto:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
+
+                    <p class="Expl">2. Luego cambiamos su propiedad "src":</p>
+                    <pre class="codigo Expl2" translate="no"><code class="js">var1.value = "Nuevo valor";</code></pre>
+
+                    <p><b>Si es de tipo <u>seleccionar</u></b>:</p>
+
+                    <p class="Expl">1. Primero seleccionamos el objeto:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="js">const var1 = document.getElementById("ID");</code></pre>
+
+                    <p class="Expl">2. Luego cambiamos su propiedad "checked" a true o false:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="js">var1.checked = true / false</code></pre>
+
+
+                </div>
+
+                <div>
+                    <h3>Reemplazar lo que coincida: <span translate="no">texto.replace()</span></h3>
+
+                    <p>Seleccionamos el objeto y reemplazamos todas las cadenas que coincidan por otras.:</p>
+                    <pre class="codigo" translate="no"><code class="js">let texto = "palabra1__palabra2__palabra3";
+    console.log(texto.replace(/__/g, "\n"));</code></pre>
+                    <p class="Expl">En este caso se reemplazan todos los <span class="span_contenido" translate="no">__</span> por <span class="span_contenido" translate="no">\n</span>.</p>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>

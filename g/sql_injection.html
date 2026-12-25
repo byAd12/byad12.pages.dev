@@ -15,104 +15,105 @@ Código por byAd12
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
+        <script src="../resources/guides.js"></script>
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/sql.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>SQLi</h1>
-        <p class="Resumen_Titulo">Structured Query Language Injection</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Teoría</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-            <div>
-                <h3>Importante</h3>
 
-                <p>
-                    En SQL hay 2 tipos de comentarios según distintas versiones, como en MySQL. 
-                    En cada consulta se puede probar los distintos tipos de comentarios:
-                </p>
-
-                <pre class="codigo" translate="no"><code class="sql"># </code></pre>
-                <pre class="codigo" translate="no"><code class="sql">-- </code></pre>
-                <p class="Expl">Después de los símbolos hay que dejar un espacio en blanco.</p>
-
-            </div>
-
-            <div>
-                <h3>Formulario Log-in</h3>
-
-                <p>En una página web que utilice SQL como BB.DD. se puede probar a entrar como administrador (root, admin, ...) añadiendo un comentario de una de estas 2 maneras:</p>
-
-                <pre class="codigo" translate="no"><code class="sql">admin'#</code></pre>
-                
-                <p class="Expl">Y como contraseña se puede poner cualquiera ya que se omitirá el campo en la consulta SQL. Puede funcionar si el administrador no limita privilegios, no restringe caracteres en los formularios o si no usa Prepared Statements.</p>
-
-                <p>Además se podría añadir a la consulta como usuario y contraseña (se puede probar con las comillas dobles: <span class="span_url" translate="no">"</span>). Opciones:</p>
-
-                <pre class="codigo" translate="no"><code class="sql">' OR ''='</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">' OR 1=1#</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">' OR 1=1/*</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">admin' OR '1'='1</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">' OR EXISTS(SELECT * FROM Users) #</code></pre>
-                
-                <p class="Expl">Lo que hace es añadir a la consulta un nombre de usuario O una sentencia que siempre es verdadera, dando acceso a la BB.DD.</p>
-                <p class="Expl">Hay que tener en cuenta que en los ejemplos se define con comillas simples, es importante probar también con comillas dobles.</p>
-
-            </div>
-
-            <div>
-                <h3>URLs</h3>
-
-                <p>
-                    Con las URLs se puede ver a veces parámetros como <span class="span_url" translate="no">?id=1</span>.
-                    Se puede probar a añadir en el valor del parámetro valores como:
-                </p>
-
-                <pre class="codigo" translate="no"><code class="sql">1' OR '1'='1</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">1' OR 1=1#</code></pre>
-                <pre class="codigo" translate="no"><code class="sql">1' OR 1=1/*</code></pre>
-                
-                <p class="Expl">Lo que hace es añadir a la consulta un nombre de usuario O una sentencia que siempre es verdadera, dando acceso a la BB.DD.</p>
-                <p>O intentos más complejos como conseguir datos de la BB.DD.:</p>
-                <pre class="codigo" translate="no"><code class="sql">1' UNION SELECT username, password FROM Users#</code></pre>
-
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            <script src="../resources/guides_menu_bar.js"></script>
+            
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>SQLi</h1>
+            <p class="Resumen_Titulo">Structured Query Language Injection</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Teoría</h2>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+
+                <div>
+                    <h3>Importante</h3>
+
+                    <p>
+                        En SQL hay 2 tipos de comentarios según distintas versiones, como en MySQL. 
+                        En cada consulta se puede probar los distintos tipos de comentarios:
+                    </p>
+
+                    <pre class="codigo" translate="no"><code class="sql"># </code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">-- </code></pre>
+                    <p class="Expl">Después de los símbolos hay que dejar un espacio en blanco.</p>
+
+                </div>
+
+                <div>
+                    <h3>Formulario Log-in</h3>
+
+                    <p>En una página web que utilice SQL como BB.DD. se puede probar a entrar como administrador (root, admin, ...) añadiendo un comentario de una de estas 2 maneras:</p>
+
+                    <pre class="codigo" translate="no"><code class="sql">admin'#</code></pre>
+                    
+                    <p class="Expl">Y como contraseña se puede poner cualquiera ya que se omitirá el campo en la consulta SQL. Puede funcionar si el administrador no limita privilegios, no restringe caracteres en los formularios o si no usa Prepared Statements.</p>
+
+                    <p>Además se podría añadir a la consulta como usuario y contraseña (se puede probar con las comillas dobles: <span class="span_url" translate="no">"</span>). Opciones:</p>
+
+                    <pre class="codigo" translate="no"><code class="sql">' OR ''='</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">' OR 1=1#</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">' OR 1=1/*</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">admin' OR '1'='1</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">' OR EXISTS(SELECT * FROM Users) #</code></pre>
+                    
+                    <p class="Expl">Lo que hace es añadir a la consulta un nombre de usuario O una sentencia que siempre es verdadera, dando acceso a la BB.DD.</p>
+                    <p class="Expl">Hay que tener en cuenta que en los ejemplos se define con comillas simples, es importante probar también con comillas dobles.</p>
+
+                </div>
+
+                <div>
+                    <h3>URLs</h3>
+
+                    <p>
+                        Con las URLs se puede ver a veces parámetros como <span class="span_url" translate="no">?id=1</span>.
+                        Se puede probar a añadir en el valor del parámetro valores como:
+                    </p>
+
+                    <pre class="codigo" translate="no"><code class="sql">1' OR '1'='1</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">1' OR 1=1#</code></pre>
+                    <pre class="codigo" translate="no"><code class="sql">1' OR 1=1/*</code></pre>
+                    
+                    <p class="Expl">Lo que hace es añadir a la consulta un nombre de usuario O una sentencia que siempre es verdadera, dando acceso a la BB.DD.</p>
+                    <p>O intentos más complejos como conseguir datos de la BB.DD.:</p>
+                    <pre class="codigo" translate="no"><code class="sql">1' UNION SELECT username, password FROM Users#</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+            
+        </div>
     </body>
 </html>

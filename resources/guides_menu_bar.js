@@ -10,7 +10,7 @@
     
     const menuHTML = `
         <div id="scroll-sentinel" style="height: 1px; width: 100%; pointer-events: none;"></div>
-        <div class="menu_bar" id="menu_bar">
+        <nav class="menu_bar" id="menu_bar">
             <ul class="Principal">
                 <li class="logo" translate="no"><a href="${basePath}index.html">by<span>Ad</span>12</a> / <a href="${basePath}guides.html">guides</a></li>
             </ul>
@@ -20,7 +20,7 @@
                 <li><div class="gtranslate_wrapper"></div></li>
                 <li><input type="color" class="NavColorCambiar" id="NavColorCambiar2" value="#222523"></li>
             </ul>
-        </div>
+        </nav>
     `;
 
     document.currentScript.insertAdjacentHTML("beforebegin", menuHTML);

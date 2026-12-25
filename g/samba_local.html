@@ -17,669 +17,666 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/ini.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>SAMBA</h1>
-        <p class="Resumen_Titulo">Compartir carpetas entre Linux y Windows</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración de un servidor Linux</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
 
-            <div>
-
-                <h3>Como alojar una carpeta</h3>
-                
-                <!-- ......................................................... -->
-                <p>1. Creación de <span style="color: rgb(147, 147, 206) !important;">carpeta</span>, <span style="color: rgb(147, 147, 206) !important;">permisos</span> y <span style="color: rgb(147, 147, 206) !important;">usuarios</span>:</p>
-
-                <pre class="codigo" translate="no"><code class="bash">mkdir /[Carpeta_a_compartir]</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">groupadd [Nombre_grupo]
-useradd -g [Nombre_grupo] [Nombre_usuario]
-passwd [Nombre_usuario]</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">chown [Nombre_usuario]:[Nombre_grupo] /[Carpeta_a_compartir]
-chmod permisos /[Carpeta_a_compartir]</code></pre>
-                <p class="Expl">El usuario debe tener un nombre igual que en la máquina Windows en la que se vaya a iniciar sesión.</p>
-                <p class="Expl"><u>Importante</u>: Los usuarios no pueden listar el contenido de la carpeta sin el permiso <span class="span_contenido" translate="no">x</span> (eXecute).</p>
-                <p class="Expl"><u>Riesgo de seguridad</u>: Deben configurarse los permisos locales antes de compartir la carpeta ya que, durante el tiempo que se comparte sin los permisos adecuados, se estará permitiendo accesos no deseados al recurso que se esté compartiendo.</p>
-                <p class="Expl"><u>Nota de seguridad</u>: Si se usa este usuario solo para que pueda acceder de forma remota, se puede limitar su acceso a solo remoto y evitar que pueda iniciar sesión en nuestro sistema local mediante el parámetro <span class="span_contenido" translate="no">-s /usr/sbin/nologin</span> en el comando <span class="span_contenido" translate="no">useradd</span>.</p>
-
-                <!-- ......................................................... -->
-                <br>
-                <p>2. Reconocer al <span style="color: rgb(147, 147, 206) !important;">usuario</span>:</p>
-
-                <p>Hay que meter al usuario en una base de datos independiente a <span class="span_url" translate="no">/etc/shadow</span> para que este usuario sea roconocido en sistemas Windows.</p>
-                
-                <p class="Expl">Antes de nada hay que crear el usuario en el sistema local:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">useradd (Opciones) [Nombre_usuario]</code></pre>
-                <pre class="codigo Expl2" translate="no"><code class="bash">passwd [Nombre_usuario]</code></pre>
-
-                <p class="Expl">Hay que configurar ese usuario para que sea reconocible como un usuario para Windows:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">smbpasswd -a [Nombre_usuario]</code></pre>
-                <p class="Expl2">La contraseña que se asigna con <span class="span_contenido" translate="no">smbpasswd</span> debe coincidir con la que se usará para iniciar sesión desde Windows, pero no tiene que coincidir con la contraseña del usuario Linux.</p>
-                
-                <p class="Expl">Una vez se reconozca al usuario se puede confirmar con el siguiente comando que enseña el UID, GID y nombre de los usuarios compatibles con Windows:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">pdbedit -L</code></pre>
-                
-                <!-- ......................................................... -->
-                <br>
-                <p>3. Instalar los <span style="color: rgb(147, 147, 206) !important;">paquetes</span> necesarios:</p>
-
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y samba</code></pre>
-                <p class="Expl">Una vez instalado se crean 3 servicios para gestionar la transferencia de datos, permisos y visibilidad del servidor: <span class="span_contenido" translate="no">samba-ad-dc</span>, <span class="span_contenido" translate="no">nmbd</span> y <span class="span_contenido" translate="no">smbd</span>.</p>
-                <p class="Expl">Además se crea una carpeta esencial que contiene los ficheros de configuración: <span class="span_url" translate="no">/etc/samba</span>.</p>
-
-                <!-- ......................................................... -->
-                <br>
-                <p>4. Al final del fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span> hay que crear un bloque con la siguiente estructura obligatoria:</p>
-                
-                <pre class="codigo Expl" translate="no"><code class="ini">[Nombre_recurso]
-    path = /[Carpeta_a_compartir]
-    read only = no</code></pre>
-                <p class="Expl">
-                    En la siguiente <a href="#mas-parametros-para-alojar-una-carpeta">sección</a> se detalla que es cada parámetro además de otros parámetros opcionales.
-                </p>
-
-                <!-- ......................................................... -->
-            </div>
-
-            <div>
-                <h3>Más parámetros para alojar una carpeta</h3>
-                
-                <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="ini">[Nombre_recurso]
-    comment = Comentario del recurso compartido.
-    path = /[Carpeta_a_compartir]
-    browseable = no                # Por defecto: yes
-    valid users = [Usuario1],[Usuario2],%S
-    force user = [Usuario1]        # Por defecto: El usuario que inicia la conexión
-    force group = [Grupo1]         # Por defecto: El grupo primario del usuario que inicia la conexión
-    read only = no                 # Por defecto: yes
-    read list = [Usuario1],[Usuario2]
-    write list = [Usuario1],[Usuario2]
-    create mask = 0700
-    directory mask = 0700
-    guest ok = no                 # Por defecto: no
-    guest only = no               # Por defecto: no
-    guest account = [Usuario1]    # Por defecto: nobody
-    hide files = *.tmp
-    hide dot files = yes
-    follow symlinks = yes         # Por defecto: yes
-    inherit permissions = no      # Por defecto: no
-    wide links = no
-    hosts allow = [PC1]           # Por defecto: (todos)
-    hosts deny = [PC2]
-</code></pre>
-
-                <div class="TablaDivScroll Expl">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros básicos:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">[Nombre_recurso]</code></pre></td>
-                            <td>Es el nombre que aparecerá en Windows como carpeta.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">comment = ...</code></pre></td>
-                            <td>Comentario opcional que no afecta en la configuración.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">path = ...</code></pre></td>
-                            <td>Ruta completa de la carpeta a compartir en el servidor.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">browseable = yes / no</code></pre></td>
-                            <td>No permite que se vea como recurso compartido así que solo se puede entrar por ruta de red como: <span class="span_url" translate="no">\\[IP_servidor]_Linux\Recurso</span>.</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Lista de control de acceso:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">valid users = ...</code></pre></td>
-                            <td>Permite definir usuarios que tengan acceso a la carpeta. Si se define <span class="span_contenido" translate="no">%S</span> se especifica que el nombre del recurso compartido también se incluya (solo es útil si el nombre de la carpeta es el de un usuario).</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">force user = ...</code></pre></td>
-                            <td>Asigna la propiedad de los ficheros a un usuario para evitar conflictos de permisos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">force group = ...</code></pre></td>
-                            <td>Asigna la propiedad de los ficheros a un grupo para evitar conflictos de permisos.</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros de permisos básicos:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">read only = yes / no</code></pre></td>
-                            <td>Para permisos de escribir: <span class="span_contenido" translate="no">no</span>, o solo-lectura: <span class="span_contenido" translate="no">yes</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">read list = yes / no</code></pre></td>
-                            <td>Lista de usuarios que solo pueden leer aunque <span class="span_contenido" translate="no">read only = no</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">write list = yes / no</code></pre></td>
-                            <td>Lista de usuarios que pueden escribir aunque <span class="span_contenido" translate="no">read only = yes</span>.</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros de permisos avanzados:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">create mask = 0000</code></pre></td>
-                            <td>Define los permisos por defecto para los ficheros nuevos que se creen en el recurso compartido.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">directory mask = 0000</code></pre></td>
-                            <td>Define los permisos por defecto para los directorios nuevos que se creen dentro del recurso compartido.</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros del usuario anónimo:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">guest ok = yes / no</code></pre></td>
-                            <td>Para permisos que usuarios anónimos accedan: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">guest only = yes / no</code></pre></td>
-                            <td>Para permisos que <u>solo</u> usuarios anónimos accedan: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">guest account = ...</code></pre></td>
-                            <td>Se puede definir un usuario anónimo diferente al de por defecto.</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros de ficheros:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">hide files = ...</code></pre></td>
-                            <td>No enseña ficheros por coincidencias como por ejemplo <span class="span_url" translate="no">*.tmp</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">hide dot files = yes / no</code></pre></td>
-                            <td>No enseña ficheros que empiezen por un punto (ocultos).</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros de enlaces simbólicos:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">follow symlinks = yes / no</code></pre></td>
-                            <td>Permite seguir enlaces simbólicos dentro del recurso: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">inherit permissions = yes / no</code></pre></td>
-                            <td>Permite heredar permisos de la carpeta padre en nuevos ficheros o sub-carpetas: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">wide links = yes / no</code></pre></td>
-                            <td>Permite enlaces simbólicos que apuntan fuera del recurso: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros de hostnames:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">hosts allow = ...</code></pre></td>
-                            <td>Lista de hostnames a los que se le permite acceder al recurso.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="bash">hosts deny = ...</code></pre></td>
-                            <td>Lista de hostnames a los que se le deniega acceder al recurso.</td>
-                        </tr>
-                        
-                    </table>
-                </div>
-
-                <p>Por la mitad del fichero de configuraciones hay un bloque para las carpetas personales al cual se le pueden configurar los parámetros enseñados anteriormente:</p>
-                <pre class="codigo" translate="no"><code class="ini">[homes]</code></pre>
-                <!-- ......................................................... -->
-            </div>
-
-            <div>
-                <h3>Parámetros de la sección [global]</h3>
-                
-                <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="ini">[global]
-    server role = standalone server # Por defecto: auto
-    netbios name = [Hostname]
-    workgroup = [Nombre_dominio]    # Por defecto: (nulo)
-    security = [Nivel]              # Por defecto: user
-    encrypt passwords = no          # Por defecto: no
-    password server = [Contraseña]  # Por defecto: (nulo)
-    map to guest = never            # Por defecto: never
-    log level = 1
-    log file = /[Ruta_fichero_logs]
-</code></pre>
-
-                <div class="TablaDivScroll Expl">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Parámetros básicos:</th>
-                        </tr>
-                        
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">server role = ...</code></pre></td>
-                            <td>
-                                <span class="span_contenido" translate="no">standalone server</span>: Servidor independiente que autentica usuarios.
-                                <br>
-                                <span class="span_contenido" translate="no">member server</span>: Servidor integrado en un dominio existente.
-                                <br>
-                                <span class="span_contenido" translate="no">active directory domain controller</span>: Controlador de dominio.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">netbios name = ...</code></pre></td>
-                            <td>Nombre con el que el servidor Samba se identifica en la red mediante NetBIOS.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">workgroup = ...</code></pre></td>
-                            <td>Nombre del grupo de trabajo o dominio al que pertenece el servidor Samba.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">netbios name = ...</code></pre></td>
-                            <td>Nombre con el que el servidor Samba se identifica en la red mediante NetBIOS.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">security = ...</code></pre></td>
-                            <td>
-                                Define el modo de autenticación que utilizará Samba (<span class="span_contenido" translate="no">share</span>, <span class="span_contenido" translate="no">user</span>, <span class="span_contenido" translate="no">server</span>, <span class="span_contenido" translate="no">domain</span>). 
-                                Determina cómo se validan los usuarios al acceder a los recursos.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">encrypt passwords = yes / no</code></pre></td>
-                            <td>Indica si las contraseñas se envían cifradas. Normalmente se establece en <span class="span_contenido" translate="no">yes</span> para compatibilidad con sistemas Windows modernos.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">password server = ...</code></pre></td>
-                            <td>
-                                Servidor o lista de servidores encargados de autenticar a los usuarios.
-                                En modo <span class="span_contenido" translate="no">domain</span>, suele especificarse el controlador o controladores de dominio.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">map to guest = ...</code></pre></td>
-                            <td>
-                                <span class="span_contenido" translate="no">never</span>: Nunca se asigna acceso como invitado.
-                                <br>
-                                <span class="span_contenido" translate="no">bad user</span>: Se convierte en invitado cuando el usuario no existe.
-                                <br>
-                                <span class="span_contenido" translate="no">bad password</span>: Se convierte en invitado cuando la contraseña es incorrecta.
-                                <br>
-                                <span class="span_contenido" translate="no">bad uid</span>: Se convierte en invitado cuando el usuario autenticado no puede asociarse a un UID válido en el sistema.
-                            </td>
-                        </tr>
-
-                        <tr class="Titulo">
-                            <th colspan="2">Logs:</th>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">log level = ...</code></pre></td>
-                            <td>Nivel de detalle de los registros de Samba. Cuanto mayor es el valor, más información se guarda en los logs.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">log file = ...</code></pre></td>
-                            <td>Ruta y nombre del fichero donde Samba almacena los mensajes de registro y auditoría.</td>
-                        </tr>
-
-                    </table>
-                </div>
-            </div>
-            
-            <div>
-                <h3>Monitorización</h3>
-
-                <p>Para monitorizar las conexiones y bloqueos a recursos compartidos de tu sistema en tiempo real se puede ejecutar el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">smbstatus</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Diagnóstico</h3>
-
-                <p><u>Fallo de conectividad</u> - Es importante comprobar el estado de los siguientes servicios:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl status samba-ad-dc</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">systemctl status nmbd</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">systemctl status smbd</code></pre>
-
-                <p><u>Fallo de autentificación</u> - Otro problema puede ser que el usuario con el que se intenta acceder no esté añadido en smbpasswd:</p>
-                <pre class="codigo" translate="no"><code class="bash">smbpasswd -a [Nombre_usuario]</code></pre>
-
-                <p><u>Acceso denegado</u> - Hay que comprobar que los permisos sean los correctos:</p>
-                <pre class="codigo" translate="no"><code class="bash">ls -ld /[Ruta_al_recurso_montado]</code></pre>
-
-                <p><u>Montaje de /etc/fstab</u> - Hay que comprobar que la configuración del fichero de montaje sea correcto:</p>
-                <pre class="codigo" translate="no"><code class="bash">testparam</code></pre>
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración de un servidor Windows</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-
-        <div class="parte1">
-
-            <div>
-                <h3>Como alojar una carpeta</h3>
-                
-                <!-- ......................................................... -->
-                <p>1. Creación de <span style="color: rgb(147, 147, 206) !important;">usuarios</span> y <span style="color: rgb(147, 147, 206) !important;">grupos</span>:</p>
-
-                <p class="Expl">Antes de asignar permisos, hay que crear los usuarios y grupos que sean necesarios.</p>
-
-                <p class="Expl">
-                    Administrador de equipos → Usuarios y grupos locales → [Usuarios y Grupos] → Click derecho → Nuevo.
-                    <br>
-                    Asegurarse de que tenga la misma contraseña que la definida en el comando <span class="span_contenido" translate="no">smbpasswd</span>.
-
-                </p>
-                <p class="Expl">
-                    Desde la misma pestaña de Grupos hay que asignar a los usuarios creados dentro de su grupo correspondiente:
-                    <br>
-                    Grupo → Click derecho → Propiedades → Miembros → Agregar.
-                </p>
-
-                <!-- ......................................................... -->
-                <br>
-                <p>2. Asignar <span style="color: rgb(147, 147, 206) !important;">permisos</span>:</p>
-                <p class="Expl">
-                    Se puede asignar de forma que los permisos en red también se apliquen en los permisos locales (esto además quita la herencia de la carpeta):
-                    <br>
-                    Carpeta → Click derecho → Propiedades → Compartir → <b>Botón "Compartir"</b> → Añadir usuario/grupo → Asignar permisos.
-                </p>
-                
-                <p class="Expl">
-                    También hay otra forma para asignar solo permisos de red:
-                    <br>
-                    Carpeta → Click derecho → Propiedades → <b>Uso compartido avanzado</b> → Botón "Permisos" → Agregar → Definir el usuario/grupo y asignar permisos.
-                </p>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración del cliente</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <div class="parte1">
-
-            <div>
-                <h3>Acceder a una carpeta Linux o Windows desde otro <span>Linux</span></h3>
-                
-                <!-- ......................................................... -->
-                <p>1. Explorar los recursos compartidos del servidor que puede montar un usuario:</p>
-                <pre class="codigo" translate="no"><code class="bash">smbclient -L //[IP_servidor] [Nombre_usuario]</code></pre>
-                
-                <!-- ......................................................... -->
-                <p>2. Creación de una <span style="color: rgb(147, 147, 206) !important;">carpeta local</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">mkdir /[Directorio_local_a_montar]</code></pre>
-
-                <!-- ......................................................... -->
-                <p>3. Instalar <span style="color: rgb(147, 147, 206) !important;">dependencias</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y cifs-utils</code></pre>
-
-                <!-- ......................................................... -->
-                <p>4. Montar la carpeta <span style="color: rgb(147, 147, 206) !important;">remota</span>:</p>
-                <pre class="codigo" translate="no"><code class="language-bash">mount -t cifs -o username="Nombre_usuario_Windows",password="Contraseña" //[IP_servidor]/[Recurso] /[Directorio_local]</code></pre>
-
-                <div class="TablaDivScroll Expl">
-                    <table class="TablaComandos">
-
-                        <tr class="Titulo">
-                            <th colspan="2">Explicación de los parámetros del comando:</th>
-                        </tr>
-                        
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">Nombre_usuario_Windows</code></pre></td>
-                            <td>Usuario de la máquina Windows con permisos para acceder al recurso compartido.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">Contraseña</code></pre></td>
-                            <td>Contraseña del usuario de la máquina Windows.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">//[IP_servidor]/[Recurso]</code></pre></td>
-                            <td>
-                                Ruta del recurso compartido en Windows.
-                                <br>
-                                <u>Nota</u>: Linux utiliza solo las barras <span class="span_url" translate="no">/</span>.
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="language-bash">/[Directorio_local]</code></pre></td>
-                            <td>Carpeta local donde se montará el recurso compartido.</td>
-                        </tr>
-
-                    </table>
-                </div>
-
-                <!-- ......................................................... -->
-                <p>4. <span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con el usuario que montó la carpeta.</p>
-
-                <!-- ......................................................... -->
-                <p>5. <span style="color: rgb(147, 147, 206) !important;">Comprobar</span> que se puede acceder al recurso compartido.</p>
-
-            </div>
-
-            <div>
-                <h3>Acceder a una carpeta de Windows desde otro <span>Windows</span></h3>
-                
-                <!-- ......................................................... -->
-                <p>1. Copiar la <span style="color: rgb(147, 147, 206) !important;">ruta de acceso de red</span> en el servidor.</p>
-                <pre class="codigo" translate="no"><code class="bash">\\[Hostname_servidor_Windows]\[Recurso_compartido]</code></pre>
-
-                <!-- ......................................................... -->
-                <p>2. En el cliente <span style="color: rgb(147, 147, 206) !important;">iniciar sesión</span> con un usuario con permisos de acceder al recurso.</p>
-
-                <!-- ......................................................... -->
-                <p>3. En el explorador de ficheros <span style="color: rgb(147, 147, 206) !important;">buscar la ruta de acceso de red</span> con el buscador.</p>
-
-                <!-- ......................................................... -->
-                <p>4. Verificar si se puede <span style="color: rgb(147, 147, 206) !important;">acceder al contenido</span>.</p>
-
-            </div>
-
-            <div>
-                <h3>Acceder a una carpeta de Linux desde <span>Windows</span></h3>
-                
-                <!-- ......................................................... -->
-                <p>1. <b><span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con un usuario que haya sido permitido explícitamente con el comando <span class="span_contenido" translate="no">smbpasswd</span></b>.</p>
-
-                <!-- ......................................................... -->
-                <p>2. <b>Listar los <span style="color: rgb(147, 147, 206) !important;">recursos compartidos</span></b>:</p>
-
-                <p class="Expl">En el Explorador de ficheros se tiene que buscar la barra de búsqueda:</p>
-                <pre class="codigo" translate="no"><code class="bash">\\[IP_servidor_Linux]</code></pre>
-                <p class="Expl">
-                    Aparecerá el recurso <span class="span_contenido" translate="no">[Carpeta_a_compartir]</span> y otra llamada <span class="span_contenido" translate="no">[Nombre_usuario]</span>, que es la carpeta personal del usuario de Linux.
-                </p>
-
-                <p class="Expl">
-                    <b>Nota</b>: Si en vez de poner una carpeta con el nombre del usuario hay una que pone <span class="span_contenido" translate="no">nobody</span> significa que no se puede acceder al sistema con el usuario creado y por ello usa un usuario invitado que se llama <span class="span_contenido" translate="no">nobody</span> en el sistema Linux.
-                    <br>
-                    Si no deja acceder al recurso compartido con un usuario invitado hay que habilitar el parámetro <span class="span_contenido" translate="no">guest ok = yes</span> en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>.
-                </p>
-
-                <p class="Expl">
-                    <b>Problema</b>: Los usuarios se duplican en la máquina Linux y Windows.
-                    <br>
-                    <b>Solución</b>: Tener un servicio de usuarios en red como LDAP o Active Directory.
-                </p>
-
-            </div>
-
-            <div>
-                <h3>Montar una carpeta CIFS automáticamente en <span>Linux</span></h3>
-
-                <!-- ......................................................... -->
-                <p>1. Editar el fichero <span style="color: rgb(147, 147, 206) !important;">/etc/fstab</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">nano /etc/fstab</code></pre>
-
-                <!-- ......................................................... -->
-                <br>
-                <p>2. Añadir la siguiente <span style="color: rgb(147, 147, 206) !important;">línea</span>:</p>
-                <p class="Expl">Si no se quiere especificar credenciales, el sistema intentará montar el recurso como un usuario invitado, siempre que el servidor lo permita (<span class="span_contenido" translate="no">guest ok = yes</span>):</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">//[IP_servidor]/[Nombre_recurso]    /[Directorio_local]    cifs    [Opciones]   0   0</code></pre>
-                <p class="Expl2">
-                    <b>//[IP_servidor]/[Nombre_recurso]</b>: Ruta del recurso compartido del servidor. <u>Nota</u>: Linux utiliza solo las barras <span class="span_url" translate="no">/</span>.
-                    <br>
-                    <b>/[Directorio_local]</b>: Carpeta local donde se montará el recurso compartido.
-                </p>
-
-                <div class="TablaDivScroll Expl">
-                    <table class="TablaComandos">
-                        <tr class="Titulo">
-                            <th colspan="2">Opciones:</th>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">defaults</code></pre></td>
-                            <td>Si no se quiere especificar credenciales, el sistema intentará montar el recurso como un usuario invitado, siempre que el servidor lo permita (<span class="span_contenido" translate="no">guest ok = yes</span>).</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">user</code></pre></td>
-                            <td>Se puede permitir que un usuario, aunque no sea root, pueda montar carpetas con el comando <span class="span_contenido" translate="no">mount</span>.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">noauto</code></pre></td>
-                            <td>Para que no se monte automáticamente la carpeta.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">username=[Nombre_usuario],password=[Contraseña]</code></pre></td>
-                            <td>Se puede asignar las credenciales del usuario que tendrá acceso a este recurso compartido.</td>
-                        </tr>
-                    </table>
-                </div>
-
-                <!-- ......................................................... -->
-                <p>2.1. <span style="color: rgb(147, 147, 206) !important;">problema de seguridad</span> y su solución:</p>
-                <p class="Expl"><u>Problema de seguridad</u>: <span class="span_url" translate="no">/etc/fstab</span> tiene el permiso local <span class="span_contenido" translate="no">o=r--</span>, indicando que todos los usuarios del sistema podrían leer las contraseñas que se indiquen en este fichero.</p>
-                
-                <p class="Expl">Primero hay que crear en cualquier ruta un fichero oculto de credenciales con el siguiente formato:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">nano /[Ruta_fichero_credenciales]</code></pre>
-                <p class="Expl">Dentro de este fichero se debe indicar el usuario y contraseña:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">username=[Nombre_usuario]
-password=[Contraseña]</code></pre>
-                <p class="Expl">Luego guardamos el fichero y nos aseguramos que solo el usuario que monta la carpeta (root) pueda ver el fichero:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">chown root:root /[Ruta_fichero_credenciales]
-chmod 700 /[Ruta_fichero_credenciales]</code></pre>
-                <p class="Expl">Y por último hay que añadir en <span class="span_url" translate="no">/etc/fstab</span> la siguiente línea:</p>
-                <pre class="codigo Expl2" translate="no"><code class="bash">//[IP_servidor]/[Nombre_recurso]    /[Directorio_local]    cifs    credentials=/[Ruta_fichero_credenciales]   0   0</code></pre>
-
-                <!-- ......................................................... -->
-                <p>3. <span style="color: rgb(147, 147, 206) !important;">Comprobar</span> que no haya errores en la configuración:</p>
-                <pre class="codigo" translate="no"><code class="bash">testparam</code></pre>
-
-                <!-- ......................................................... -->
-                <p>4. <span style="color: rgb(147, 147, 206) !important;">Montar</span> la carpeta:</p>
-                <pre class="codigo" translate="no"><code class="bash">mount -a</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Montar una carpeta SAMBA automáticamente en <span>Windows</span></h3>
-                
-                <!-- ......................................................... -->
-                <p>1. <span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con un usuario autorizado para acceder al recurso compartido.</p>
-
-                <!-- ......................................................... -->
-                <p>2. Agregar una <span style="color: rgb(147, 147, 206) !important;">unidad de red</span>:</p>
-                <p class="Expl">
-                    Para que se persistente hay que crear un punto de montaje en la siguiente ventana:
-                    <br>
-                    Explorador de ficheros → Este equipo → Pestaña "Equipo" → Conectar a unidad de red
-                </p>
-                <p class="Expl">En la ventana se debe asignar la letra de unidad de red donde se montará, además de la ruta del recurso compartido como - <span class="span_url" translate="no">\\[IP_servidor]\Recurso</span>.</p>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
-    </body>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
 
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>SAMBA</h1>
+            <p class="Resumen_Titulo">Compartir carpetas entre Linux y Windows</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Configuración de un servidor Linux</h2>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+
+                    <h3>Como alojar una carpeta</h3>
+                    
+                    <!-- ......................................................... -->
+                    <p>1. Creación de <span style="color: rgb(147, 147, 206) !important;">carpeta</span>, <span style="color: rgb(147, 147, 206) !important;">permisos</span> y <span style="color: rgb(147, 147, 206) !important;">usuarios</span>:</p>
+
+                    <pre class="codigo" translate="no"><code class="bash">mkdir /[Carpeta_a_compartir]</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">groupadd [Nombre_grupo]
+    useradd -g [Nombre_grupo] [Nombre_usuario]
+    passwd [Nombre_usuario]</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">chown [Nombre_usuario]:[Nombre_grupo] /[Carpeta_a_compartir]
+    chmod permisos /[Carpeta_a_compartir]</code></pre>
+                    <p class="Expl">El usuario debe tener un nombre igual que en la máquina Windows en la que se vaya a iniciar sesión.</p>
+                    <p class="Expl"><u>Importante</u>: Los usuarios no pueden listar el contenido de la carpeta sin el permiso <span class="span_contenido" translate="no">x</span> (eXecute).</p>
+                    <p class="Expl"><u>Riesgo de seguridad</u>: Deben configurarse los permisos locales antes de compartir la carpeta ya que, durante el tiempo que se comparte sin los permisos adecuados, se estará permitiendo accesos no deseados al recurso que se esté compartiendo.</p>
+                    <p class="Expl"><u>Nota de seguridad</u>: Si se usa este usuario solo para que pueda acceder de forma remota, se puede limitar su acceso a solo remoto y evitar que pueda iniciar sesión en nuestro sistema local mediante el parámetro <span class="span_contenido" translate="no">-s /usr/sbin/nologin</span> en el comando <span class="span_contenido" translate="no">useradd</span>.</p>
+
+                    <!-- ......................................................... -->
+                    <br>
+                    <p>2. Reconocer al <span style="color: rgb(147, 147, 206) !important;">usuario</span>:</p>
+
+                    <p>Hay que meter al usuario en una base de datos independiente a <span class="span_url" translate="no">/etc/shadow</span> para que este usuario sea roconocido en sistemas Windows.</p>
+                    
+                    <p class="Expl">Antes de nada hay que crear el usuario en el sistema local:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">useradd (Opciones) [Nombre_usuario]</code></pre>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">passwd [Nombre_usuario]</code></pre>
+
+                    <p class="Expl">Hay que configurar ese usuario para que sea reconocible como un usuario para Windows:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">smbpasswd -a [Nombre_usuario]</code></pre>
+                    <p class="Expl2">La contraseña que se asigna con <span class="span_contenido" translate="no">smbpasswd</span> debe coincidir con la que se usará para iniciar sesión desde Windows, pero no tiene que coincidir con la contraseña del usuario Linux.</p>
+                    
+                    <p class="Expl">Una vez se reconozca al usuario se puede confirmar con el siguiente comando que enseña el UID, GID y nombre de los usuarios compatibles con Windows:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">pdbedit -L</code></pre>
+                    
+                    <!-- ......................................................... -->
+                    <br>
+                    <p>3. Instalar los <span style="color: rgb(147, 147, 206) !important;">paquetes</span> necesarios:</p>
+
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y samba</code></pre>
+                    <p class="Expl">Una vez instalado se crean 3 servicios para gestionar la transferencia de datos, permisos y visibilidad del servidor: <span class="span_contenido" translate="no">samba-ad-dc</span>, <span class="span_contenido" translate="no">nmbd</span> y <span class="span_contenido" translate="no">smbd</span>.</p>
+                    <p class="Expl">Además se crea una carpeta esencial que contiene los ficheros de configuración: <span class="span_url" translate="no">/etc/samba</span>.</p>
+
+                    <!-- ......................................................... -->
+                    <br>
+                    <p>4. Al final del fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span> hay que crear un bloque con la siguiente estructura obligatoria:</p>
+                    
+                    <pre class="codigo Expl" translate="no"><code class="ini">[Nombre_recurso]
+        path = /[Carpeta_a_compartir]
+        read only = no</code></pre>
+                    <p class="Expl">
+                        En la siguiente <a href="#mas-parametros-para-alojar-una-carpeta">sección</a> se detalla que es cada parámetro además de otros parámetros opcionales.
+                    </p>
+
+                    <!-- ......................................................... -->
+                </div>
+
+                <div>
+                    <h3>Más parámetros para alojar una carpeta</h3>
+                    
+                    <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="ini">[Nombre_recurso]
+        comment = Comentario del recurso compartido.
+        path = /[Carpeta_a_compartir]
+        browseable = no                # Por defecto: yes
+        valid users = [Usuario1],[Usuario2],%S
+        force user = [Usuario1]        # Por defecto: El usuario que inicia la conexión
+        force group = [Grupo1]         # Por defecto: El grupo primario del usuario que inicia la conexión
+        read only = no                 # Por defecto: yes
+        read list = [Usuario1],[Usuario2]
+        write list = [Usuario1],[Usuario2]
+        create mask = 0700
+        directory mask = 0700
+        guest ok = no                 # Por defecto: no
+        guest only = no               # Por defecto: no
+        guest account = [Usuario1]    # Por defecto: nobody
+        hide files = *.tmp
+        hide dot files = yes
+        follow symlinks = yes         # Por defecto: yes
+        inherit permissions = no      # Por defecto: no
+        wide links = no
+        hosts allow = [PC1]           # Por defecto: (todos)
+        hosts deny = [PC2]
+    </code></pre>
+
+                    <div class="TablaDivScroll Expl">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros básicos:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">[Nombre_recurso]</code></pre></td>
+                                <td>Es el nombre que aparecerá en Windows como carpeta.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">comment = ...</code></pre></td>
+                                <td>Comentario opcional que no afecta en la configuración.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">path = ...</code></pre></td>
+                                <td>Ruta completa de la carpeta a compartir en el servidor.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">browseable = yes / no</code></pre></td>
+                                <td>No permite que se vea como recurso compartido así que solo se puede entrar por ruta de red como: <span class="span_url" translate="no">\\[IP_servidor]_Linux\Recurso</span>.</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Lista de control de acceso:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">valid users = ...</code></pre></td>
+                                <td>Permite definir usuarios que tengan acceso a la carpeta. Si se define <span class="span_contenido" translate="no">%S</span> se especifica que el nombre del recurso compartido también se incluya (solo es útil si el nombre de la carpeta es el de un usuario).</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">force user = ...</code></pre></td>
+                                <td>Asigna la propiedad de los ficheros a un usuario para evitar conflictos de permisos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">force group = ...</code></pre></td>
+                                <td>Asigna la propiedad de los ficheros a un grupo para evitar conflictos de permisos.</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros de permisos básicos:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">read only = yes / no</code></pre></td>
+                                <td>Para permisos de escribir: <span class="span_contenido" translate="no">no</span>, o solo-lectura: <span class="span_contenido" translate="no">yes</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">read list = yes / no</code></pre></td>
+                                <td>Lista de usuarios que solo pueden leer aunque <span class="span_contenido" translate="no">read only = no</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">write list = yes / no</code></pre></td>
+                                <td>Lista de usuarios que pueden escribir aunque <span class="span_contenido" translate="no">read only = yes</span>.</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros de permisos avanzados:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">create mask = 0000</code></pre></td>
+                                <td>Define los permisos por defecto para los ficheros nuevos que se creen en el recurso compartido.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">directory mask = 0000</code></pre></td>
+                                <td>Define los permisos por defecto para los directorios nuevos que se creen dentro del recurso compartido.</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros del usuario anónimo:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">guest ok = yes / no</code></pre></td>
+                                <td>Para permisos que usuarios anónimos accedan: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">guest only = yes / no</code></pre></td>
+                                <td>Para permisos que <u>solo</u> usuarios anónimos accedan: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">guest account = ...</code></pre></td>
+                                <td>Se puede definir un usuario anónimo diferente al de por defecto.</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros de ficheros:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">hide files = ...</code></pre></td>
+                                <td>No enseña ficheros por coincidencias como por ejemplo <span class="span_url" translate="no">*.tmp</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">hide dot files = yes / no</code></pre></td>
+                                <td>No enseña ficheros que empiezen por un punto (ocultos).</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros de enlaces simbólicos:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">follow symlinks = yes / no</code></pre></td>
+                                <td>Permite seguir enlaces simbólicos dentro del recurso: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">inherit permissions = yes / no</code></pre></td>
+                                <td>Permite heredar permisos de la carpeta padre en nuevos ficheros o sub-carpetas: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">wide links = yes / no</code></pre></td>
+                                <td>Permite enlaces simbólicos que apuntan fuera del recurso: <span class="span_contenido" translate="no">yes</span>, o no: <span class="span_contenido" translate="no">no</span>.</td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros de hostnames:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">hosts allow = ...</code></pre></td>
+                                <td>Lista de hostnames a los que se le permite acceder al recurso.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="bash">hosts deny = ...</code></pre></td>
+                                <td>Lista de hostnames a los que se le deniega acceder al recurso.</td>
+                            </tr>
+                            
+                        </table>
+                    </div>
+
+                    <p>Por la mitad del fichero de configuraciones hay un bloque para las carpetas personales al cual se le pueden configurar los parámetros enseñados anteriormente:</p>
+                    <pre class="codigo" translate="no"><code class="ini">[homes]</code></pre>
+                    <!-- ......................................................... -->
+                </div>
+
+                <div>
+                    <h3>Parámetros de la sección [global]</h3>
+                    
+                    <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="ini">[global]
+        server role = standalone server # Por defecto: auto
+        netbios name = [Hostname]
+        workgroup = [Nombre_dominio]    # Por defecto: (nulo)
+        security = [Nivel]              # Por defecto: user
+        encrypt passwords = no          # Por defecto: no
+        password server = [Contraseña]  # Por defecto: (nulo)
+        map to guest = never            # Por defecto: never
+        log level = 1
+        log file = /[Ruta_fichero_logs]
+    </code></pre>
+
+                    <div class="TablaDivScroll Expl">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Parámetros básicos:</th>
+                            </tr>
+                            
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">server role = ...</code></pre></td>
+                                <td>
+                                    <span class="span_contenido" translate="no">standalone server</span>: Servidor independiente que autentica usuarios.
+                                    <br>
+                                    <span class="span_contenido" translate="no">member server</span>: Servidor integrado en un dominio existente.
+                                    <br>
+                                    <span class="span_contenido" translate="no">active directory domain controller</span>: Controlador de dominio.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">netbios name = ...</code></pre></td>
+                                <td>Nombre con el que el servidor Samba se identifica en la red mediante NetBIOS.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">workgroup = ...</code></pre></td>
+                                <td>Nombre del grupo de trabajo o dominio al que pertenece el servidor Samba.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">netbios name = ...</code></pre></td>
+                                <td>Nombre con el que el servidor Samba se identifica en la red mediante NetBIOS.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">security = ...</code></pre></td>
+                                <td>
+                                    Define el modo de autenticación que utilizará Samba (<span class="span_contenido" translate="no">share</span>, <span class="span_contenido" translate="no">user</span>, <span class="span_contenido" translate="no">server</span>, <span class="span_contenido" translate="no">domain</span>). 
+                                    Determina cómo se validan los usuarios al acceder a los recursos.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">encrypt passwords = yes / no</code></pre></td>
+                                <td>Indica si las contraseñas se envían cifradas. Normalmente se establece en <span class="span_contenido" translate="no">yes</span> para compatibilidad con sistemas Windows modernos.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">password server = ...</code></pre></td>
+                                <td>
+                                    Servidor o lista de servidores encargados de autenticar a los usuarios.
+                                    En modo <span class="span_contenido" translate="no">domain</span>, suele especificarse el controlador o controladores de dominio.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">map to guest = ...</code></pre></td>
+                                <td>
+                                    <span class="span_contenido" translate="no">never</span>: Nunca se asigna acceso como invitado.
+                                    <br>
+                                    <span class="span_contenido" translate="no">bad user</span>: Se convierte en invitado cuando el usuario no existe.
+                                    <br>
+                                    <span class="span_contenido" translate="no">bad password</span>: Se convierte en invitado cuando la contraseña es incorrecta.
+                                    <br>
+                                    <span class="span_contenido" translate="no">bad uid</span>: Se convierte en invitado cuando el usuario autenticado no puede asociarse a un UID válido en el sistema.
+                                </td>
+                            </tr>
+
+                            <tr class="Titulo">
+                                <th colspan="2">Logs:</th>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">log level = ...</code></pre></td>
+                                <td>Nivel de detalle de los registros de Samba. Cuanto mayor es el valor, más información se guarda en los logs.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">log file = ...</code></pre></td>
+                                <td>Ruta y nombre del fichero donde Samba almacena los mensajes de registro y auditoría.</td>
+                            </tr>
+
+                        </table>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Monitorización</h3>
+
+                    <p>Para monitorizar las conexiones y bloqueos a recursos compartidos de tu sistema en tiempo real se puede ejecutar el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">smbstatus</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Diagnóstico</h3>
+
+                    <p><u>Fallo de conectividad</u> - Es importante comprobar el estado de los siguientes servicios:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl status samba-ad-dc</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl status nmbd</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl status smbd</code></pre>
+
+                    <p><u>Fallo de autentificación</u> - Otro problema puede ser que el usuario con el que se intenta acceder no esté añadido en smbpasswd:</p>
+                    <pre class="codigo" translate="no"><code class="bash">smbpasswd -a [Nombre_usuario]</code></pre>
+
+                    <p><u>Acceso denegado</u> - Hay que comprobar que los permisos sean los correctos:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ls -ld /[Ruta_al_recurso_montado]</code></pre>
+
+                    <p><u>Montaje de /etc/fstab</u> - Hay que comprobar que la configuración del fichero de montaje sea correcto:</p>
+                    <pre class="codigo" translate="no"><code class="bash">testparam</code></pre>
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Configuración de un servidor Windows</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+
+                <div>
+                    <h3>Como alojar una carpeta</h3>
+                    
+                    <!-- ......................................................... -->
+                    <p>1. Creación de <span style="color: rgb(147, 147, 206) !important;">usuarios</span> y <span style="color: rgb(147, 147, 206) !important;">grupos</span>:</p>
+
+                    <p class="Expl">Antes de asignar permisos, hay que crear los usuarios y grupos que sean necesarios.</p>
+
+                    <p class="Expl">
+                        Administrador de equipos → Usuarios y grupos locales → [Usuarios y Grupos] → Click derecho → Nuevo.
+                        <br>
+                        Asegurarse de que tenga la misma contraseña que la definida en el comando <span class="span_contenido" translate="no">smbpasswd</span>.
+
+                    </p>
+                    <p class="Expl">
+                        Desde la misma pestaña de Grupos hay que asignar a los usuarios creados dentro de su grupo correspondiente:
+                        <br>
+                        Grupo → Click derecho → Propiedades → Miembros → Agregar.
+                    </p>
+
+                    <!-- ......................................................... -->
+                    <br>
+                    <p>2. Asignar <span style="color: rgb(147, 147, 206) !important;">permisos</span>:</p>
+                    <p class="Expl">
+                        Se puede asignar de forma que los permisos en red también se apliquen en los permisos locales (esto además quita la herencia de la carpeta):
+                        <br>
+                        Carpeta → Click derecho → Propiedades → Compartir → <b>Botón "Compartir"</b> → Añadir usuario/grupo → Asignar permisos.
+                    </p>
+                    
+                    <p class="Expl">
+                        También hay otra forma para asignar solo permisos de red:
+                        <br>
+                        Carpeta → Click derecho → Propiedades → <b>Uso compartido avanzado</b> → Botón "Permisos" → Agregar → Definir el usuario/grupo y asignar permisos.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Configuración del cliente</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <div class="parte1">
+
+                <div>
+                    <h3>Acceder a una carpeta Linux o Windows desde otro <span>Linux</span></h3>
+                    
+                    <!-- ......................................................... -->
+                    <p>1. Explorar los recursos compartidos del servidor que puede montar un usuario:</p>
+                    <pre class="codigo" translate="no"><code class="bash">smbclient -L //[IP_servidor] [Nombre_usuario]</code></pre>
+                    
+                    <!-- ......................................................... -->
+                    <p>2. Creación de una <span style="color: rgb(147, 147, 206) !important;">carpeta local</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">mkdir /[Directorio_local_a_montar]</code></pre>
+
+                    <!-- ......................................................... -->
+                    <p>3. Instalar <span style="color: rgb(147, 147, 206) !important;">dependencias</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y cifs-utils</code></pre>
+
+                    <!-- ......................................................... -->
+                    <p>4. Montar la carpeta <span style="color: rgb(147, 147, 206) !important;">remota</span>:</p>
+                    <pre class="codigo" translate="no"><code class="language-bash">mount -t cifs -o username="Nombre_usuario_Windows",password="Contraseña" //[IP_servidor]/[Recurso] /[Directorio_local]</code></pre>
+
+                    <div class="TablaDivScroll Expl">
+                        <table class="TablaComandos">
+
+                            <tr class="Titulo">
+                                <th colspan="2">Explicación de los parámetros del comando:</th>
+                            </tr>
+                            
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">Nombre_usuario_Windows</code></pre></td>
+                                <td>Usuario de la máquina Windows con permisos para acceder al recurso compartido.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">Contraseña</code></pre></td>
+                                <td>Contraseña del usuario de la máquina Windows.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">//[IP_servidor]/[Recurso]</code></pre></td>
+                                <td>
+                                    Ruta del recurso compartido en Windows.
+                                    <br>
+                                    <u>Nota</u>: Linux utiliza solo las barras <span class="span_url" translate="no">/</span>.
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="language-bash">/[Directorio_local]</code></pre></td>
+                                <td>Carpeta local donde se montará el recurso compartido.</td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                    <!-- ......................................................... -->
+                    <p>4. <span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con el usuario que montó la carpeta.</p>
+
+                    <!-- ......................................................... -->
+                    <p>5. <span style="color: rgb(147, 147, 206) !important;">Comprobar</span> que se puede acceder al recurso compartido.</p>
+
+                </div>
+
+                <div>
+                    <h3>Acceder a una carpeta de Windows desde otro <span>Windows</span></h3>
+                    
+                    <!-- ......................................................... -->
+                    <p>1. Copiar la <span style="color: rgb(147, 147, 206) !important;">ruta de acceso de red</span> en el servidor.</p>
+                    <pre class="codigo" translate="no"><code class="bash">\\[Hostname_servidor_Windows]\[Recurso_compartido]</code></pre>
+
+                    <!-- ......................................................... -->
+                    <p>2. En el cliente <span style="color: rgb(147, 147, 206) !important;">iniciar sesión</span> con un usuario con permisos de acceder al recurso.</p>
+
+                    <!-- ......................................................... -->
+                    <p>3. En el explorador de ficheros <span style="color: rgb(147, 147, 206) !important;">buscar la ruta de acceso de red</span> con el buscador.</p>
+
+                    <!-- ......................................................... -->
+                    <p>4. Verificar si se puede <span style="color: rgb(147, 147, 206) !important;">acceder al contenido</span>.</p>
+
+                </div>
+
+                <div>
+                    <h3>Acceder a una carpeta de Linux desde <span>Windows</span></h3>
+                    
+                    <!-- ......................................................... -->
+                    <p>1. <b><span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con un usuario que haya sido permitido explícitamente con el comando <span class="span_contenido" translate="no">smbpasswd</span></b>.</p>
+
+                    <!-- ......................................................... -->
+                    <p>2. <b>Listar los <span style="color: rgb(147, 147, 206) !important;">recursos compartidos</span></b>:</p>
+
+                    <p class="Expl">En el Explorador de ficheros se tiene que buscar la barra de búsqueda:</p>
+                    <pre class="codigo" translate="no"><code class="bash">\\[IP_servidor_Linux]</code></pre>
+                    <p class="Expl">
+                        Aparecerá el recurso <span class="span_contenido" translate="no">[Carpeta_a_compartir]</span> y otra llamada <span class="span_contenido" translate="no">[Nombre_usuario]</span>, que es la carpeta personal del usuario de Linux.
+                    </p>
+
+                    <p class="Expl">
+                        <b>Nota</b>: Si en vez de poner una carpeta con el nombre del usuario hay una que pone <span class="span_contenido" translate="no">nobody</span> significa que no se puede acceder al sistema con el usuario creado y por ello usa un usuario invitado que se llama <span class="span_contenido" translate="no">nobody</span> en el sistema Linux.
+                        <br>
+                        Si no deja acceder al recurso compartido con un usuario invitado hay que habilitar el parámetro <span class="span_contenido" translate="no">guest ok = yes</span> en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>.
+                    </p>
+
+                    <p class="Expl">
+                        <b>Problema</b>: Los usuarios se duplican en la máquina Linux y Windows.
+                        <br>
+                        <b>Solución</b>: Tener un servicio de usuarios en red como LDAP o Active Directory.
+                    </p>
+
+                </div>
+
+                <div>
+                    <h3>Montar una carpeta CIFS automáticamente en <span>Linux</span></h3>
+
+                    <!-- ......................................................... -->
+                    <p>1. Editar el fichero <span style="color: rgb(147, 147, 206) !important;">/etc/fstab</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nano /etc/fstab</code></pre>
+
+                    <!-- ......................................................... -->
+                    <br>
+                    <p>2. Añadir la siguiente <span style="color: rgb(147, 147, 206) !important;">línea</span>:</p>
+                    <p class="Expl">Si no se quiere especificar credenciales, el sistema intentará montar el recurso como un usuario invitado, siempre que el servidor lo permita (<span class="span_contenido" translate="no">guest ok = yes</span>):</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">//[IP_servidor]/[Nombre_recurso]    /[Directorio_local]    cifs    [Opciones]   0   0</code></pre>
+                    <p class="Expl2">
+                        <b>//[IP_servidor]/[Nombre_recurso]</b>: Ruta del recurso compartido del servidor. <u>Nota</u>: Linux utiliza solo las barras <span class="span_url" translate="no">/</span>.
+                        <br>
+                        <b>/[Directorio_local]</b>: Carpeta local donde se montará el recurso compartido.
+                    </p>
+
+                    <div class="TablaDivScroll Expl">
+                        <table class="TablaComandos">
+                            <tr class="Titulo">
+                                <th colspan="2">Opciones:</th>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">defaults</code></pre></td>
+                                <td>Si no se quiere especificar credenciales, el sistema intentará montar el recurso como un usuario invitado, siempre que el servidor lo permita (<span class="span_contenido" translate="no">guest ok = yes</span>).</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">user</code></pre></td>
+                                <td>Se puede permitir que un usuario, aunque no sea root, pueda montar carpetas con el comando <span class="span_contenido" translate="no">mount</span>.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">noauto</code></pre></td>
+                                <td>Para que no se monte automáticamente la carpeta.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">username=[Nombre_usuario],password=[Contraseña]</code></pre></td>
+                                <td>Se puede asignar las credenciales del usuario que tendrá acceso a este recurso compartido.</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <!-- ......................................................... -->
+                    <p>2.1. <span style="color: rgb(147, 147, 206) !important;">problema de seguridad</span> y su solución:</p>
+                    <p class="Expl"><u>Problema de seguridad</u>: <span class="span_url" translate="no">/etc/fstab</span> tiene el permiso local <span class="span_contenido" translate="no">o=r--</span>, indicando que todos los usuarios del sistema podrían leer las contraseñas que se indiquen en este fichero.</p>
+                    
+                    <p class="Expl">Primero hay que crear en cualquier ruta un fichero oculto de credenciales con el siguiente formato:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">nano /[Ruta_fichero_credenciales]</code></pre>
+                    <p class="Expl">Dentro de este fichero se debe indicar el usuario y contraseña:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">username=[Nombre_usuario]
+    password=[Contraseña]</code></pre>
+                    <p class="Expl">Luego guardamos el fichero y nos aseguramos que solo el usuario que monta la carpeta (root) pueda ver el fichero:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">chown root:root /[Ruta_fichero_credenciales]
+    chmod 700 /[Ruta_fichero_credenciales]</code></pre>
+                    <p class="Expl">Y por último hay que añadir en <span class="span_url" translate="no">/etc/fstab</span> la siguiente línea:</p>
+                    <pre class="codigo Expl2" translate="no"><code class="bash">//[IP_servidor]/[Nombre_recurso]    /[Directorio_local]    cifs    credentials=/[Ruta_fichero_credenciales]   0   0</code></pre>
+
+                    <!-- ......................................................... -->
+                    <p>3. <span style="color: rgb(147, 147, 206) !important;">Comprobar</span> que no haya errores en la configuración:</p>
+                    <pre class="codigo" translate="no"><code class="bash">testparam</code></pre>
+
+                    <!-- ......................................................... -->
+                    <p>4. <span style="color: rgb(147, 147, 206) !important;">Montar</span> la carpeta:</p>
+                    <pre class="codigo" translate="no"><code class="bash">mount -a</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Montar una carpeta SAMBA automáticamente en <span>Windows</span></h3>
+                    
+                    <!-- ......................................................... -->
+                    <p>1. <span style="color: rgb(147, 147, 206) !important;">Iniciar sesión</span> con un usuario autorizado para acceder al recurso compartido.</p>
+
+                    <!-- ......................................................... -->
+                    <p>2. Agregar una <span style="color: rgb(147, 147, 206) !important;">unidad de red</span>:</p>
+                    <p class="Expl">
+                        Para que se persistente hay que crear un punto de montaje en la siguiente ventana:
+                        <br>
+                        Explorador de ficheros → Este equipo → Pestaña "Equipo" → Conectar a unidad de red
+                    </p>
+                    <p class="Expl">En la ventana se debe asignar la letra de unidad de red donde se montará, además de la ruta del recurso compartido como - <span class="span_url" translate="no">\\[IP_servidor]\Recurso</span>.</p>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
+    </body>
 </html>

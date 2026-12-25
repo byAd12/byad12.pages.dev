@@ -17,317 +17,315 @@ Código por byAd12
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>Servicios FTP</h1>
-        <p class="Resumen_Titulo">File Transfer Protocol</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
+
+        <script src="../resources/guides.js" defer></script>
+    </head>
+    
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
         </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>VSFTPD</h2>
-        <p class="Resumen_Titulo">Servidor FTP - Linux</p>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-            <div>
-                <h3>Instalación</h3>
 
-                <p>Hay que instalar el servicio correspondiente en el servidor:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y vsftpd</code></pre>
-
-                <p class="Expl">Al instalarlo se crea un usuario <span class="span_contenido" translate="no">ftp</span> automáticamente, que se incluye en el grupo <span class="span_contenido" translate="no">ftp</span>.</p>
-                <p class="Expl">También crea el directorio <span class="span_url" translate="no">/srv/ftp</span>, que su propietario es <span class="span_contenido" translate="no">root</span> y su grupo <span class="span_contenido" translate="no">ftp</span>. Sirve como directorio para los usuarios anónimos.</p>
-            </div>
-
-            <div>
-                <h3>Comprobación</h3>
-
-                <p>Hay que comprobar que el usuario y grupo llamados <span class="span_contenido" translate="no">ftp</span> existen y que el directorio home del usuario es <span class="span_url" translate="no">/srv/ftp</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">cat /etc/passwd | grep ftp</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">cat /etc/group | grep ftp</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">ls /srv/ftp</code></pre>
-            </div>
-
-            <div>
-                <h3>Ficheros importantes</h3>
-
-                <p>Algunos de los siguientes ficheros pueden no estar creados por defecto, en ese caso deberían crearse si se necesitan:</p>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/vsftpd.conf</code></pre></td>
-                            <td>Fichero de configuración</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/ftpusers</code></pre></td>
-                            <td>Lista de usuarios del sistema <b>excluidos</b> paras iniciar sesión</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/vsftpd.user_list</code></pre></td>
-                            <td>
-                                Lista de usuarios del sistema <b>excluidos</b> paras iniciar sesión, pero también se puede <b>permitir</b> si en la configuración está:
-                                <span class="span_contenido" translate="no">userlist_deny=NO</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/etc/vsftpd.chroot_list</code></pre></td>
-                            <td>
-                                Usuarios que no están enjaulados si lo siguiente está en la configuración:
-                                <br><span class="span_contenido" translate="no">chroot_local_user=YES</span>, <span class="span_contenido" translate="no">chroot_list_enable=YES</span>, 
-                                <br><span class="span_contenido" translate="no">chroot_list_file=[ruta]</span>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">/var/log/vsftpd.log</code></pre></td>
-                            <td>Para ver los registros de accesos al servidor</td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
-
-            <div>
-                <h3>Gestión del servicio</h3>
-
-                <p>Iniciar el servidor:</p>
-                <pre class="codigo" translate="no"><code class="bash">service vsftpd start</code></pre>
-                
-                <p>Comprobar el estado del servidor:</p>
-                <pre class="codigo" translate="no"><code class="bash">service vsftpd status</code></pre>
-            </div>
-
-            <div>
-                <h3>Directivas de: <span translate="no">/etc/vsftpd.conf</span></h3>
-
-                <p>Activar los usuario anónimos ("ftp" o "anonymous"). Su carpeta home será <span class="span_url" translate="no">/srv/ftp</span>, de solo lectura:</p>
-                <pre class="codigo" translate="no"><code class="bash">anonymous_enable=YES</code></pre>
-
-                <p>
-                    Permite la <b>conexión con usuarios del sistema</b>. Su directorio personal será el mismo directorio que tenga en el sistema operativo.
-                    Por defecto no están enjaulados:
-                </p>
-                <pre class="codigo" translate="no"><code class="bash">local_enable=YES</code></pre>
-
-                <p>Permitir <b>escritura</b>:</p>
-                <pre class="codigo" translate="no"><code class="bash">write_enable=YES</code></pre>
-
-                <p>Mensaje de <b>bienvenida</b>:</p>
-                <pre class="codigo" translate="no"><code class="bash">ftpd_banner="Mensaje con espacios"</code></pre>
-
-            </div>
+        <div class="contenido_guia">
             
-            <div>
-                <h3>Como enjaular usuarios</h3>
+            <script src="../resources/guides_menu_bar.js"></script>
 
-                <p>Enjaular a todos los usuarios locales - <span class="span_url" translate="no">/etc/vsftpd.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">chroot_local_user=YES</code></pre>
-
-                <p>Enjaular a un usuario local específico - <span class="span_url" translate="no">/etc/vsftpd.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">chroot_local_user=NO
-allow_writeable_chroot=YES
-chroot_list_enable=YES
-chroot_list_file=/etc/vsftpd.chroot_list</code></pre>
-                <p class="Expl">Lista de usuarios a enjaular - <span class="span_url" translate="no">/etc/vsftpd.chroot_list</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">Nombre_usuario_1
-Nombre_usuario_2
-...</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Práctica de ejemplo</h3>
-
-                <p>1. Meter 3 ficheros en <span class="span_url" translate="no">/srv/ftp</span>.</p>
-                
-                <p>2. Crear una conexión al servidor con el usuario "ftp" y descargar un fichero al <b>escritorio</b> local.</p>
-                <pre class="codigo" translate="no"><code class="bash">ftp [IP]</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">get [Nombre_fichero] /home/[Nombre_usuario]/Escritorio</code></pre>
-                
-                <p>3. Crear una conexión al servidor con un nuevo usuario del sistema y comprobar:</p>
-
-                <ul>
-                    <li>Que me deja iniciar sesión.</li>
-
-                    <li>
-                        Que puedo subir un fichero al servidor con el siguiente comando:
-                        <pre class="codigo" translate="no"><code class="bash">put [Nombre_fichero]</code></pre>
-                    </li>
-
-                    <li>
-                        Que puedo subir un fichero al escritorio del compañero:
-                        <pre class="codigo" translate="no"><code class="bash">put [Nombre_fichero] /home/[Usuario_compañero]/Escritorio</code></pre>
-                        <p class="Expl">El usuario debe tener permisos en la carpeta de destino.</p>
-                    </li>
-                </ul>
-                
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Cliente FTP</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-
-        <div class="parte1">
-
-            <div>
-                <h3>Como conectarse con FTP</h3>
-
-                <p>Con el siguiente comando se puede crear una conexión FTP al sistema remoto:</p>
-                <pre class="codigo" translate="no"><code class="bash">ftp [IP_servidor] (Puerto)</code></pre>
-                <p class="Expl">Para autentificarse, el sistema pedirá un usuario y contraseña.</p>
-                
-            </div>
-
-            <div>
-                <h3>Comandos más importantes para FTP</h3>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-                        <tr>
-                            <td><pre translate="no"><code class="bash">ls</code></pre></td>
-                            <td>Listar el contenido del directorio.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">cd</code></pre></td>
-                            <td>Cambiar de directorio.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">!cd</code></pre></td>
-                            <td>Cambiar de directorio del sistema local (no el servidor).</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">get</code></pre></td>
-                            <td>Descargar un fichero del servidor.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">put</code></pre></td>
-                            <td>Enviar un fichero al servidor.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">pwd</code></pre></td>
-                            <td>Ver directorio actual.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">rm</code></pre></td>
-                            <td>Eliminar un fichero.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">!ls</code></pre></td>
-                            <td>Listar ficheros del sistema local (no el servidor).</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">mkdir</code></pre></td>
-                            <td>Crear una carpeta.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">!mkdir</code></pre></td>
-                            <td>Crear una carpeta en el sistema local (no el servidor).</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">bye</code></pre></td>
-                            <td>Cerrar una conexión FTP.</td>
-                        </tr>
-                        <tr>
-                            <td><pre translate="no"><code class="bash">?</code></pre></td>
-                            <td>Todos los comandos disponibles.</td>
-                        </tr>
-                    </table>
-                </div>
-                
-            </div>
-
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>FILEZILLA</h2>
-        <p class="Resumen_Titulo">Servidor FTP - Windows y/o Linux</p>
-        <hr>
-        <!-- ......................................................... -->
-        <div class="parte1">
             <!-- ......................................................... -->
-            <div class="BotonPersonalizadoDIV FTP_Botones_Externos">
-                <a class="Boton_Personalizado_Texto" href="https://filezilla-project.org/download.php?platform=win64&type=server" target="_blank">
-                    <p class="TextoRelacionado">Filezilla Server</p>
-                    <p class="BotonFlecha"><span>↗</span></p>
-                </a>
-                <a class="Boton_Personalizado_Texto" href="https://filezilla-project.org/download.php?platform=win64" target="_blank">
-                    <p class="TextoRelacionado">Filezilla Client</p>
-                    <p class="BotonFlecha"><span>↗</span></p>
-                </a>
-            </div>
-            
-            <div class="carrusel">
-                <h3>Configuración - <span>Servidor</span></h3>
-
-                <p class="carrusel_nota_print">El carrusel de imágenes no se puede enseñar en modo PDF, por favor consúltelo directamente en la <a href="ftp.html">página web</a>.</p>
-                <div class="carrusel_imagenes" id="carrusel_imagenes-server">
-                    <img class="carrusel_imagen" alt="Paso 1" src="../img/guides/filezilla_server/step1.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 2" src="../img/guides/filezilla_server/step2.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 3" src="../img/guides/filezilla_server/step3.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 4" src="../img/guides/filezilla_server/step4.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 5" src="../img/guides/filezilla_server/step5.png" onclick="agrandarImagen(this)">
-                </div>
-                <button class="carrusel_boton carrusel_izquierda" aria-label="Anterior" onclick="moverImagenes(-1, 'server')">&#10094;</button>
-                <button class="carrusel_boton carrusel_derecha" aria-label="Siguiente" onclick="moverImagenes(1, 'server')">&#10095;</button>
-            </div>
-            
-            <div class="carrusel">
-                <h3>Configuración - <span>Cliente</span></h3>
-                
-                <p class="carrusel_nota_print">El carrusel de imágenes no se puede enseñar en modo PDF, por favor consúltelo directamente en la <a href="ftp.html">página web</a>.</p>
-                <div class="carrusel_imagenes" id="carrusel_imagenes-cliente">
-                    <img class="carrusel_imagen" alt="Paso 1" src="../img/guides/filezilla_client/step1.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 2" src="../img/guides/filezilla_client/step2.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 3" src="../img/guides/filezilla_client/step3.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 4" src="../img/guides/filezilla_client/step4.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 5" src="../img/guides/filezilla_client/step5.png" onclick="agrandarImagen(this)">
-                    <img class="carrusel_imagen" alt="Paso 6" src="../img/guides/filezilla_client/step6.png" onclick="agrandarImagen(this)">
-                </div>
-                <button class="carrusel_boton carrusel_izquierda" aria-label="Anterior" onclick="moverImagenes(-1, 'cliente')">&#10094;</button>
-                <button class="carrusel_boton carrusel_derecha" aria-label="Siguiente" onclick="moverImagenes(1, 'cliente')">&#10095;</button>
-            </div>
-
-            
-            <div id="fondo-agrandado" class="carrusel_fondo-agrandado" onclick="cerrarImagen()"></div>
             <!-- ......................................................... -->
+
+            <h1>Servicios FTP</h1>
+            <p class="Resumen_Titulo">File Transfer Protocol</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>VSFTPD</h2>
+            <p class="Resumen_Titulo">Servidor FTP - Linux</p>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+                <div>
+                    <h3>Instalación</h3>
+
+                    <p>Hay que instalar el servicio correspondiente en el servidor:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y vsftpd</code></pre>
+
+                    <p class="Expl">Al instalarlo se crea un usuario <span class="span_contenido" translate="no">ftp</span> automáticamente, que se incluye en el grupo <span class="span_contenido" translate="no">ftp</span>.</p>
+                    <p class="Expl">También crea el directorio <span class="span_url" translate="no">/srv/ftp</span>, que su propietario es <span class="span_contenido" translate="no">root</span> y su grupo <span class="span_contenido" translate="no">ftp</span>. Sirve como directorio para los usuarios anónimos.</p>
+                </div>
+
+                <div>
+                    <h3>Comprobación</h3>
+
+                    <p>Hay que comprobar que el usuario y grupo llamados <span class="span_contenido" translate="no">ftp</span> existen y que el directorio home del usuario es <span class="span_url" translate="no">/srv/ftp</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">cat /etc/passwd | grep ftp</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">cat /etc/group | grep ftp</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">ls /srv/ftp</code></pre>
+                </div>
+
+                <div>
+                    <h3>Ficheros importantes</h3>
+
+                    <p>Algunos de los siguientes ficheros pueden no estar creados por defecto, en ese caso deberían crearse si se necesitan:</p>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/vsftpd.conf</code></pre></td>
+                                <td>Fichero de configuración</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/ftpusers</code></pre></td>
+                                <td>Lista de usuarios del sistema <b>excluidos</b> paras iniciar sesión</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/vsftpd.user_list</code></pre></td>
+                                <td>
+                                    Lista de usuarios del sistema <b>excluidos</b> paras iniciar sesión, pero también se puede <b>permitir</b> si en la configuración está:
+                                    <span class="span_contenido" translate="no">userlist_deny=NO</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/etc/vsftpd.chroot_list</code></pre></td>
+                                <td>
+                                    Usuarios que no están enjaulados si lo siguiente está en la configuración:
+                                    <br><span class="span_contenido" translate="no">chroot_local_user=YES</span>, <span class="span_contenido" translate="no">chroot_list_enable=YES</span>, 
+                                    <br><span class="span_contenido" translate="no">chroot_list_file=[ruta]</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">/var/log/vsftpd.log</code></pre></td>
+                                <td>Para ver los registros de accesos al servidor</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Gestión del servicio</h3>
+
+                    <p>Iniciar el servidor:</p>
+                    <pre class="codigo" translate="no"><code class="bash">service vsftpd start</code></pre>
+                    
+                    <p>Comprobar el estado del servidor:</p>
+                    <pre class="codigo" translate="no"><code class="bash">service vsftpd status</code></pre>
+                </div>
+
+                <div>
+                    <h3>Directivas de: <span translate="no">/etc/vsftpd.conf</span></h3>
+
+                    <p>Activar los usuario anónimos ("ftp" o "anonymous"). Su carpeta home será <span class="span_url" translate="no">/srv/ftp</span>, de solo lectura:</p>
+                    <pre class="codigo" translate="no"><code class="bash">anonymous_enable=YES</code></pre>
+
+                    <p>
+                        Permite la <b>conexión con usuarios del sistema</b>. Su directorio personal será el mismo directorio que tenga en el sistema operativo.
+                        Por defecto no están enjaulados:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash">local_enable=YES</code></pre>
+
+                    <p>Permitir <b>escritura</b>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">write_enable=YES</code></pre>
+
+                    <p>Mensaje de <b>bienvenida</b>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ftpd_banner="Mensaje con espacios"</code></pre>
+
+                </div>
+                
+                <div>
+                    <h3>Como enjaular usuarios</h3>
+
+                    <p>Enjaular a todos los usuarios locales - <span class="span_url" translate="no">/etc/vsftpd.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">chroot_local_user=YES</code></pre>
+
+                    <p>Enjaular a un usuario local específico - <span class="span_url" translate="no">/etc/vsftpd.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">chroot_local_user=NO
+    allow_writeable_chroot=YES
+    chroot_list_enable=YES
+    chroot_list_file=/etc/vsftpd.chroot_list</code></pre>
+                    <p class="Expl">Lista de usuarios a enjaular - <span class="span_url" translate="no">/etc/vsftpd.chroot_list</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">Nombre_usuario_1
+    Nombre_usuario_2
+    ...</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Práctica de ejemplo</h3>
+
+                    <p>1. Meter 3 ficheros en <span class="span_url" translate="no">/srv/ftp</span>.</p>
+                    
+                    <p>2. Crear una conexión al servidor con el usuario "ftp" y descargar un fichero al <b>escritorio</b> local.</p>
+                    <pre class="codigo" translate="no"><code class="bash">ftp [IP]</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">get [Nombre_fichero] /home/[Nombre_usuario]/Escritorio</code></pre>
+                    
+                    <p>3. Crear una conexión al servidor con un nuevo usuario del sistema y comprobar:</p>
+
+                    <ul>
+                        <li>Que me deja iniciar sesión.</li>
+
+                        <li>
+                            Que puedo subir un fichero al servidor con el siguiente comando:
+                            <pre class="codigo" translate="no"><code class="bash">put [Nombre_fichero]</code></pre>
+                        </li>
+
+                        <li>
+                            Que puedo subir un fichero al escritorio del compañero:
+                            <pre class="codigo" translate="no"><code class="bash">put [Nombre_fichero] /home/[Usuario_compañero]/Escritorio</code></pre>
+                            <p class="Expl">El usuario debe tener permisos en la carpeta de destino.</p>
+                        </li>
+                    </ul>
+                    
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Cliente FTP</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <div class="parte1">
+
+                <div>
+                    <h3>Como conectarse con FTP</h3>
+
+                    <p>Con el siguiente comando se puede crear una conexión FTP al sistema remoto:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ftp [IP_servidor] (Puerto)</code></pre>
+                    <p class="Expl">Para autentificarse, el sistema pedirá un usuario y contraseña.</p>
+                    
+                </div>
+
+                <div>
+                    <h3>Comandos más importantes para FTP</h3>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+                            <tr>
+                                <td><pre translate="no"><code class="bash">ls</code></pre></td>
+                                <td>Listar el contenido del directorio.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">cd</code></pre></td>
+                                <td>Cambiar de directorio.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">!cd</code></pre></td>
+                                <td>Cambiar de directorio del sistema local (no el servidor).</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">get</code></pre></td>
+                                <td>Descargar un fichero del servidor.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">put</code></pre></td>
+                                <td>Enviar un fichero al servidor.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">pwd</code></pre></td>
+                                <td>Ver directorio actual.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">rm</code></pre></td>
+                                <td>Eliminar un fichero.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">!ls</code></pre></td>
+                                <td>Listar ficheros del sistema local (no el servidor).</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">mkdir</code></pre></td>
+                                <td>Crear una carpeta.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">!mkdir</code></pre></td>
+                                <td>Crear una carpeta en el sistema local (no el servidor).</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">bye</code></pre></td>
+                                <td>Cerrar una conexión FTP.</td>
+                            </tr>
+                            <tr>
+                                <td><pre translate="no"><code class="bash">?</code></pre></td>
+                                <td>Todos los comandos disponibles.</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                </div>
+
+            </div>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>FILEZILLA</h2>
+            <p class="Resumen_Titulo">Servidor FTP - Windows y/o Linux</p>
+            <hr>
+            <!-- ......................................................... -->
+            <div class="parte1">
+                <!-- ......................................................... -->
+                <div class="BotonPersonalizadoDIV FTP_Botones_Externos">
+                    <a class="Boton_Personalizado_Texto" href="https://filezilla-project.org/download.php?platform=win64&type=server" target="_blank">
+                        <p class="TextoRelacionado">Filezilla Server</p>
+                        <p class="BotonFlecha"><span>↗</span></p>
+                    </a>
+                    <a class="Boton_Personalizado_Texto" href="https://filezilla-project.org/download.php?platform=win64" target="_blank">
+                        <p class="TextoRelacionado">Filezilla Client</p>
+                        <p class="BotonFlecha"><span>↗</span></p>
+                    </a>
+                </div>
+                
+                <div class="carrusel">
+                    <h3>Configuración - <span>Servidor</span></h3>
+
+                    <p class="carrusel_nota_print">El carrusel de imágenes no se puede enseñar en modo PDF, por favor consúltelo directamente en la <a href="ftp.html">página web</a>.</p>
+                    <div class="carrusel_imagenes" id="carrusel_imagenes-server">
+                        <img class="carrusel_imagen" alt="Paso 1" src="../img/guides/filezilla_server/step1.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 2" src="../img/guides/filezilla_server/step2.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 3" src="../img/guides/filezilla_server/step3.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 4" src="../img/guides/filezilla_server/step4.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 5" src="../img/guides/filezilla_server/step5.png" onclick="agrandarImagen(this)">
+                    </div>
+                    <button class="carrusel_boton carrusel_izquierda" aria-label="Anterior" onclick="moverImagenes(-1, 'server')">&#10094;</button>
+                    <button class="carrusel_boton carrusel_derecha" aria-label="Siguiente" onclick="moverImagenes(1, 'server')">&#10095;</button>
+                </div>
+                
+                <div class="carrusel">
+                    <h3>Configuración - <span>Cliente</span></h3>
+                    
+                    <p class="carrusel_nota_print">El carrusel de imágenes no se puede enseñar en modo PDF, por favor consúltelo directamente en la <a href="ftp.html">página web</a>.</p>
+                    <div class="carrusel_imagenes" id="carrusel_imagenes-cliente">
+                        <img class="carrusel_imagen" alt="Paso 1" src="../img/guides/filezilla_client/step1.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 2" src="../img/guides/filezilla_client/step2.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 3" src="../img/guides/filezilla_client/step3.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 4" src="../img/guides/filezilla_client/step4.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 5" src="../img/guides/filezilla_client/step5.png" onclick="agrandarImagen(this)">
+                        <img class="carrusel_imagen" alt="Paso 6" src="../img/guides/filezilla_client/step6.png" onclick="agrandarImagen(this)">
+                    </div>
+                    <button class="carrusel_boton carrusel_izquierda" aria-label="Anterior" onclick="moverImagenes(-1, 'cliente')">&#10094;</button>
+                    <button class="carrusel_boton carrusel_derecha" aria-label="Siguiente" onclick="moverImagenes(1, 'cliente')">&#10095;</button>
+                </div>
+
+                
+                <div id="fondo-agrandado" class="carrusel_fondo-agrandado" onclick="cerrarImagen()"></div>
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
         </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides.js"></script>
     </body>
 </html>

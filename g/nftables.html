@@ -17,600 +17,598 @@ Código por byAd12
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
-    </head>
-    <body>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <script src="../resources/guides_menu_bar.js"></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
+
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h1>nftables</h1>
-        <p class="Resumen_Titulo">Firewall para Linux</p>
-        <p id="Creditos_Inicio" class="Oculto">none</p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Índice</h2>
-        <hr>
-        <div class="parte1 Parte1Indice">
-            <div>
-                <script src="../resources/guides_automatic_index.js"></script>
-                <nav id="indice-auto"></nav>
-            </div>
-        </div>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Básico</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
 
-            <div>
-                <h3>Requisitos previos</h3>
-
-                <p>En el equipo que actuará como firewall se deberá tener un hostname único y un registro en <span class="span_url" translate="no">/etc/hosts</span> que apunte de <span class="span_url" translate="no">127.0.0.1</span> a su propio hostname.</p>
-
-                <p>También debe tener una IP estática, que se puede configurar en el fichero <span class="span_url" translate="no">/etc/netplan/00-installer-config.yml</span>.</p>
-                <p class="Expl">El siguiente ejemplo de configuración implica 2 interfaces de red, donde <span class="span_contenido" translate="no">enp0s3</span> está conectado a internet y <span class="span_contenido" translate="no">enp0s4</span> estña conectado a una red interna:</p>
-                <pre class="codigo" translate="no"><code class="yml">network:
-  ethernets:
-    enp0s3:
-      addresses:
-        - IP_ESTÁTICA/MÁSCARA_CIDR
-      routes:
-        - to: default
-          via: IP_GATEWAY
-      nameservers:
-        addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2, ...]
-    enp0s4:
-      addresses:
-        - IP_ESTÁTICA/MÁSCARA_CIDR
-  version: 2</code></pre>
-                <p class="Expl">Puedes configurar una segunda IP en una interfaz con una nueva línea:</p>
-                <pre class="codigo" translate="no"><code class="yml">      addresses:
-        - IP_ESTÁTICA_1/MÁSCARA_CIDR
-        - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
-                <p class="Expl">Para aplicar la configuración del fichero hay que ejecutar el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">netplay apply</code></pre>
-
-                <p class="Expl">Para verificar que se configuró correctamente hay que mirar la configuración de cada interfaz:</p>
-                <pre class="codigo" translate="no"><code class="bash">ip a show dev INTERFAZ</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Instalación y configuración</h3>
-
-                <p>En el equipo que actuará como firewall se deberá actualizar e instalar el siguiente paquete:</p>
-                <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                <pre class="codigo" translate="no"><code class="bash">apt-get install -y nftables</code></pre>
-
-                <p>
-                    El servicio <span class="span_contenido" translate="no">nftables</span> es el encargado de aplicar las reglas en el equipo.
-                    Se debe configurar que se inicie el servicio al arrancar el sistema:
-                </p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl enable --now nftables</code></pre>
-
-                <p>Para que el firewall pueda enrutar paquetes en distintas redes hay que añadir la siguiente línea al final del fichero <span class="span_url" translate="no">/etc/sysctl.d/iprouting.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="bash">net.ipv4.ip_forward=1</code></pre>
-                <p class="Expl">Tras modificar el fichero hay que ejecutar el siguiente comando, que verificará si se cargó el parámetro configurado:</p>
-                <pre class="codigo" translate="no"><code class="bash">sysctl net.ipv4.ip_forward</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Fichero de configuración</h3>
-                
-                <p>Las reglas de nftables se almacenan en un fichero <span class="span_url" translate="no">.conf</span>, normalmente en <span class="span_url" translate="no">/etc/nftables.conf</span>.</p>
-                
-                <p>Tras realizar cualquier cambio en <span class="span_url" translate="no">/etc/nftables.conf</span>, es necesario recargar la configuración del servicio para que la nueva configuración se aplique:</p>
-                <pre class="codigo" translate="no"><code class="bash">systemctl reload nftables</code></pre>
-                <p class="Expl">Si la configuración se encuentra en un fichero <span class="span_url" translate="no">.conf</span> diferente, hay que aplicar esta configuración con el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">nft -f [Ruta_fichero].conf</code></pre>
-
-                <p>Para verificar qué configuración se está aplicando actualmente en el sistema se puede utilizar el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
-
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Sintaxis del fichero de configuración</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-            <div>
-                <h3>Sintaxis básica</h3>
-
-                <p>El fichero <span class="span_url" translate="no">/etc/nftables.conf</span> tiene la siguiente configuración por defecto:</p>
-                <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
-
-flush ruleset
-
-table inet filter {
-        chain input {
-                type filter hook input priority filter;
-        }
-        chain forward {
-                type filter hook forward priority filter;
-        }
-        chain output {
-                type filter hook output priority filter;
-        }
-}</code></pre>
-
-                <p>La línea con <span class="span_contenido" translate="no">flush ruleset</span> indica que se debe eliminar todas las reglas del firewall en memoria.</p>
-
-                <p>
-                    Aquí se definen 3 cadenas:
-                    <a href="#reglas-tipicas-para-la-cadena-input">input</a>, <a href="#reglas-tipicas-para-la-cadena-forward">forward</a> y <a href="#reglas-tipicas-para-la-cadena-output">output</a>.
-                    Adicionalmente hay otras 2 cadenas: 
-                    <a href="#reglas-tipicas-para-la-cadena-prerouting">prerouting</a> y <a href="#reglas-tipicas-para-la-cadena-postrouting">postrouting</a>
-                    (cada enlace explica reglas típicas de cada cadena).
-                </p>
-                <p class="Expl">Puedes ver un esquema del flujo de paquetes entre las cadenas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks" target="_blank">wiki.nftables.org</a>.</p>
-
-                <p>Cada cadena tiene varias configuraciones por defecto:</p>
-                <ul>
-                    <li><span class="span_contenido" translate="no">type</span> - Define las acciones que admite: <span class="span_contenido" translate="no">filter</span> (filtrar paquetes).</li>
-                    <li><span class="span_contenido" translate="no">hook</span> - El hook del kernel donde se conecta la cadena: <span class="span_contenido" translate="no">input</span>, <span class="span_contenido" translate="no">forward</span>, <span class="span_contenido" translate="no">output</span>, ...</li>
-                    <li><span class="span_contenido" translate="no">priority</span> - El orden de ejecución frente a otras cadenas en el mismo hook: <span class="span_contenido" translate="no">filter</span> (valor 0).</li>
-                </ul>
-
-                <p>Para no aplicar la configuración de una línea (comentario) hay que poner un <span class="span_contenido" translate="no">#</span> delante de esa línea.</p>
-
-            </div>
-
-            <div>
-                <h3>Política de descarte</h3>
-
-                <p>Por defecto todas las cadenas tienen como politica aceptar todos los paquetes que reciben (<span class="span_contenido" translate="no">policy accept</span>).</p>
-                
-                <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">forward</span>:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-    type filter hook CADENA priority filter; policy drop;
-}</code></pre>
-                <p class="Expl">Se recomienda tener <span class="span_contenido" translate="no">policy drop</span> en todas las cadenas.</p>
-
-                <p>Si se añade una línea con solo <span class="span_contenido" translate="no">accept</span>, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
-
-                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-    type filter hook CADENA priority filter; policy drop;
-    # ...
-    accept
-}</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Como añadir una regla</h3>
-
-                <p>Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-    type filter hook CADENA priority filter; policy drop;
-    # (Pon aquí las reglas que permitan el tráfico)
-    # ...
-}</code></pre>
-                <p class="Expl">Puedes ver todas las reglas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes" target="_blank">wiki.nftables.org</a>.</p>
-
-                <h4>Valores de un paquete:</h4>
-
-                <p>En cada regla se pueden comparar valores del paquete con otro valor y, si cumple la condición, se aceptará o denegará el paquete:</p>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">ip saddr</code></pre></td>
-                            <td>Devuelve la IP de origen del paquete.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">ip daddr</code></pre></td>
-                            <td>Devuelve la IP de destino del paquete.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">iifname</code></pre></td>
-                            <td>Devuelve el nombre de la interfaz por donde se recibió el paquete.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">icmp type</code></pre></td>
-                            <td>
-                                Devuelve si el paquetes es una solicitud (<span class="span_contenido" translate="no">echo-request</span>) o una respuesta (<span class="span_contenido" translate="no">echo-reply</span>).
-                                Para permitir un ping se deben permitir ambos.
-                            </td>
-                        </tr>
-
-                    </table>
-
-                    <table class="TablaComandos UnicaColumna">
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">ct state</code></pre></td>
-                            <td>
-                                Devuelve el estado del paquete:
-                                <br><span class="span_contenido" translate="no">new</span> - Inicia una conexión.
-                                <br><span class="span_contenido" translate="no">established</span> - Forma parte de una conexión ya establecida.
-                                <br><span class="span_contenido" translate="no">related</span> - Inicia una conexión, pero se asocia a otra conexión.
-                                <br><span class="span_contenido" translate="no">invalid</span> - No pertenece a ninguna conexión y no es válido para iniciar una.
-                                <br><span class="span_contenido" translate="no">untracked</span> - El paquete fue marcado para que el sistema no rastree su estado.
-                            </td>
-                        </tr>
-
-                    </table>
-                
-                </div>
-
-                <h4>Comparadores:</h4>
-
-                <p>Hay distintos comparadores que permiten verificar si una condición se cumple o no:</p>
-
-                <div class="TablaDivScroll">
-                    <table class="TablaComandos">
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">valor1 valor2</code></pre></td>
-                            <td>Devuelve verdadero si ambos valores son iguales.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">valor1 { valor2, valor3 }</code></pre></td>
-                            <td>Devuelve verdadero si el valor1 es valor2 o valor3.</td>
-                        </tr>
-
-                        <tr>
-                            <td><pre translate="no"><code class="conf">valor1 != valor2</code></pre></td>
-                            <td>Devuelve verdadero si ambos valores son distintos.</td>
-                        </tr>
-
-                    </table>
-                
-                </div>
-
-                <h4>Registrar los paquetes en los registros del sistema:</h4>
-
-                <p>Al final de la regla se debe indicar si se acepta (<span class="span_contenido" translate="no">accept</span>) o deniega (<span class="span_contenido" translate="no">drop</span>) el paquete que cumpla esta regla.</p>
-
-                <p>Se puede indicar <span class="span_contenido" translate="no">log</span> antes de <span class="span_contenido" translate="no">accept</span>/<span class="span_contenido" translate="no">drop</span> para que los paquetes que cumplan la condición se registren en <span class="span_url" translate="no">/var/log/syslog</span>.</p>
-
-                <p>Después de <span class="span_contenido" translate="no">log</span> se puede indicar <span class="span_contenido" translate="no">prefix "MENSAJE"</span>, que añadirá ese mensaje en el registro para poder ser identificado fácilmente y filtrado.</p>
-
-                <p>Para ver los registros del sistema utiliza el siguiente comando:</p>
-                <pre class="codigo" translate="no"><code class="bash">tail -f /var/log/syslog</code></pre>
-
-                <h4>Como juntar varios comparadores en una regla:</h4>
-
-                <p>Cuando sea necesario comprobar varios valores para permitir o denegar un paquete se puede juntar varios comparadores separados por espacios como, por ejemplo:</p>
-
-                <pre class="codigo" translate="no"><code class="conf">iifname enp0s10 ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept</code></pre>
-                <p class="Expl">En este ejemplo se deben cumplir las 2 condiciones para aceptar el paquete y ser registrado en los registros del sistema.</p>
-
-                <h4>Ejemplo de una cadena con varias reglas:</h4>
-
-                <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-    type filter hook CADENA priority filter; policy drop;
-    
-    ct state { established, related } accept
-    ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
-    iifname enp0s10 log prefix "Se deniega enp0s10" drop
-}</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Como crear definiciones</h3>
-
-                <p>Una definición permite asignarle un nombre a un valor como, por ejemplo, "IP_servidor" a la IP <a>172.30.1.11</a>.</p>
-
-                <p>Al principio de un fichero de configuración puedes crear estas definiciones con el siguiente formato:</p>
-                <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
-
-define NOMBRE_DEFINICION_1 = VALOR
-define NOMBRE_DEFINICION_2 = VALOR
-# ...
-
-table inet filter {
-    # (cadenas)
-}</code></pre>
-                <p class="Expl">El valor no tiene que estar entre comillas.</p>
-
-                <p>Recuerda que puedes asignar varios valores en una definición utilizando los corchetes y separando los valores entre comas:</p>
-                <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION = { VALOR_1, VALOR_2, ... }</code></pre>
-
-                <p>Para llamar a una definición hay que poner el símbolo <span class="span_contenido" translate="no">$</span> antes del nombre asignado a la definición como, por ejemplo, en esta regla DNAT (<span class="span_contenido" translate="no">prerouting</span>):</p>
-                <pre class="codigo" translate="no"><code class="conf">iifname $if_internet ip daddr $ip_servicios tcp dport $puerto_http log prefix "NAT WWW" dnat to $servidor_web:80</code></pre>
-
-                <p>Para verificar que las definiciones funcionan correctamente hay que ejecutar este comando tras recargar la configuración del servicio, que devolverá la configuración aplicada sin el nombre de las definiciones:</p>
-                <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Como separar la configuración en varios ficheros</h3>
-
-                <p>
-                    Puedes separar cualquier parte de la configuración (siempre manteniendo la lógica y formato) del fichero principal 
-                    <span class="span_url" translate="no">/etc/nftables.conf</span> en otros ficheros con extensión <span class="span_url" translate="no">.conf</span> 
-                    y luego incluir todos estos ficheros con <span class="span_contenido" translate="no">include</span> seguido de la ruta del fichero a incluir entre comillas
-                    en <span class="span_url" translate="no">/etc/nftables.conf</span>.
-                </p>
-
-                <p>
-                    Las definiciones (<span class="span_contenido" translate="no">define</span>) pueden situarse en cualquier fichero y ser utilizadas en otros ficheros
-                    ya que <span class="span_contenido" translate="no">include</span> unifica todos los ficheros en uno solo.
-                </p>
-
-                <h4>Automatizar una copia de seguridad:</h4>
-                <p>Si se indica a cada fichero un nombre común como <span class="span_url" translate="no">nf-XXX.conf</span>, será mas fácil realizar copias de seguridad de las reglas.</p>
-                <p>El siguiente conjunto de comandos permite realizar una copia de seguridad de todos los archivos .conf de nftables con solo indicar la ruta donde se desea guardar la copia de seguridad:</p>
-                <pre class="codigo" translate="no"><code class="bash">ruta_nf="/backup/nftables"; mkdir -p $ruta_nf && echo -e "ELIMINANDO FICHEROS ANTIGUOS...\n" && rm nf* >/dev/null 2>&1; echo "OBTENIENDO LOS FICHEROS CON SCP:" && scp fw03-root:/etc/nf-* $ruta_nf && scp fw03-root:/etc/nftables.conf $ruta_nf && echo -e "\nVERIFICACIÓN:" && ls -l $ruta_nf</code></pre>
-
-                <h4>Ejemplo de una configuración segmentada:</h4>
-                <p>Fichero <span class="span_url" translate="no">/etc/nftables.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
-
-flush ruleset
-
-include "/etc/nf-define.conf"
-
-table inet filter {
-    include "/etc/nf-prerouting.conf"
-}</code></pre>
-                <p>Fichero <span class="span_url" translate="no">/etc/nf-prerouting.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain prerouting {
-    type nat hook prerouting priority dstnat;
-    # ...
-}</code></pre>
-                <p>Fichero <span class="span_url" translate="no">/etc/nf-define.conf</span>:</p>
-                <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION_1 = VALOR
-define NOMBRE_DEFINICION_2 = VALOR
-# ...</code></pre>
-
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <h2>Configuración de reglas específicas</h2>
-        <hr>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        
-        <div class="parte1">
-
-            <div>
-                <h3>Reglas típicas para la cadena PREROUTING</h3>
-
-
-                <p>
-                    En la cadena <span class="span_contenido" translate="no">prerouting</span> se suele configurar DNAT, que permite cambiar la dirección IP de destino de los paquetes
-                    que lleguen a un determinado puerto del firewall.
-                </p>
-                <p>Se suele configurar una IP secundaria con Netplan en el Firewall para poder segmentar correctamente varias reglas de DNAT.</p>
-
-                <h4>Formato de una regla DNAT:</h4>
-                <pre class="codigo" translate="no"><code class="conf">table inet filter {
-    # (las otras cadenas)
-    chain prerouting { 
-        type nat hook prerouting priority dstnat;
-
-        iifname INTERFAZ_ORIGEN ip daddr IP_DESTINO tcp dport PUERTO_DESTINO dnat to NUEVA_IP:PUERTO_DESTINO
-    }
-}</code></pre>
-
-                <h4>Ejemplos de reglas DNAT:</h4>
-
-                <p>El cliente accede a <a>192.168.202.43:80</a> y el Firewall cambia esta IP de destino por <a>172.30.1.11:80</a>:</p>
-                <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 80 log prefix "NAT WWW" dnat to 172.30.1.11:80</code></pre>
-
-                <p>El cliente solicita un recurso DNS a <a>192.168.202.43:53</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:53</a>:</p>
-                <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 udp dport 53 log prefix "NAT DNS" dnat to 172.30.1.12:53</code></pre>
-
-                <p>El cliente solicita una conexión SSH a <a>192.168.202.43:44444</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:22</a>:</p>
-                <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 44444 log prefix "NAT SSH a DNS" dnat to 172.30.1.12:22</code></pre>
-                
-                <h4>Qué ocurre al escanear el Firewall con Nmap:</h4>
-
-                <p>Un escaneo de Nmap contra el firewall devolverá:</p>
-                <ul>
-                    <li>Los puertos del equipo que estén expuestos por alguna regla del firewall en la cadena <span class="span_contenido" translate="no">input</span>.</li>
-                    <li>Los puertos de reglas DNAT en la cadena <span class="span_contenido" translate="no">prerouting</span>, que devolverán el servicio y la versión de los puertos a los que apuntan estas reglas.</li>
-                </ul>
-                <pre class="codigo" translate="no"><code class="bash">nmap -Pn 192.168.202.43</code></pre>
-
-
-            </div>
-
-            <div>
-                <h3>Reglas típicas para la cadena POSTROUTING</h3>
-
-                <p>
-                    En la cadena <span class="span_contenido" translate="no">postrouting</span> se suele configurar MASQUERADE, que permite cambiar la IP de origen de los paquete
-                    que lleguen a un determinado puerto del firewall.
-                </p>
-
-                <h4>Formato de una regla MASQUERADE:</h4>
-                <pre class="codigo" translate="no"><code class="conf">table inet filter {
-    # (las otras cadenas)
-    chain postrouting {
-        type nat hook postrouting priority srcnat;
-        oif "INTERFAZ_DESTINO" masquerade
-    }
-}</code></pre>
-                
-            </div>
-
-            <div>
-                <h3>Reglas típicas para la cadena INPUT</h3>
-
-                <p>
-                    En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar reglas para filtrar los paquetes que salen del propio equipo del firewall.
-                </p>
-
-                <p>La política de <span class="span_contenido" translate="no">input</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain input {
-    type filter hook input priority filter; policy drop;
-    # El resto de reglas aquí
-}</code></pre>
-
-                <h4>Permitir tráfico relacionado:</h4>
-                <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
-                <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
-
-                <h4>Permitir sesiones SSH al propio firewall:</h4>
-                <p>
-                    Para poder configurar el firewall de forma remota con SSH hay que crear una regla lo más específica posible que solo permita acceder 
-                    al puerto 22/TCP, filtrando la interfaz de origen y la IP del equipo autorizado:
-                </p>
-                <pre class="codigo" translate="no"><code class="conf">iifname NOMBRE_INTERFAZ ip saddr IP_PERMITIDA tcp dport 22 ct state new accept</code></pre>
-
-                <h4>Permitir tráfico de loopback:</h4>
-                <p>Es importante permitir el tráfico interno (loopback) del propio firewall, para no bloquear comunicaciones entre programas:</p>
-                <pre class="codigo" translate="no"><code class="conf">iifname "lo" accept</code></pre>
-                
-            </div>
-
-            <div>
-                <h3>Reglas típicas para la cadena FORWARD</h3>
-
-                <p>
-                    En la cadena <span class="span_contenido" translate="no">forward</span> se configuran las reglas para los paquetes que atraviesan el firewall sin ser
-                    el propio firewall el destino final.
-                </p>
-
-                <p>La política de <span class="span_contenido" translate="no">forward</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain forward {
-    type filter hook forward priority filter; policy drop;
-    # El resto de reglas aquí
-}</code></pre>
-
-                <h4>Permitir tráfico relacionado y DNAT:</h4>
-                <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
-                <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
-
-                <p>Si se configuró <a href="#formato-de-una-regla-dnat">DNAT</a>, se debería permitir estos paquetes para que lleguen a su destino:</p>
-                <pre class="codigo" translate="no"><code class="conf">ct status dnat accept</code></pre>
-
-                <h4>Evitar el IP Spoofing:</h4>
-                <p>
-                    Para evitar el spoofing de direcciones IPs que no pertenecen a una red específica, habria que denegar todos los paquetes que lleguen a una interfaz
-                    específica y que <u>no</u> tengan una IP de origen dentro de una dirección de red específica:
-                </p>
-                <pre class="codigo" translate="no"><code class="conf">iif NOMBRE_INTERFAZ ip saddr != DIRECCIÓN_RED log prefix "Spoofing en NOMBRE_INTERFAZ" drop</code></pre>
-                <p class="Expl">Si configuras reglas para evitar el IP spoofing en cada interfaz, no hará falta verificar en cada regla si la IP es del rango correcto con <span class="span_contenido" translate="no">ip saddr DIRECCIÓN_RED</span>.</p>
-
-                <h4>Permitir consultas de los clientes a un servidor DNS interno:</h4>
-                <p>Con las siguientes 2 reglas se permite que los clientes puedan realizar consultas DNS con TCP y UDP al servidor DNS (puerto 53):</p>
-                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
-iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
-                <p class="Expl">Si se configuró <span class="span_contenido" translate="no">ct state established,related accept</span> se permitirá que el servidor responda a cada consulta.</p>
-                <p class="Expl">
-                    Ten en cuenta que no solo los clientes deben de poder resolver las consultas.
-                    Ciertos servidores también deben ser capaz de resolver con DNS.
-                </p>
-
-                <p>El problema es que con solo esas 2 reglas, el servidor DNS podrá resolver consultas de zonas en las que está autorizado.</p>
-                <p>
-                    Si intenta resolver una consulta con un reenviador DNS no podrá a no ser que se añada las siguientes reglas, 
-                    que permiten el tráfico de ese servidor DNS interno a cualquier otro servidor DNS, siempre y cuando se utilice el puerto 53:
-                </p>
-                <pre class="codigo" translate="no"><code class="conf">ip saddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
-ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
-
-                <h4>Permitir consultas de los clientes a servidores HTTP/S:</h4>
-                <p>Con la siguiente regla se permite que los clientes puedan realizar solicitudes HTTP y HTTPS a cualquier servidor interno y externo:</p>
-                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES tcp dport { 80, 443 } ct state new accept</code></pre>
-                <p class="Expl">
-                    Puedes añadir a la lista más puertos donde se alojen páginas web, como el 8080, 8000, etc.
-                    Por seguridad, no se suele incluir HTTP (80).
-                </p>
-
-                <p>Aunque se permita el acceso a todas las páginas HTTP/S, puede ser últil añadir una regla que cuente las visitas de los clientes a un sitio web (<span class="span_contenido" translate="no">counter</span>):</p>
-                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_WEB tcp dport { 80, 443 } ct state new log prefix "Acceso a las web X" counter accept</code></pre>
-                <p class="Expl">Con el siguiente comando podrás ver la cantidad de paquetes (visitas) que se aceptaron con esa regla y los bytes procesados (se reinicia al recargar el servicio):</p>
-                <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
-                <p class="Expl">Ten en cuenta que solo contará la primera solicitud de una conexión si antes de esta regla está configurado <span class="span_contenido" translate="no">ct state established,related accept</span>.</p>
-
-                <h4>Permitir conexiones FTP:</h4>
-                <p>Con la siguiente regla se permite que los clientes puedan realizar una conexión FTP a un servidor FTP específico:</p>
-                <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_FTP tcp dport 21 ct state new accept</code></pre>
-                <p class="Expl">Elimina <span class="span_contenido" translate="no">ip daddr IP_SERVIDOR_FTP</span> para que se permita conexiones FTP a cualquier servidor interno y externo.</p>
-                <p>El puerto 21 permite crear la conexión sin problema, pero para la transmisión de datos se necesita crear otra conexión (servidor → cliente).</p>
-                <p>
-                    Para permitir esa segunda conexión necesaria hay que añadir una nueva tabla <span class="span_contenido" translate="no">ftp_helper</span> fuera de la tabla <span class="span_contenido" translate="no">filter</span>.
-                    Esta tabla utiliza un helper que es capaz de detectar conexiones FTP relacionadas y permitirlas:
-                </p>
-                <pre class="codigo" translate="no"><code class="conf">table inet ftp_helper {
-    ct helper conexion-ftp {
-        type "ftp" protocol tcp
-    }
-    chain prerouting {
-        type filter hook prerouting priority raw; policy accept;
-        tcp dport 21 ct helper set "conexion-ftp"
-    }
-}</code></pre>
-
-            </div>
-
-            <div>
-                <h3>Reglas típicas para la cadena OUTPUT</h3>
-
-                <p>
-                    En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar reglas para filtrar los paquetes que lleguen al propio equipo del firewall.
-                </p>
-
-                <p>La política de <span class="span_contenido" translate="no">output</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
-                <pre class="codigo" translate="no"><code class="conf">chain output {
-    type filter hook output priority filter; policy drop;
-    # El resto de reglas aquí
-}</code></pre>
-
-                <h4>Permitir tráfico relacionado:</h4>
-                <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
-                <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
-                <p class="Expl">Si se <a href="#permitir-sesiones-ssh-al-propio-firewall">configuró en input las sesiones SSH</a>, esta regla también permitirá el tráfico relacionado de esa sesión SSH.</p>
-
-                <h4>Permitir tráfico de loopback:</h4>
-                <p>Es importante permitir el tráfico interno (loopback) del propio firewall, para no bloquear comunicaciones entre programas:</p>
-                <pre class="codigo" translate="no"><code class="conf">oifname "lo" accept</code></pre>
-
-                <h4>Permitir consultas DNS:</h4>
-                <p>Para que el firewall pueda resolver dominios con DNS hay que permitir el tráfico al puerto 53/UDP:</p>
-                <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
-
-                <h4>Permitir consultas HTTP/S:</h4>
-                <p>Para que el firewall pueda utilizar el comando APT habría que permitir el tráfico al puerto 80/TCP y 443/TCP:</p>
-                <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
-                
-            </div>
-
-        </div>
-
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
-        <hr>
-        <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
-        <!-- ......................................................... -->
-        <!-- ......................................................... -->
         <script src="../resources/guides.js"></script>
+    </head>
+
+    <body>
+        <div class="indice_lateral">
+            <h2>Índice</h2>
+            <script src="../resources/guides_automatic_index.js"></script>
+            <nav id="indice-auto"></nav>
+        </div>
+
+        <div class="contenido_guia">
+            
+            <script src="../resources/guides_menu_bar.js"></script>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <h1>nftables</h1>
+            <p class="Resumen_Titulo">Firewall para Linux</p>
+            <p id="Creditos_Inicio" class="Oculto">none</p>
+            <h2>Básico</h2>
+            <hr>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Requisitos previos</h3>
+
+                    <p>En el equipo que actuará como firewall se deberá tener un hostname único y un registro en <span class="span_url" translate="no">/etc/hosts</span> que apunte de <span class="span_url" translate="no">127.0.0.1</span> a su propio hostname.</p>
+
+                    <p>También debe tener una IP estática, que se puede configurar en el fichero <span class="span_url" translate="no">/etc/netplan/00-installer-config.yml</span>.</p>
+                    <p class="Expl">El siguiente ejemplo de configuración implica 2 interfaces de red, donde <span class="span_contenido" translate="no">enp0s3</span> está conectado a internet y <span class="span_contenido" translate="no">enp0s4</span> estña conectado a una red interna:</p>
+                    <pre class="codigo" translate="no"><code class="yml">network:
+    ethernets:
+        enp0s3:
+        addresses:
+            - IP_ESTÁTICA/MÁSCARA_CIDR
+        routes:
+            - to: default
+            via: IP_GATEWAY
+        nameservers:
+            addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2, ...]
+        enp0s4:
+        addresses:
+            - IP_ESTÁTICA/MÁSCARA_CIDR
+    version: 2</code></pre>
+                    <p class="Expl">Puedes configurar una segunda IP en una interfaz con una nueva línea:</p>
+                    <pre class="codigo" translate="no"><code class="yml">      addresses:
+            - IP_ESTÁTICA_1/MÁSCARA_CIDR
+            - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
+                    <p class="Expl">Para aplicar la configuración del fichero hay que ejecutar el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">netplay apply</code></pre>
+
+                    <p class="Expl">Para verificar que se configuró correctamente hay que mirar la configuración de cada interfaz:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ip a show dev INTERFAZ</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Instalación y configuración</h3>
+
+                    <p>En el equipo que actuará como firewall se deberá actualizar e instalar el siguiente paquete:</p>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y nftables</code></pre>
+
+                    <p>
+                        El servicio <span class="span_contenido" translate="no">nftables</span> es el encargado de aplicar las reglas en el equipo.
+                        Se debe configurar que se inicie el servicio al arrancar el sistema:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl enable --now nftables</code></pre>
+
+                    <p>Para que el firewall pueda enrutar paquetes en distintas redes hay que añadir la siguiente línea al final del fichero <span class="span_url" translate="no">/etc/sysctl.d/iprouting.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="bash">net.ipv4.ip_forward=1</code></pre>
+                    <p class="Expl">Tras modificar el fichero hay que ejecutar el siguiente comando, que verificará si se cargó el parámetro configurado:</p>
+                    <pre class="codigo" translate="no"><code class="bash">sysctl net.ipv4.ip_forward</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Fichero de configuración</h3>
+                    
+                    <p>Las reglas de nftables se almacenan en un fichero <span class="span_url" translate="no">.conf</span>, normalmente en <span class="span_url" translate="no">/etc/nftables.conf</span>.</p>
+                    
+                    <p>Tras realizar cualquier cambio en <span class="span_url" translate="no">/etc/nftables.conf</span>, es necesario recargar la configuración del servicio para que la nueva configuración se aplique:</p>
+                    <pre class="codigo" translate="no"><code class="bash">systemctl reload nftables</code></pre>
+                    <p class="Expl">Si la configuración se encuentra en un fichero <span class="span_url" translate="no">.conf</span> diferente, hay que aplicar esta configuración con el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nft -f [Ruta_fichero].conf</code></pre>
+
+                    <p>Para verificar qué configuración se está aplicando actualmente en el sistema se puede utilizar el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
+
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Sintaxis del fichero de configuración</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Sintaxis básica</h3>
+
+                    <p>El fichero <span class="span_url" translate="no">/etc/nftables.conf</span> tiene la siguiente configuración por defecto:</p>
+                    <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
+
+    flush ruleset
+
+    table inet filter {
+            chain input {
+                    type filter hook input priority filter;
+            }
+            chain forward {
+                    type filter hook forward priority filter;
+            }
+            chain output {
+                    type filter hook output priority filter;
+            }
+    }</code></pre>
+
+                    <p>La línea con <span class="span_contenido" translate="no">flush ruleset</span> indica que se debe eliminar todas las reglas del firewall en memoria.</p>
+
+                    <p>
+                        Aquí se definen 3 cadenas:
+                        <a href="#reglas-tipicas-para-la-cadena-input">input</a>, <a href="#reglas-tipicas-para-la-cadena-forward">forward</a> y <a href="#reglas-tipicas-para-la-cadena-output">output</a>.
+                        Adicionalmente hay otras 2 cadenas: 
+                        <a href="#reglas-tipicas-para-la-cadena-prerouting">prerouting</a> y <a href="#reglas-tipicas-para-la-cadena-postrouting">postrouting</a>
+                        (cada enlace explica reglas típicas de cada cadena).
+                    </p>
+                    <p class="Expl">Puedes ver un esquema del flujo de paquetes entre las cadenas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks" target="_blank">wiki.nftables.org</a>.</p>
+
+                    <p>Cada cadena tiene varias configuraciones por defecto:</p>
+                    <ul>
+                        <li><span class="span_contenido" translate="no">type</span> - Define las acciones que admite: <span class="span_contenido" translate="no">filter</span> (filtrar paquetes).</li>
+                        <li><span class="span_contenido" translate="no">hook</span> - El hook del kernel donde se conecta la cadena: <span class="span_contenido" translate="no">input</span>, <span class="span_contenido" translate="no">forward</span>, <span class="span_contenido" translate="no">output</span>, ...</li>
+                        <li><span class="span_contenido" translate="no">priority</span> - El orden de ejecución frente a otras cadenas en el mismo hook: <span class="span_contenido" translate="no">filter</span> (valor 0).</li>
+                    </ul>
+
+                    <p>Para no aplicar la configuración de una línea (comentario) hay que poner un <span class="span_contenido" translate="no">#</span> delante de esa línea.</p>
+
+                </div>
+
+                <div>
+                    <h3>Política de descarte</h3>
+
+                    <p>Por defecto todas las cadenas tienen como politica aceptar todos los paquetes que reciben (<span class="span_contenido" translate="no">policy accept</span>).</p>
+                    
+                    <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">forward</span>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+        type filter hook CADENA priority filter; policy drop;
+    }</code></pre>
+                    <p class="Expl">Se recomienda tener <span class="span_contenido" translate="no">policy drop</span> en todas las cadenas.</p>
+
+                    <p>Si se añade una línea con solo <span class="span_contenido" translate="no">accept</span>, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
+
+                    <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+        type filter hook CADENA priority filter; policy drop;
+        # ...
+        accept
+    }</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Como añadir una regla</h3>
+
+                    <p>Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+        type filter hook CADENA priority filter; policy drop;
+        # (Pon aquí las reglas que permitan el tráfico)
+        # ...
+    }</code></pre>
+                    <p class="Expl">Puedes ver todas las reglas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes" target="_blank">wiki.nftables.org</a>.</p>
+
+                    <h4>Valores de un paquete:</h4>
+
+                    <p>En cada regla se pueden comparar valores del paquete con otro valor y, si cumple la condición, se aceptará o denegará el paquete:</p>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">ip saddr</code></pre></td>
+                                <td>Devuelve la IP de origen del paquete.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">ip daddr</code></pre></td>
+                                <td>Devuelve la IP de destino del paquete.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">iifname</code></pre></td>
+                                <td>Devuelve el nombre de la interfaz por donde se recibió el paquete.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">icmp type</code></pre></td>
+                                <td>
+                                    Devuelve si el paquetes es una solicitud (<span class="span_contenido" translate="no">echo-request</span>) o una respuesta (<span class="span_contenido" translate="no">echo-reply</span>).
+                                    Para permitir un ping se deben permitir ambos.
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <table class="TablaComandos UnicaColumna">
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">ct state</code></pre></td>
+                                <td>
+                                    Devuelve el estado del paquete:
+                                    <br><span class="span_contenido" translate="no">new</span> - Inicia una conexión.
+                                    <br><span class="span_contenido" translate="no">established</span> - Forma parte de una conexión ya establecida.
+                                    <br><span class="span_contenido" translate="no">related</span> - Inicia una conexión, pero se asocia a otra conexión.
+                                    <br><span class="span_contenido" translate="no">invalid</span> - No pertenece a ninguna conexión y no es válido para iniciar una.
+                                    <br><span class="span_contenido" translate="no">untracked</span> - El paquete fue marcado para que el sistema no rastree su estado.
+                                </td>
+                            </tr>
+
+                        </table>
+                    
+                    </div>
+
+                    <h4>Comparadores:</h4>
+
+                    <p>Hay distintos comparadores que permiten verificar si una condición se cumple o no:</p>
+
+                    <div class="TablaDivScroll">
+                        <table class="TablaComandos">
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">valor1 valor2</code></pre></td>
+                                <td>Devuelve verdadero si ambos valores son iguales.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">valor1 { valor2, valor3 }</code></pre></td>
+                                <td>Devuelve verdadero si el valor1 es valor2 o valor3.</td>
+                            </tr>
+
+                            <tr>
+                                <td><pre translate="no"><code class="conf">valor1 != valor2</code></pre></td>
+                                <td>Devuelve verdadero si ambos valores son distintos.</td>
+                            </tr>
+
+                        </table>
+                    
+                    </div>
+
+                    <h4>Registrar los paquetes en los registros del sistema:</h4>
+
+                    <p>Al final de la regla se debe indicar si se acepta (<span class="span_contenido" translate="no">accept</span>) o deniega (<span class="span_contenido" translate="no">drop</span>) el paquete que cumpla esta regla.</p>
+
+                    <p>Se puede indicar <span class="span_contenido" translate="no">log</span> antes de <span class="span_contenido" translate="no">accept</span>/<span class="span_contenido" translate="no">drop</span> para que los paquetes que cumplan la condición se registren en <span class="span_url" translate="no">/var/log/syslog</span>.</p>
+
+                    <p>Después de <span class="span_contenido" translate="no">log</span> se puede indicar <span class="span_contenido" translate="no">prefix "MENSAJE"</span>, que añadirá ese mensaje en el registro para poder ser identificado fácilmente y filtrado.</p>
+
+                    <p>Para ver los registros del sistema utiliza el siguiente comando:</p>
+                    <pre class="codigo" translate="no"><code class="bash">tail -f /var/log/syslog</code></pre>
+
+                    <h4>Como juntar varios comparadores en una regla:</h4>
+
+                    <p>Cuando sea necesario comprobar varios valores para permitir o denegar un paquete se puede juntar varios comparadores separados por espacios como, por ejemplo:</p>
+
+                    <pre class="codigo" translate="no"><code class="conf">iifname enp0s10 ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept</code></pre>
+                    <p class="Expl">En este ejemplo se deben cumplir las 2 condiciones para aceptar el paquete y ser registrado en los registros del sistema.</p>
+
+                    <h4>Ejemplo de una cadena con varias reglas:</h4>
+
+                    <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+        type filter hook CADENA priority filter; policy drop;
+        
+        ct state { established, related } accept
+        ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
+        iifname enp0s10 log prefix "Se deniega enp0s10" drop
+    }</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Como crear definiciones</h3>
+
+                    <p>Una definición permite asignarle un nombre a un valor como, por ejemplo, "IP_servidor" a la IP <a>172.30.1.11</a>.</p>
+
+                    <p>Al principio de un fichero de configuración puedes crear estas definiciones con el siguiente formato:</p>
+                    <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
+
+    define NOMBRE_DEFINICION_1 = VALOR
+    define NOMBRE_DEFINICION_2 = VALOR
+    # ...
+
+    table inet filter {
+        # (cadenas)
+    }</code></pre>
+                    <p class="Expl">El valor no tiene que estar entre comillas.</p>
+
+                    <p>Recuerda que puedes asignar varios valores en una definición utilizando los corchetes y separando los valores entre comas:</p>
+                    <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION = { VALOR_1, VALOR_2, ... }</code></pre>
+
+                    <p>Para llamar a una definición hay que poner el símbolo <span class="span_contenido" translate="no">$</span> antes del nombre asignado a la definición como, por ejemplo, en esta regla DNAT (<span class="span_contenido" translate="no">prerouting</span>):</p>
+                    <pre class="codigo" translate="no"><code class="conf">iifname $if_internet ip daddr $ip_servicios tcp dport $puerto_http log prefix "NAT WWW" dnat to $servidor_web:80</code></pre>
+
+                    <p>Para verificar que las definiciones funcionan correctamente hay que ejecutar este comando tras recargar la configuración del servicio, que devolverá la configuración aplicada sin el nombre de las definiciones:</p>
+                    <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Como separar la configuración en varios ficheros</h3>
+
+                    <p>
+                        Puedes separar cualquier parte de la configuración (siempre manteniendo la lógica y formato) del fichero principal 
+                        <span class="span_url" translate="no">/etc/nftables.conf</span> en otros ficheros con extensión <span class="span_url" translate="no">.conf</span> 
+                        y luego incluir todos estos ficheros con <span class="span_contenido" translate="no">include</span> seguido de la ruta del fichero a incluir entre comillas
+                        en <span class="span_url" translate="no">/etc/nftables.conf</span>.
+                    </p>
+
+                    <p>
+                        Las definiciones (<span class="span_contenido" translate="no">define</span>) pueden situarse en cualquier fichero y ser utilizadas en otros ficheros
+                        ya que <span class="span_contenido" translate="no">include</span> unifica todos los ficheros en uno solo.
+                    </p>
+
+                    <h4>Automatizar una copia de seguridad:</h4>
+                    <p>Si se indica a cada fichero un nombre común como <span class="span_url" translate="no">nf-XXX.conf</span>, será mas fácil realizar copias de seguridad de las reglas.</p>
+                    <p>El siguiente conjunto de comandos permite realizar una copia de seguridad de todos los archivos .conf de nftables con solo indicar la ruta donde se desea guardar la copia de seguridad:</p>
+                    <pre class="codigo" translate="no"><code class="bash">ruta_nf="/backup/nftables"; mkdir -p $ruta_nf && echo -e "ELIMINANDO FICHEROS ANTIGUOS...\n" && rm nf* >/dev/null 2>&1; echo "OBTENIENDO LOS FICHEROS CON SCP:" && scp fw03-root:/etc/nf-* $ruta_nf && scp fw03-root:/etc/nftables.conf $ruta_nf && echo -e "\nVERIFICACIÓN:" && ls -l $ruta_nf</code></pre>
+
+                    <h4>Ejemplo de una configuración segmentada:</h4>
+                    <p>Fichero <span class="span_url" translate="no">/etc/nftables.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
+
+    flush ruleset
+
+    include "/etc/nf-define.conf"
+
+    table inet filter {
+        include "/etc/nf-prerouting.conf"
+    }</code></pre>
+                    <p>Fichero <span class="span_url" translate="no">/etc/nf-prerouting.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain prerouting {
+        type nat hook prerouting priority dstnat;
+        # ...
+    }</code></pre>
+                    <p>Fichero <span class="span_url" translate="no">/etc/nf-define.conf</span>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION_1 = VALOR
+    define NOMBRE_DEFINICION_2 = VALOR
+    # ...</code></pre>
+
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            <h2>Configuración de reglas específicas</h2>
+            <hr>
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+            
+            <div class="parte1">
+
+                <div>
+                    <h3>Reglas típicas para la cadena PREROUTING</h3>
+
+
+                    <p>
+                        En la cadena <span class="span_contenido" translate="no">prerouting</span> se suele configurar DNAT, que permite cambiar la dirección IP de destino de los paquetes
+                        que lleguen a un determinado puerto del firewall.
+                    </p>
+                    <p>Se suele configurar una IP secundaria con Netplan en el Firewall para poder segmentar correctamente varias reglas de DNAT.</p>
+
+                    <h4>Formato de una regla DNAT:</h4>
+                    <pre class="codigo" translate="no"><code class="conf">table inet filter {
+        # (las otras cadenas)
+        chain prerouting { 
+            type nat hook prerouting priority dstnat;
+
+            iifname INTERFAZ_ORIGEN ip daddr IP_DESTINO tcp dport PUERTO_DESTINO dnat to NUEVA_IP:PUERTO_DESTINO
+        }
+    }</code></pre>
+
+                    <h4>Ejemplos de reglas DNAT:</h4>
+
+                    <p>El cliente accede a <a>192.168.202.43:80</a> y el Firewall cambia esta IP de destino por <a>172.30.1.11:80</a>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 80 log prefix "NAT WWW" dnat to 172.30.1.11:80</code></pre>
+
+                    <p>El cliente solicita un recurso DNS a <a>192.168.202.43:53</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:53</a>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 udp dport 53 log prefix "NAT DNS" dnat to 172.30.1.12:53</code></pre>
+
+                    <p>El cliente solicita una conexión SSH a <a>192.168.202.43:44444</a> y el Firewall cambia esta IP de destino por <a>172.30.1.12:22</a>:</p>
+                    <pre class="codigo" translate="no"><code class="conf">iifname enp0s3 ip daddr 192.168.202.43 tcp dport 44444 log prefix "NAT SSH a DNS" dnat to 172.30.1.12:22</code></pre>
+                    
+                    <h4>Qué ocurre al escanear el Firewall con Nmap:</h4>
+
+                    <p>Un escaneo de Nmap contra el firewall devolverá:</p>
+                    <ul>
+                        <li>Los puertos del equipo que estén expuestos por alguna regla del firewall en la cadena <span class="span_contenido" translate="no">input</span>.</li>
+                        <li>Los puertos de reglas DNAT en la cadena <span class="span_contenido" translate="no">prerouting</span>, que devolverán el servicio y la versión de los puertos a los que apuntan estas reglas.</li>
+                    </ul>
+                    <pre class="codigo" translate="no"><code class="bash">nmap -Pn 192.168.202.43</code></pre>
+
+
+                </div>
+
+                <div>
+                    <h3>Reglas típicas para la cadena POSTROUTING</h3>
+
+                    <p>
+                        En la cadena <span class="span_contenido" translate="no">postrouting</span> se suele configurar MASQUERADE, que permite cambiar la IP de origen de los paquete
+                        que lleguen a un determinado puerto del firewall.
+                    </p>
+
+                    <h4>Formato de una regla MASQUERADE:</h4>
+                    <pre class="codigo" translate="no"><code class="conf">table inet filter {
+        # (las otras cadenas)
+        chain postrouting {
+            type nat hook postrouting priority srcnat;
+            oif "INTERFAZ_DESTINO" masquerade
+        }
+    }</code></pre>
+                    
+                </div>
+
+                <div>
+                    <h3>Reglas típicas para la cadena INPUT</h3>
+
+                    <p>
+                        En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar reglas para filtrar los paquetes que salen del propio equipo del firewall.
+                    </p>
+
+                    <p>La política de <span class="span_contenido" translate="no">input</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain input {
+        type filter hook input priority filter; policy drop;
+        # El resto de reglas aquí
+    }</code></pre>
+
+                    <h4>Permitir tráfico relacionado:</h4>
+                    <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
+                    <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
+
+                    <h4>Permitir sesiones SSH al propio firewall:</h4>
+                    <p>
+                        Para poder configurar el firewall de forma remota con SSH hay que crear una regla lo más específica posible que solo permita acceder 
+                        al puerto 22/TCP, filtrando la interfaz de origen y la IP del equipo autorizado:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="conf">iifname NOMBRE_INTERFAZ ip saddr IP_PERMITIDA tcp dport 22 ct state new accept</code></pre>
+
+                    <h4>Permitir tráfico de loopback:</h4>
+                    <p>Es importante permitir el tráfico interno (loopback) del propio firewall, para no bloquear comunicaciones entre programas:</p>
+                    <pre class="codigo" translate="no"><code class="conf">iifname "lo" accept</code></pre>
+                    
+                </div>
+
+                <div>
+                    <h3>Reglas típicas para la cadena FORWARD</h3>
+
+                    <p>
+                        En la cadena <span class="span_contenido" translate="no">forward</span> se configuran las reglas para los paquetes que atraviesan el firewall sin ser
+                        el propio firewall el destino final.
+                    </p>
+
+                    <p>La política de <span class="span_contenido" translate="no">forward</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain forward {
+        type filter hook forward priority filter; policy drop;
+        # El resto de reglas aquí
+    }</code></pre>
+
+                    <h4>Permitir tráfico relacionado y DNAT:</h4>
+                    <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
+                    <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
+
+                    <p>Si se configuró <a href="#formato-de-una-regla-dnat">DNAT</a>, se debería permitir estos paquetes para que lleguen a su destino:</p>
+                    <pre class="codigo" translate="no"><code class="conf">ct status dnat accept</code></pre>
+
+                    <h4>Evitar el IP Spoofing:</h4>
+                    <p>
+                        Para evitar el spoofing de direcciones IPs que no pertenecen a una red específica, habria que denegar todos los paquetes que lleguen a una interfaz
+                        específica y que <u>no</u> tengan una IP de origen dentro de una dirección de red específica:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="conf">iif NOMBRE_INTERFAZ ip saddr != DIRECCIÓN_RED log prefix "Spoofing en NOMBRE_INTERFAZ" drop</code></pre>
+                    <p class="Expl">Si configuras reglas para evitar el IP spoofing en cada interfaz, no hará falta verificar en cada regla si la IP es del rango correcto con <span class="span_contenido" translate="no">ip saddr DIRECCIÓN_RED</span>.</p>
+
+                    <h4>Permitir consultas de los clientes a un servidor DNS interno:</h4>
+                    <p>Con las siguientes 2 reglas se permite que los clientes puedan realizar consultas DNS con TCP y UDP al servidor DNS (puerto 53):</p>
+                    <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
+    iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
+                    <p class="Expl">Si se configuró <span class="span_contenido" translate="no">ct state established,related accept</span> se permitirá que el servidor responda a cada consulta.</p>
+                    <p class="Expl">
+                        Ten en cuenta que no solo los clientes deben de poder resolver las consultas.
+                        Ciertos servidores también deben ser capaz de resolver con DNS.
+                    </p>
+
+                    <p>El problema es que con solo esas 2 reglas, el servidor DNS podrá resolver consultas de zonas en las que está autorizado.</p>
+                    <p>
+                        Si intenta resolver una consulta con un reenviador DNS no podrá a no ser que se añada las siguientes reglas, 
+                        que permiten el tráfico de ese servidor DNS interno a cualquier otro servidor DNS, siempre y cuando se utilice el puerto 53:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="conf">ip saddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
+    ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
+
+                    <h4>Permitir consultas de los clientes a servidores HTTP/S:</h4>
+                    <p>Con la siguiente regla se permite que los clientes puedan realizar solicitudes HTTP y HTTPS a cualquier servidor interno y externo:</p>
+                    <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES tcp dport { 80, 443 } ct state new accept</code></pre>
+                    <p class="Expl">
+                        Puedes añadir a la lista más puertos donde se alojen páginas web, como el 8080, 8000, etc.
+                        Por seguridad, no se suele incluir HTTP (80).
+                    </p>
+
+                    <p>Aunque se permita el acceso a todas las páginas HTTP/S, puede ser últil añadir una regla que cuente las visitas de los clientes a un sitio web (<span class="span_contenido" translate="no">counter</span>):</p>
+                    <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_WEB tcp dport { 80, 443 } ct state new log prefix "Acceso a las web X" counter accept</code></pre>
+                    <p class="Expl">Con el siguiente comando podrás ver la cantidad de paquetes (visitas) que se aceptaron con esa regla y los bytes procesados (se reinicia al recargar el servicio):</p>
+                    <pre class="codigo" translate="no"><code class="bash">nft list ruleset</code></pre>
+                    <p class="Expl">Ten en cuenta que solo contará la primera solicitud de una conexión si antes de esta regla está configurado <span class="span_contenido" translate="no">ct state established,related accept</span>.</p>
+
+                    <h4>Permitir conexiones FTP:</h4>
+                    <p>Con la siguiente regla se permite que los clientes puedan realizar una conexión FTP a un servidor FTP específico:</p>
+                    <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_FTP tcp dport 21 ct state new accept</code></pre>
+                    <p class="Expl">Elimina <span class="span_contenido" translate="no">ip daddr IP_SERVIDOR_FTP</span> para que se permita conexiones FTP a cualquier servidor interno y externo.</p>
+                    <p>El puerto 21 permite crear la conexión sin problema, pero para la transmisión de datos se necesita crear otra conexión (servidor → cliente).</p>
+                    <p>
+                        Para permitir esa segunda conexión necesaria hay que añadir una nueva tabla <span class="span_contenido" translate="no">ftp_helper</span> fuera de la tabla <span class="span_contenido" translate="no">filter</span>.
+                        Esta tabla utiliza un helper que es capaz de detectar conexiones FTP relacionadas y permitirlas:
+                    </p>
+                    <pre class="codigo" translate="no"><code class="conf">table inet ftp_helper {
+        ct helper conexion-ftp {
+            type "ftp" protocol tcp
+        }
+        chain prerouting {
+            type filter hook prerouting priority raw; policy accept;
+            tcp dport 21 ct helper set "conexion-ftp"
+        }
+    }</code></pre>
+
+                </div>
+
+                <div>
+                    <h3>Reglas típicas para la cadena OUTPUT</h3>
+
+                    <p>
+                        En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar reglas para filtrar los paquetes que lleguen al propio equipo del firewall.
+                    </p>
+
+                    <p>La política de <span class="span_contenido" translate="no">output</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain output {
+        type filter hook output priority filter; policy drop;
+        # El resto de reglas aquí
+    }</code></pre>
+
+                    <h4>Permitir tráfico relacionado:</h4>
+                    <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
+                    <pre class="codigo" translate="no"><code class="conf">ct state established,related accept</code></pre>
+                    <p class="Expl">Si se <a href="#permitir-sesiones-ssh-al-propio-firewall">configuró en input las sesiones SSH</a>, esta regla también permitirá el tráfico relacionado de esa sesión SSH.</p>
+
+                    <h4>Permitir tráfico de loopback:</h4>
+                    <p>Es importante permitir el tráfico interno (loopback) del propio firewall, para no bloquear comunicaciones entre programas:</p>
+                    <pre class="codigo" translate="no"><code class="conf">oifname "lo" accept</code></pre>
+
+                    <h4>Permitir consultas DNS:</h4>
+                    <p>Para que el firewall pueda resolver dominios con DNS hay que permitir el tráfico al puerto 53/UDP:</p>
+                    <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
+
+                    <h4>Permitir consultas HTTP/S:</h4>
+                    <p>Para que el firewall pueda utilizar el comando APT habría que permitir el tráfico al puerto 80/TCP y 443/TCP:</p>
+                    <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
+                    
+                </div>
+
+            </div>
+
+            <!-- ......................................................... -->
+            <!-- ......................................................... -->
+
+            <hr>
+            <p id="Creditos_Final"><a href="https://byAd12.pages.dev/guides" target="_blank">byAd12.pages.dev/guides</a></p>
+
+        </div>
     </body>
 </html>
