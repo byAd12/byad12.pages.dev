@@ -1082,12 +1082,13 @@ EOF
             " | ================================" \
                 "${Ne}1${Bl} | Instalar el panel web" \
                 "${Ne}2${Bl} | Modificar la configuración local" \
+                "${Ne}3${Bl} | Verificar el estado del clúster" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         printf "%b\n" \
             " | ${Az}PELICAN - OPCIONES - WINGS ${Bl}" \
             " | ==================================" \
-                "${Ne}3${Bl} | Instalar el wings en un contenedor" \
+                "${Ne}4${Bl} | Instalar el wings en un contenedor" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
         read -p "Opción: ${Am}" var_sec
@@ -1601,9 +1602,29 @@ EOF
             ;;
 
         ##############################################################
-        # SERVICIOS - PELICAN - INSTALAR WINGS EN UN CONTENEDOR 
+        # SERVICIOS - PELICAN - VERIFICAR EL ESTADO DEL CLÚSTER 
         ##############################################################
         3)
+            clear
+
+            echo -e "${Az}Verificando el número de nodos activos en el clúster (${Bl}wsrep_cluster_size${Az})...${Az_}"
+            echo -e "  El valor esperado es el número total de nodos en el clúster.${Bl}"
+            mariadb -e "SHOW STATUS LIKE 'wsrep_cluster_size';"
+
+            echo -e "\n${Az}Verificando el estado de quórum visto desde este nodo (${Bl}wsrep_cluster_status${Az})...${Az_}"
+            echo -e "  El valor esperado es '${Bl}Primary${Az}'.${Bl}"
+            mariadb -e "SHOW STATUS LIKE 'wsrep_cluster_status';"
+
+            echo -e "\n${Az}Verificando el estado de la sincronización de los datos (${Bl}wsrep_local_state_comment${Az})...${Az_}"
+            echo -e "  El valor esperado es '${Bl}Synced${Az}'.${Bl}"
+            mariadb -e "SHOW STATUS LIKE 'wsrep_local_state_comment';"
+
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PELICAN - INSTALAR WINGS EN UN CONTENEDOR 
+        ##############################################################
+        4)
             clear
 
             echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
