@@ -98,15 +98,17 @@ elementosCodigo.forEach(elemento => {
 // Cambiar el color de body
 
 let originalColors = new Map();
-let body = document.body;
-let input = document.getElementById("NavColorCambiar2");
 
 function aplicarColor(c){
+    const body = document.body;
+    if (!body) return;
+
     let r = parseInt(c.substring(1,3),16),
         g = parseInt(c.substring(3,5),16),
         b = parseInt(c.substring(5,7),16);
     let brillo = r*0.299 + g*0.587 + b*0.114;
     body.style.backgroundColor = c;
+    document.documentElement.style.setProperty("--color-fondo", c);
     body.querySelectorAll("*:not(.codigo, pre, code, code *, .menu_bar *)").forEach(e=>{
         if(!originalColors.has(e)) originalColors.set(e,getComputedStyle(e).color);
         e.style.color = brillo < 50 ? originalColors.get(e) : (brillo>128?"black":"white");
@@ -114,12 +116,16 @@ function aplicarColor(c){
     localStorage.setItem("navColor", c);
 }
 
-if (input) {
+function iniciarCambioColorNav() {
+    const input = document.getElementById("NavColorCambiar2");
+    if (!input) return;
     input.addEventListener("input", ()=>aplicarColor(input.value));
-
     let c = localStorage.getItem("navColor");
     if(c){ input.value=c; aplicarColor(c); }
 }
+
+if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", iniciarCambioColorNav, {once: true}); }
+else { iniciarCambioColorNav(); }
 
 // ==========================================================
 // ==========================================================
