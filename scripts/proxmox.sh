@@ -120,6 +120,7 @@ while true; do
             "${Ne}0${Bl} | Cerrar" \
             | column --table --separator '|' --keep-empty-lines
     echo ""
+
     read -p "Opción: ${Am}" var
     echo -e "${Bl}"
 
@@ -257,6 +258,7 @@ while true; do
                 "${Ne}4${Bl} | Eliminar un clúster | Sí | " \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -409,6 +411,7 @@ while true; do
                 "${Ne}1${Bl} | Editar la configuración |  | Sí" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -453,7 +456,6 @@ while true; do
         esac
         ;;
 
-
     ##############################################################
     # PROXMOX - CONTENEDORES LXC
     ##############################################################
@@ -468,6 +470,7 @@ while true; do
                 "${Ne}3${Bl} | Quitar bloqueo" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -552,6 +555,7 @@ while true; do
                 "${Ne}4${Bl} | Desinstalar y purgar configuración" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -749,6 +753,7 @@ EOF
                 "${Ne}2${Bl} | Configurar 'favonia/cloudflare-ddns' | ${hay_ddns}" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -850,6 +855,7 @@ EOF
                 "${Ne}1${Bl} | Compartir un recurso" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -916,15 +922,17 @@ EOF
     10)
         clear
 
+        hay_servicios=$(wc -l /etc/systemd/system/script-python.service &>/dev/null && echo 'Ya hay un servicio' || echo 'No hay servicios')
         hay_alertas=$(wc -l /usr/local/bin/discord-alerta.sh &>/dev/null && echo 'Ya hay una alerta' || echo 'No hay alertas')
 
         printf "%b\n" \
             " | ${Az}PYTHON - OPCIONES | NOTA ${Bl}" \
-            " | ===================================== | =================" \
-                "${Ne}1${Bl} | Ejecutar un fichero .py como servicio | " \
+            " | ===================================== | ==================" \
+                "${Ne}1${Bl} | Ejecutar un fichero .py como servicio | ${hay_servicios}" \
                 "${Ne}2${Bl} | Configurar alertas de Discord | ${hay_alertas}" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -1077,20 +1085,37 @@ EOF
     11)
         clear
 
+        panel_instalado="No está instalado"
+        if php /var/www/pelican/artisan --version &>/dev/null; then
+            panel_instalado="Ya hay un panel"
+        fi
+        hay_env="El fichero .env no existe"
+        if [[ -f /var/www/pelican/.env ]]; then
+            hay_env="El fichero .env existe"
+        fi
+        nodos_galera_activos=""
+        if mariadb --version &>/dev/null; then
+            nodos_galera_activos="$(mariadb -N -B -e "SHOW STATUS LIKE 'wsrep_cluster_size';" 2>/dev/null | awk '{print $2}') nodos activos"
+        else
+            nodos_galera_activos="Mariadb no está instalado"
+        fi
+
         printf "%b\n" \
-            " | ${Az}PELICAN - OPCIONES - PANEL WEB ${Bl}" \
-            " | ================================" \
-                "${Ne}1${Bl} | Instalar el panel web" \
-                "${Ne}2${Bl} | Modificar la configuración local" \
-                "${Ne}3${Bl} | Verificar el estado del clúster" \
+            " | ${Az}PELICAN - OPCIONES - PANEL WEB | NOTA ${Bl}" \
+            " | ================================ | =========================" \
+                "${Ne}1${Bl} | Instalar el panel web | ${panel_instalado}" \
+                "${Ne}2${Bl} | Modificar la configuración local | ${hay_env}" \
+                "${Ne}3${Bl} | Verificar el estado del clúster | ${nodos_galera_activos}" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         printf "%b\n" \
             " | ${Az}PELICAN - OPCIONES - WINGS ${Bl}" \
             " | ==================================" \
                 "${Ne}4${Bl} | Instalar el wings en un contenedor" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -1682,6 +1707,7 @@ EOF
                 "${Ne}4${Bl} | Desinstalar y purgar la configuración" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
@@ -1856,6 +1882,7 @@ EOF
                 "${Ne}2${Bl} | Solo ejecutar openvpn-install" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
+
         read -p "Opción: ${Am}" var_sec
         echo -e "${Bl}"
 
