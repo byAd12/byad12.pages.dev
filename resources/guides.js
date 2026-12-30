@@ -2,24 +2,112 @@
 
 // ==========================================================
 // ==========================================================
-// OCULTAR ".menu_bar"
+// FUNCIONES PARA OCULTAR ELEMENTOS
 
-function ocultar() {
+const displayOriginal = new Map();
+
+function guardarDisplayOriginal(elemento) {
+    if (elemento && !displayOriginal.has(elemento)) {
+        displayOriginal.set(elemento, elemento.style.display);
+    }
+}
+
+function restaurarDisplay(elemento) {
+    if (!elemento) return;
+    elemento.style.display = displayOriginal.get(elemento) ?? "";
+}
+
+function actualizarBotonIndice() {
+    const boton = document.getElementById("ocultar_indice_boton");
+    if (!boton) return;
+    const oculto = new URLSearchParams(window.location.search).has('ocultar-indice');
+    boton.textContent = oculto ? "Mostrar índice" : "Ocultar índice";
+}
+
+function aplicarOcultarIndice() {
+    const indice = document.getElementById("indice_lateral");
+    guardarDisplayOriginal(indice);
+    if (indice) indice.style.display = "none";
+
+    const url = new URL(window.location);
+    url.searchParams.set('ocultar-indice', 'true');
+    window.history.pushState({}, '', url);
+    actualizarBotonIndice();
+}
+
+function mostrarIndice() {
+    const indice = document.getElementById("indice_lateral");
+    restaurarDisplay(indice);
+
+    const url = new URL(window.location);
+    url.searchParams.delete('ocultar-indice');
+    window.history.pushState({}, '', url);
+    actualizarBotonIndice();
+}
+
+function ocultar_indice() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('ocultar-indice')) { mostrarIndice(); }
+    else { aplicarOcultarIndice(); }
+}
+
+function crearBotonMostrarMenu() {
+    if (document.getElementById("mostrar_menu_boton")) return;
+    const boton = document.createElement("button");
+    boton.id = "mostrar_menu_boton";
+    boton.type = "button";
+    boton.textContent = "Mostrar menú";
+    boton.onclick = ocultar_menu;
+    Object.assign(boton.style, {
+        position: "fixed", top: "20px", right: "20px", zIndex: "10000",
+        padding: "10px 14px", border: "none", borderRadius: "10px",
+        backgroundColor: "rgb(29, 30, 30)", color: "#e9e9e9",
+        cursor: "pointer", fontSize: "16px"
+    });
+    document.body.appendChild(boton);
+}
+
+function aplicarOcultarMenu() {
     const menu = document.getElementById("menu_bar");
-    const translate = document.getElementById("gtranslate_wrapper");
+    const translate = document.querySelector(".gtranslate_wrapper");
+    guardarDisplayOriginal(menu);
+    guardarDisplayOriginal(translate);
     if (menu) menu.style.display = "none";
     if (translate) translate.style.display = "none";
 
     const url = new URL(window.location);
     url.searchParams.set('ocultar-menu', 'true');
     window.history.pushState({}, '', url);
+    crearBotonMostrarMenu();
 }
+
+function mostrarMenu() {
+    const menu = document.getElementById("menu_bar");
+    const translate = document.querySelector(".gtranslate_wrapper");
+    restaurarDisplay(menu);
+    restaurarDisplay(translate);
+
+    const url = new URL(window.location);
+    url.searchParams.delete('ocultar-menu');
+    window.history.pushState({}, '', url);
+    document.getElementById("mostrar_menu_boton")?.remove();
+}
+
+function ocultar_menu() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('ocultar-menu')) { mostrarMenu(); }
+    else { aplicarOcultarMenu(); }
+}
+
+// ==========================================================
+// ==========================================================
+// VER PARÁMETROS DE LA URL PARA OCULTAR ELEMENTOS
 
 window.addEventListener('DOMContentLoaded', (event) => {
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has('ocultar-menu')) {
-        ocultar();
-    }
+    if (urlParams.has('ocultar-indice')) { aplicarOcultarIndice(); }
+    else { actualizarBotonIndice(); }
+    if (urlParams.has('ocultar-menu')) { aplicarOcultarMenu(); }
 });
 
 // ==========================================================

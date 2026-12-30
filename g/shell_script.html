@@ -29,7 +29,7 @@ Código por byAd12
     </head>
     
     <body>
-        <div class="indice_lateral">
+        <div class="indice_lateral" id="indice_lateral">
             <h2>Índice</h2>
             <script src="../resources/guides_automatic_index.js"></script>
             <nav id="indice-auto"></nav>
@@ -610,13 +610,33 @@ echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
                         </table>
                     </div>
                 
+                    <h4>Comparar número de argumentos:</h4>
+
                     <p>Si se utilizan <a href="#argumentos">argumentos</a> se debería verificar si se pasa el número correcto de parámetros antes de ejecutar comandos como, por ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ $# -eq 2 ]]; then
     echo "Parámetros correctos"
 else
     echo "Se pasaron $# parámetros. Se requiere pasar exactamente 2 parámetros."
 fi</code></pre>
-                
+
+                    <h4>Comparar si un valor es nulo / vacío:</h4>
+
+                    <p>Siempre que se solicite un valor mediante <span class="span_contenido" translate="no">read -p</span> o con argumentos, hay que asegurarse de que se pasó un valor válido y no vacío (<span class="span_contenido" translate="no">-n</span>).</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ -n "$valor" ]]; then
+    echo "El valor no está vacío"
+else
+    echo "El valor está vacío"
+fi</code></pre>
+
+                    <h4>Comparar si un número es entero:</h4>
+
+                    <p>Para ver si un valor es un número entero hay que ver si un comparador numérico como <span class="span_contenido" translate="no">-eq</span> (igual a) no da ningún error al comparar el valor consigo mismo:</p>
+                    <pre class="codigo" translate="no"><code class="bash">if [[ [ "$valor" -eq "$valor" ]] 2>/dev/null; then
+    echo "El número es entero"
+else
+    echo "El número no es entero"
+fi</code></pre>
+
                 </div>
 
                 <div>
@@ -662,28 +682,38 @@ fi</code></pre>
                 <div>
                     <h3>Otros comparadores</h3>
 
-                    <p>No existe un comparador propio para ver si un usuario o un grupo existe. </p>
+                    <h4>Ver si un usuario existe:</h4>
+
+                    <p>No existe un comparador propio para ver si un usuario o un grupo existe.</p>
 
                     <p>Para poder ver si un usuario existe hay 2 maneras:</p>
                     <p class="Expl">1. Ver si el comando <span class="span_contenido" translate="no">getent passwd</span> devuelve una línea que empiece con el nombre del usuario seguido de "<span class="span_contenido" translate="no">:</span>":</p>
-                    <pre class="codigo" translate="no"><code class="bash">if getent passwd | grep "^NOMBRE_USUARIO:"; then
+                    <pre class="codigo" translate="no"><code class="bash">if getent passwd | grep "^NOMBRE_USUARIO:" &>/dev/null; then
     echo "El usuario existe"
 else
     echo "El usuario NO existe"
 fi</code></pre>
                     <p class="Expl">2. Ver si el comando <span class="span_contenido" translate="no">id</span> no devuelve un error:</p>
-                    <pre class="codigo" translate="no"><code class="bash">if id NOMBRE_USUARIO; then
+                    <pre class="codigo" translate="no"><code class="bash">if id NOMBRE_USUARIO &>/dev/null; then
     echo "El usuario existe"
 else
     echo "El usuario NO existe"
 fi</code></pre>
 
+                    <p><u>Nota</u>: Se utiliza <span class="span_contenido" translate="no">&>/dev/null</span> en los condicionales para enseñar solo la salida del comando <span class="span_contenido" translate="no">echo</span>.</p>
+
+                    <h4>Ver si un grupo existe:</h4>
+
                     <p>Para poder ver si un grupo existe hay que comparar si el comando <span class="span_contenido" translate="no">getent group</span> devuelve una línea que empiece con el nombre del grupo:</p>
-                    <pre class="codigo" translate="no"><code class="bash">if getent group | grep "^NOMBRE_GRUPO:"; then
+                    <pre class="codigo" translate="no"><code class="bash">if getent group | grep "^NOMBRE_GRUPO:" &>/dev/null; then
     echo "El grupo existe"
 else
     echo "El grupo NO existe"
 fi</code></pre>
+
+                    <p><u>Nota</u>: Se utiliza <span class="span_contenido" translate="no">&>/dev/null</span> en el condicional para enseñar solo la salida del comando <span class="span_contenido" translate="no">echo</span>.</p>
+                    
+                    <h4>Ver si el usuario que ejecuta el script es el que debe:</h4>
 
                     <p>Suele ser necesario verificar que el ID del usuario actual (<span class="span_contenido" translate="no">$EUID</span>) sea igual a <span class="span_contenido" translate="no">0</span> (root) para realizar acciones que solo root pueda ejecutar:</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ $EUID -eq 0 ]]; then

@@ -15,7 +15,8 @@
                 <li class="logo" translate="no"><a href="${basePath}index.html">by<span>Ad</span>12</a> / <a href="${basePath}guides.html">guides</a></li>
             </ul>
             <ul>
-                <li><button onclick="ocultar()">Ocultar menú</button></li>
+                <li><button onclick="ocultar_indice()" id="ocultar_indice_boton">Ocultar índice</button></li>
+                <li><button onclick="ocultar_menu()" id="ocultar_menu_boton">Ocultar menú</button></li>
                 <li><button onclick="compartir()">Compartir en PDF</button></li>
                 <li><div class="gtranslate_wrapper"></div></li>
                 <li><input type="color" class="NavColorCambiar" id="NavColorCambiar2" value="#222523"></li>
