@@ -20,11 +20,11 @@ Código por byAd12
         <title>Administración remota - Linux</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/powershell.min.js"></script>
@@ -61,8 +61,7 @@ Código por byAd12
                     <h3>Configuración de un cliente <span>Linux</span></h3>
 
                     <p>En el cliente hay que instalar el servicio correspondiente:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y telnet</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y telnet</code></pre>
 
                     <p>En el firewall hay que permitir el paso del puerto 23 - TCP (TELNET):</p>
                     <pre class="codigo" translate="no"><code class="bash">ufw allow 23</code></pre>
@@ -92,8 +91,7 @@ Código por byAd12
                     <h3>Configuración en un equipo</h3>
 
                     <p>Tanto en el cliente como en el servidor se puede instalar el paquete <span class="span_contenido" translate="no">ssh</span> , que incluye los paquetes <span class="span_contenido" translate="no">openssh-client</span> y <span class="span_contenido" translate="no">openssh-server</span>:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y ssh</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y ssh</code></pre>
 
                     <p>En el firewall hay que permitir el paso del puerto 22 - TCP (SSH):</p>
                     <pre class="codigo" translate="no"><code class="bash">ufw allow 22</code></pre>
@@ -138,8 +136,8 @@ Código por byAd12
                     <br>
                     <p>2. También hay que asignar permisos locales restrictivos para la carpeta <span class="span_contenido" translate="no">~/.ssh</span> y a las claves privadas y públicas:</p>
                     <pre class="codigo" translate="no"><code class="bash">chmod 700 ~/.ssh
-    (shopt -s extglob 2>/dev/null; chmod 600 ~/.ssh/id_!(*.pub))
-    chmod 644 ~/.ssh/*.pub</code></pre>
+(shopt -s extglob 2>/dev/null; chmod 600 ~/.ssh/id_!(*.pub))
+chmod 644 ~/.ssh/*.pub</code></pre>
 
                     <br>
                     <p>3. Ahora hay que copiar la clave pública en el usuario del equipo remoto:</p>
@@ -260,7 +258,7 @@ Código por byAd12
 
                     <p>1. Para permitir los túneles hay que configurar las siguientes políticas del fichero <span class="span_url" translate="no">/etc/ssh/sshd_config</span>:</p>
                     <pre class="codigo" translate="no"><code class="bash">AllowTcpForwarding yes # Permite la creación de túneles
-    GatewayPorts yes       # Permite que el túnel remoto escuche en todas las interfaces</code></pre>
+GatewayPorts yes       # Permite que el túnel remoto escuche en todas las interfaces</code></pre>
 
                     <p>2. Para aplicar los cambios hay que reiniciar el servicio <span class="span_contenido" translate="no">sshd</span>:</p>
                     <pre class="codigo" translate="no"><code class="bash">systemctl restart sshd</code></pre>
@@ -306,18 +304,18 @@ Código por byAd12
                     <p>Para arrancar el túnel automáticamente al iniciar el sistema hay que crear un nuevo servicio de systemctl:</p>
                     <p class="Expl">1. Primero hay que definir la configuración del servicio en un fichero <span class="span_contenido" translate="no">/etc/systemd/system/nuevo-tunel.service</span>:</p>
                     <pre class="codigo" translate="no"><code class="toml">[Unit]
-    Description=Túnel SSH
-    After=network-online.target
-    [Service]
-    User=tu_usuario_local
-    ExecStart=/usr/bin/autossh [OPCIONES PARA CREAR EL TÚNEL]
-    Restart=always
-    RestartSec=5s
-    [Install]
-    WantedBy=multi-user.target</code></pre>
+Description=Túnel SSH
+After=network-online.target
+[Service]
+User=tu_usuario_local
+ExecStart=/usr/bin/autossh [OPCIONES PARA CREAR EL TÚNEL]
+Restart=always
+RestartSec=5s
+[Install]
+WantedBy=multi-user.target</code></pre>
                     <p class="Expl">2. Luego hay que habilitar e iniciar el nuevo servicio:</p>
                     <pre class="codigo" translate="no"><code class="bash">systemctl enable nuevo-tunel
-    systemctl start nuevo-tunel</code></pre>
+systemctl start nuevo-tunel</code></pre>
 
                     <h4>Como crear un alias para un túnel:</h4>
 

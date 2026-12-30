@@ -16,11 +16,11 @@ Código por byAd12
         <title>Active Directory</title>
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/xml.min.js"></script>
@@ -266,8 +266,8 @@ Código por byAd12
                     <br>
                     <p>2. Finalmente se puede cambiar permisos de una compartida de la siguiente forma mediante un equipo Linux o Windows del dominio con un usuario que tenga el permiso SeDiskOperatorPrivilege:</p>
                     <pre class="codigo" translate="no"><code class="bash">[Nombre_recurso]
-        path = /[Ruta_al_recurso]
-        read only = no</code></pre>
+    path = /[Ruta_al_recurso]
+    read only = no</code></pre>
 
                 </div>
 
@@ -333,8 +333,7 @@ Código por byAd12
 
                     <br>
                     <p>7. Ahora hay que instalar los paquetes necesarios:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y samba winbind krb5-user libnss-winbind libpam-winbind</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y samba winbind krb5-user libnss-winbind libpam-winbind</code></pre>
                     <p class="Expl">En caso de que pida el nombre del reino de KRB5 hay que poner el nombre del dominio completo.</p>
                     <p class="Expl">Para verificar que se instalaron con éxito se puede consultar el siguiente fichero y verificar que <span class="span_contenido" translate="no">default_realm</span> es el nombre de dominio en mayúsculas:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">cat /etc/krb5.conf</code></pre>
@@ -456,8 +455,7 @@ Código por byAd12
 
                     <br>
                     <p>1. Primero hay que instalar los paquetes necesarios:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y libpam-mount cifs-utils</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y libpam-mount cifs-utils</code></pre>
 
                     <br>
                     <p>2. Ahora hay que editar el fichero de configuración de pam_mount - <span class="span_url" translate="no">/etc/security/pam_mount.conf.xml</span>:</p>

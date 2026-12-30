@@ -16,11 +16,11 @@ Código por byAd12
         <title>XSLT</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/xml.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -57,62 +57,62 @@ Código por byAd12
                     <h3 id="Ejemplo">Ejemplo</h3>
                 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"&gt;
-        &lt;xsl:output method="xml" indent="yes" /&gt;
+&lt;xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="2.0"&gt;
+    &lt;xsl:output method="xml" indent="yes" /&gt;
         
-        &lt;xsl:template match="/"&gt;
-            &lt;xsl:text&gt;
-    &lt;/xsl:text&gt; &lt;!-- Puse esto porque se me ponia la etiqueta &lt;?xml?&gt; pegada a &lt;usuarios&gt; --&gt;
-            &lt;usuarios&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;xsl:text&gt;
+&lt;/xsl:text&gt; &lt;!-- Puse esto porque se me ponia la etiqueta &lt;?xml?&gt; pegada a &lt;usuarios&gt; --&gt;
+        &lt;usuarios&gt;
                 
-                &lt;xsl:for-each select="android/usuarios/usuario"&gt;
+            &lt;xsl:for-each select="android/usuarios/usuario"&gt;
                     
-                    &lt;usuario&gt;
+                &lt;usuario&gt;
                         
-                        &lt;xsl:attribute name="id"&gt;
-                            &lt;xsl:value-of select="@id" /&gt;
-                        &lt;/xsl:attribute&gt;
+                    &lt;xsl:attribute name="id"&gt;
+                        &lt;xsl:value-of select="@id" /&gt;
+                    &lt;/xsl:attribute&gt;
                         
-                        &lt;xsl:attribute name="nick"&gt;
-                            &lt;xsl:value-of select="nick" /&gt;
-                        &lt;/xsl:attribute&gt;
+                    &lt;xsl:attribute name="nick"&gt;
+                        &lt;xsl:value-of select="nick" /&gt;
+                    &lt;/xsl:attribute&gt;
                         
-                        &lt;nombre&gt;
-                            &lt;xsl:value-of select="nombre" /&gt;
-                        &lt;/nombre&gt;
+                    &lt;nombre&gt;
+                        &lt;xsl:value-of select="nombre" /&gt;
+                    &lt;/nombre&gt;
                         
-                        &lt;apps&gt;
+                    &lt;apps&gt;
                             
-                            &lt;xsl:for-each select="apps/app"&gt;
+                        &lt;xsl:for-each select="apps/app"&gt;
                                 
-                                &lt;app&gt;
-                                    &lt;xsl:variable name="id_app" select="@id" /&gt;
+                            &lt;app&gt;
+                                &lt;xsl:variable name="id_app" select="@id" /&gt;
                                     
-                                    &lt;xsl:attribute name="id"&gt;
-                                        &lt;xsl:value-of select="@id" /&gt;
-                                    &lt;/xsl:attribute&gt;
+                                &lt;xsl:attribute name="id"&gt;
+                                    &lt;xsl:value-of select="@id" /&gt;
+                                &lt;/xsl:attribute&gt;
                                     
-                                    &lt;xsl:attribute name="pegi"&gt;
-                                        &lt;xsl:value-of select="//pegi[../@id = $id_app]" /&gt;
-                                    &lt;/xsl:attribute&gt;
+                                &lt;xsl:attribute name="pegi"&gt;
+                                    &lt;xsl:value-of select="//pegi[../@id = $id_app]" /&gt;
+                                &lt;/xsl:attribute&gt;
                                     
-                                    &lt;xsl:value-of select="//aplicaciones/app/titulo[../@id = $id_app]" /&gt;
+                                &lt;xsl:value-of select="//aplicaciones/app/titulo[../@id = $id_app]" /&gt;
                                     
-                                &lt;/app&gt;
+                            &lt;/app&gt;
                                 
-                            &lt;/xsl:for-each&gt;
+                        &lt;/xsl:for-each&gt;
                             
-                        &lt;/apps&gt;
+                    &lt;/apps&gt;
                         
-                    &lt;/usuario&gt;
+                &lt;/usuario&gt;
                     
-                &lt;/xsl:for-each&gt;
+            &lt;/xsl:for-each&gt;
                 
-            &lt;/usuarios&gt;
+        &lt;/usuarios&gt;
             
-        &lt;/xsl:template&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -185,11 +185,11 @@ Código por byAd12
                     <p>El elemento <span class="span_contenido" translate="no">stylesheet</span> engloba a todos los elementos de la hoja XSL:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;!-- Aquí se pondrán los elementos XSLT --&gt;
+    &lt;!-- Aquí se pondrán los elementos XSLT --&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -215,11 +215,11 @@ Código por byAd12
                     <p>El elemento <span class="span_contenido" translate="no">transform</span> es alternativo al otro elemento raíz <span class="span_contenido" translate="no">stylesheet</span>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
 
-    &lt;xsl:transform version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:transform version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;!-- Aquí se pondrán los elementos XSLT --&gt;
+    &lt;!-- Aquí se pondrán los elementos XSLT --&gt;
 
-    &lt;/xsl:transform&gt;</code></pre>
+&lt;/xsl:transform&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -261,13 +261,13 @@ Código por byAd12
                 
                     <p>Este elemento permite definir el formato de salida de la transformación XSLT. Se suele situar al principio dentro del <a href="#Elemento_Raiz">elemento raíz</a>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:output
-        method="xml|html|text"        indent="yes|no"
+    method="xml|html|text"        indent="yes|no"
 
-        version=""                    encoding=""
-        omit-xml-declaration="yes|no" standalone="yes|no"
-        doctype-public=""             doctype-system=""
-        cdata-section-elements=""     media-type=""
-    /&gt;</code></pre>
+    version=""                    encoding=""
+    omit-xml-declaration="yes|no" standalone="yes|no"
+    doctype-public=""             doctype-system=""
+    cdata-section-elements=""     media-type=""
+/&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -339,9 +339,9 @@ Código por byAd12
                     <p>Este elemento es fundamental ya que permite definir una plantilla que se aplicará al contenido a transformar:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:template match="expresion-XPATH" name="nombre_plantilla"&gt;
         
-        &lt;!-- Contenido de la plantilla --&gt;
+    &lt;!-- Contenido de la plantilla --&gt;
 
-    &lt;/xsl:template&gt;</code></pre>
+&lt;/xsl:template&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -377,29 +377,29 @@ Código por byAd12
                 
                     <p>Dentro de la plantilla se puede tener la siguiente estructura HTML básica, donde se modificar el contenido dentro de la etiqueta <span class="span_contenido" translate="no">&lt;body&gt;</span>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:output method="html" indent="yes" /&gt;
+    &lt;xsl:output method="html" indent="yes" /&gt;
 
-        &lt;xsl:template match="/"&gt;
-            &lt;!-- Inicio de la plantilla --&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;!-- Inicio de la plantilla --&gt;
 
-            &lt;html&gt;
-                &lt;head&gt;
-                    &lt;title&gt;Título del documento transformado&lt;/title&gt;
-                &lt;/head&gt;
+        &lt;html&gt;
+            &lt;head&gt;
+                &lt;title&gt;Título del documento transformado&lt;/title&gt;
+            &lt;/head&gt;
 
-                &lt;body&gt;
+            &lt;body&gt;
                 
-                    &lt;!-- Contenido del documento HTML transformado --&gt;
+                &lt;!-- Contenido del documento HTML transformado --&gt;
 
-                &lt;/body&gt;
-            &lt;/html&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
 
-            &lt;!-- Fin de la plantilla --&gt;
-        &lt;/xsl:template&gt;
+        &lt;!-- Fin de la plantilla --&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -408,23 +408,23 @@ Código por byAd12
                 
                     <p>Dentro de la plantilla se puede tener la siguiente estructura XML básica, donde podremos modificar el contenido dentro de la etiqueta raíz:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:output method="xml" indent="yes" /&gt;
+    &lt;xsl:output method="xml" indent="yes" /&gt;
 
-        &lt;xsl:template match="/"&gt;
-            &lt;!-- Inicio de la plantilla --&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;!-- Inicio de la plantilla --&gt;
 
-            &lt;etiqueta_xml_raiz&gt;
+        &lt;etiqueta_xml_raiz&gt;
 
-                &lt;!-- Contenido del documento XML transformado --&gt;
+            &lt;!-- Contenido del documento XML transformado --&gt;
 
-            &lt;/etiqueta_xml_raiz&gt;
+        &lt;/etiqueta_xml_raiz&gt;
 
-            &lt;!-- Fin de la plantilla --&gt;
-        &lt;/xsl:template&gt;
+        &lt;!-- Fin de la plantilla --&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -433,19 +433,19 @@ Código por byAd12
                 
                     <p>Dentro de la plantilla se puede tener la siguiente estructura, donde podremos modificar el contenido dentro del template según las necesidades:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:output method="text" /&gt;
+    &lt;xsl:output method="text" /&gt;
 
-        &lt;xsl:template match="/"&gt;
-            &lt;!-- Inicio de la plantilla --&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;!-- Inicio de la plantilla --&gt;
 
-            &lt;!-- Contenido del documento de texto transformado --&gt;
+        &lt;!-- Contenido del documento de texto transformado --&gt;
 
-            &lt;!-- Fin de la plantilla --&gt;
-        &lt;/xsl:template&gt;
+        &lt;!-- Fin de la plantilla --&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -521,15 +521,15 @@ Código por byAd12
                 
                     <p>A continuación se muestra un ejemplo de uso del elemento <a href="#Elemento_Value_Of" translate="no">xsl:value-of</a>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:output method="html" indent="yes" /&gt;
+    &lt;xsl:output method="html" indent="yes" /&gt;
 
-        &lt;xsl:template match="/"&gt;
-            &lt;xsl:value-of select="informacion/titulo" /&gt;
-        &lt;/xsl:template&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;xsl:value-of select="informacion/titulo" /&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                     <p>Como resultado daría el siguiente documento HTML, transformando el párrafo al contenido que haya dentro del documento XML que coincida con la expresión XPATH <span class="span_contenido" translate="no">/informacion/titulo</span>:</p>
                     <pre class="codigo" translate="no"><code class="text">Contenido</code></pre>
@@ -541,20 +541,20 @@ Código por byAd12
                 
                     <p>A continuación se muestra un ejemplo de uso del elemento <a href="#Elemento_Value_Of" translate="no">xsl:value-of</a> pero cogiendo valores de elementos de un elemento común repetido múltiples veces en el documento XML:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:output method="text" /&gt;
+    &lt;xsl:output method="text" /&gt;
 
-        &lt;xsl:template match="persona"&gt;
-            &lt;xsl:value-of select="informacion/nombre" /&gt;, &lt;xsl:value-of select="informacion/apellido" /&gt;
-        &lt;/xsl:template&gt;
+    &lt;xsl:template match="persona"&gt;
+        &lt;xsl:value-of select="informacion/nombre" /&gt;, &lt;xsl:value-of select="informacion/apellido" /&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                     <p>Como resultado daría el siguiente documento de texto, como resultado el "nombre" y "apellido" de cada elemento "persona" separados por una coma:</p>
                     <pre class="codigo" translate="no"><code class="text">nombre1,apellido1
-    nombre2,apellido2
-    ...</code></pre>
+nombre2,apellido2
+...</code></pre>
                     
                     <p>Otra forma de hacerlo es seleccionando con el elemento <a href="#Elemento_Template">xsl:template</a> a <span class="span_contenido" translate="no">/</span> y usando el elemento <a href="#Elemento_For_Each">xsl:for-each</a>.</p>
                     
@@ -609,46 +609,46 @@ Código por byAd12
                 
                     <p>A continuación se muestra un ejemplo de uso del elemento <a href="#Elemento_Call_Template" translate="no">xsl:call-template</a>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:output method="html" indent="yes" /&gt;
+    &lt;xsl:output method="html" indent="yes" /&gt;
 
-        &lt;xsl:template name="plantilla-parrafo"&gt;
-            &lt;p&gt;Texto del párrafo&lt;/p&gt;
-        &lt;/xsl:template&gt;
+    &lt;xsl:template name="plantilla-parrafo"&gt;
+        &lt;p&gt;Texto del párrafo&lt;/p&gt;
+    &lt;/xsl:template&gt;
 
-        &lt;xsl:template match="/"&gt;
-            &lt;html&gt;
-                &lt;head&gt;
-                    &lt;title&gt;Título del documento transformado&lt;/title&gt;
-                &lt;/head&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;html&gt;
+            &lt;head&gt;
+                &lt;title&gt;Título del documento transformado&lt;/title&gt;
+            &lt;/head&gt;
 
-                &lt;body&gt;
+            &lt;body&gt;
                 
-                    &lt;xsl:call-template name="plantilla-parrafo" /&gt;
-                    &lt;xsl:call-template name="plantilla-parrafo" /&gt;
+                &lt;xsl:call-template name="plantilla-parrafo" /&gt;
+                &lt;xsl:call-template name="plantilla-parrafo" /&gt;
 
-                &lt;/body&gt;
-            &lt;/html&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
 
-        &lt;/xsl:template&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                     <p>Como resultado daría el siguiente documento HTML:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!DOCTYPE html&gt;
-    &lt;html&gt;
-        &lt;head&gt;
-            &lt;title&gt;Título del documento transformado&lt;/title&gt;
-        &lt;/head&gt;
+&lt;html&gt;
+    &lt;head&gt;
+        &lt;title&gt;Título del documento transformado&lt;/title&gt;
+    &lt;/head&gt;
 
-        &lt;body&gt;
+    &lt;body&gt;
         
-            &lt;p&gt;Texto del párrafo&lt;/p&gt;
-            &lt;p&gt;Texto del párrafo&lt;/p&gt;
+        &lt;p&gt;Texto del párrafo&lt;/p&gt;
+        &lt;p&gt;Texto del párrafo&lt;/p&gt;
 
-        &lt;/body&gt;
-    &lt;/html&gt;</code></pre>
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
 
                 </div>
 
@@ -690,38 +690,38 @@ Código por byAd12
 
                     <p>Partiendo del siguiente XML podemos llamar a un template por cada libro:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;biblioteca&gt;
-    &lt;libro&gt;
-        &lt;titulo&gt;Don Quijote&lt;/titulo&gt;
-        &lt;autor&gt;Cervantes&lt;/autor&gt;
-    &lt;/libro&gt;
-    &lt;libro&gt;
-        &lt;titulo&gt;1984&lt;/titulo&gt;
-        &lt;autor&gt;George Orwell&lt;/autor&gt;
-    &lt;/libro&gt;
-    &lt;/biblioteca&gt;</code></pre>
+&lt;libro&gt;
+    &lt;titulo&gt;Don Quijote&lt;/titulo&gt;
+    &lt;autor&gt;Cervantes&lt;/autor&gt;
+&lt;/libro&gt;
+&lt;libro&gt;
+    &lt;titulo&gt;1984&lt;/titulo&gt;
+    &lt;autor&gt;George Orwell&lt;/autor&gt;
+&lt;/libro&gt;
+&lt;/biblioteca&gt;</code></pre>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;html&gt;
-                &lt;body&gt;
-                    &lt;h2&gt;Listado de libros&lt;/h2&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;html&gt;
+            &lt;body&gt;
+                &lt;h2&gt;Listado de libros&lt;/h2&gt;
 
-                    &lt;xsl:apply-templates select="libro" /&gt;
+                &lt;xsl:apply-templates select="libro" /&gt;
 
-                &lt;/body&gt;
-            &lt;/html&gt;
-        &lt;/xsl:template&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
 
-        &lt;!-- Contenido del template para cada libro --&gt;
-        &lt;xsl:template match="libro"&gt;
-            &lt;div&gt;
-                &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
-                &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
-            &lt;/div&gt;
-        &lt;/xsl:template&gt;
+    &lt;!-- Contenido del template para cada libro --&gt;
+    &lt;xsl:template match="libro"&gt;
+        &lt;div&gt;
+            &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
+            &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -741,9 +741,9 @@ Código por byAd12
                     <p>El siguiente elemento permite crear un bucle que aplicará su contenido por cada nodo seleccionado:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:for-each select="expresion-xpath"&gt;
         
-        &lt;!-- Contenido del template que se aplicará a cada nodo --&gt;
+    &lt;!-- Contenido del template que se aplicará a cada nodo --&gt;
         
-    &lt;/xsl:for-each&gt;</code></pre>
+&lt;/xsl:for-each&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -767,27 +767,27 @@ Código por byAd12
                     <p>Por cada nodo "libro" dentro del nodo "biblioteca" se le aplicará el contenido dentro de la etiqueta <a href="#Elemento_For_Each">xsl:for-each</a>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;html&gt;
-                &lt;body&gt;
-                    &lt;h2&gt;Listado de libros&lt;/h2&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;html&gt;
+            &lt;body&gt;
+                &lt;h2&gt;Listado de libros&lt;/h2&gt;
 
-                    &lt;xsl:for-each select="libro"&gt;
-                        &lt;!-- Inicio del bucle --&gt;
+                &lt;xsl:for-each select="libro"&gt;
+                    &lt;!-- Inicio del bucle --&gt;
 
-                        &lt;div&gt;
-                            &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
-                            &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
-                        &lt;/div&gt;
+                    &lt;div&gt;
+                        &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
+                        &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
+                    &lt;/div&gt;
 
-                        &lt;!-- Fin del bucle (para este libro) --&gt;
-                    &lt;/xsl:for-each&gt;
+                    &lt;!-- Fin del bucle (para este libro) --&gt;
+                &lt;/xsl:for-each&gt;
 
-                &lt;/body&gt;
-            &lt;/html&gt;
-        &lt;/xsl:template&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -806,11 +806,11 @@ Código por byAd12
                 
                     <p>El siguiente elemento se sitúa dentro de un <a href="#Elemento_For_Each">xsl:for-each</a> para ordenar los nodos según unas opciones a configurar:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:sort
-        select="expresion-xpath"
-        order="ascending|descending"
-        case-order="upper-first|lower-first"
-        data-type="string|number"
-    /&gt;</code></pre>
+    select="expresion-xpath"
+    order="ascending|descending"
+    case-order="upper-first|lower-first"
+    data-type="string|number"
+/&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -846,27 +846,27 @@ Código por byAd12
                     <p>Dentro del <a href="#Elemento_For_Each">xsl:for-each</a> se ordenará cada nodo "libro" según su título en formato de texto en orden descendiente:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;html&gt;
-                &lt;body&gt;
-                    &lt;h2&gt;Listado de libros&lt;/h2&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;html&gt;
+            &lt;body&gt;
+                &lt;h2&gt;Listado de libros&lt;/h2&gt;
 
-                    &lt;xsl:for-each select="libro"&gt;
+                &lt;xsl:for-each select="libro"&gt;
 
-                        &lt;xsl:sort select="titulo" order="descending" data-type="string" /&gt;
+                    &lt;xsl:sort select="titulo" order="descending" data-type="string" /&gt;
 
-                        &lt;div&gt;
-                            &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
-                            &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
-                        &lt;/div&gt;
+                    &lt;div&gt;
+                        &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
+                        &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
+                    &lt;/div&gt;
 
-                    &lt;/xsl:for-each&gt;
+                &lt;/xsl:for-each&gt;
 
-                &lt;/body&gt;
-            &lt;/html&gt;
-        &lt;/xsl:template&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -885,8 +885,8 @@ Código por byAd12
 
                     <p>El siguiente elemento permite crear en un XML o HTML de salida un atributo, definiendo su nombre y el valor que tendrá:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:attribute name="nombre"&gt;
-        &lt;xsl:value-of select="expresion-xpath" /&gt;
-    &lt;/xsl:attribute&gt;</code></pre>
+    &lt;xsl:value-of select="expresion-xpath" /&gt;
+&lt;/xsl:attribute&gt;</code></pre>
                     
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -926,25 +926,25 @@ Código por byAd12
                     <p>Dentro de cada nodo "libro" definiré el nombre del autor como atributo "nombre_autor":</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;biblioteca&gt;
-                &lt;titulo&gt;Listado de libros&lt;/titulo&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;biblioteca&gt;
+            &lt;titulo&gt;Listado de libros&lt;/titulo&gt;
 
-                &lt;xsl:for-each select="libro"&gt;
+            &lt;xsl:for-each select="libro"&gt;
 
-                    &lt;libro&gt;
-                        &lt;xsl:attribute name="nombre_autor"&gt;
-                            &lt;xsl:value-of select="autor" /&gt;
-                        &lt;/xsl:attribute&gt;
+                &lt;libro&gt;
+                    &lt;xsl:attribute name="nombre_autor"&gt;
+                        &lt;xsl:value-of select="autor" /&gt;
+                    &lt;/xsl:attribute&gt;
 
-                        &lt;titulo&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/titulo&gt;
-                    &lt;/libro&gt;
+                    &lt;titulo&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/titulo&gt;
+                &lt;/libro&gt;
 
-                &lt;/xsl:for-each&gt;
-            &lt;/biblioteca&gt;
-        &lt;/xsl:template&gt;
+            &lt;/xsl:for-each&gt;
+        &lt;/biblioteca&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -990,9 +990,9 @@ Código por byAd12
 
                     <p>Este elemento permite crear un conjunto de atributos que pueden ser aplicados a cualquier elemento de salida:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:attribute-set name="nombre"&gt;
-        &lt;xsl:attribute name="nombre"&gt; Valor del atributo &lt;/xsl:attribute&gt;
-        ...
-    &lt;/xsl:attribute-set&gt;</code></pre>
+    &lt;xsl:attribute name="nombre"&gt; Valor del atributo &lt;/xsl:attribute&gt;
+    ...
+&lt;/xsl:attribute-set&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -1054,9 +1054,9 @@ Código por byAd12
                     <p>Este elemento permite crear una condicional para interpretar algo solo si una condición se cumple:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:if select="expresion-xpath"&gt;
         
-        &lt;!-- Contenido a interpretar si la condición es verdadera --&gt;
+    &lt;!-- Contenido a interpretar si la condición es verdadera --&gt;
         
-    &lt;/xsl:if&gt;</code></pre>
+&lt;/xsl:if&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -1081,25 +1081,25 @@ Código por byAd12
                     <p>En el siguiente ejemplo solo se enseñan los libros cuyo autor empieze con la letra "A":</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;biblioteca&gt;
-                &lt;titulo&gt;Listado de libros&lt;/titulo&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;biblioteca&gt;
+            &lt;titulo&gt;Listado de libros&lt;/titulo&gt;
 
-                &lt;xsl:for-each select="libro"&gt;
+            &lt;xsl:for-each select="libro"&gt;
 
-                    &lt;xsl:if select="starts-with(autor, 'A')"&gt;
+                &lt;xsl:if select="starts-with(autor, 'A')"&gt;
 
-                        &lt;libro&gt;
-                            &lt;titulo&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/titulo&gt;
-                        &lt;/libro&gt;
+                    &lt;libro&gt;
+                        &lt;titulo&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/titulo&gt;
+                    &lt;/libro&gt;
 
-                    &lt;/xsl:if&gt;
+                &lt;/xsl:if&gt;
 
-                &lt;/xsl:for-each&gt;
-            &lt;/biblioteca&gt;
-        &lt;/xsl:template&gt;
+            &lt;/xsl:for-each&gt;
+        &lt;/biblioteca&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -1118,17 +1118,17 @@ Código por byAd12
 
                     <p>Este elemento permite crear condicionales para interpretar algo en función de que cumple la condición:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:choose&gt;
-        &lt;xsl:when test="condicion"&gt;
-            &lt;!-- Qué se interpreta si la condición es verdadera --&gt;
-        &lt;/xsl:when&gt;
+    &lt;xsl:when test="condicion"&gt;
+        &lt;!-- Qué se interpreta si la condición es verdadera --&gt;
+    &lt;/xsl:when&gt;
 
-        &lt;!-- Se puede poner todos los elementos &lt;xsl:when&gt; que se quieran aquí --&gt;
+    &lt;!-- Se puede poner todos los elementos &lt;xsl:when&gt; que se quieran aquí --&gt;
 
-        &lt;xsl:otherwise&gt;
-            &lt;!-- Qué se interpreta si ninguna condición anterior se cumple - Es opcional --&gt;
-        &lt;/xsl:otherwise&gt;
+    &lt;xsl:otherwise&gt;
+        &lt;!-- Qué se interpreta si ninguna condición anterior se cumple - Es opcional --&gt;
+    &lt;/xsl:otherwise&gt;
         
-    &lt;/xsl:choose&gt;</code></pre>
+&lt;/xsl:choose&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -1160,35 +1160,35 @@ Código por byAd12
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;biblioteca&gt;
-                &lt;titulo&gt;Listado de libros&lt;/titulo&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;biblioteca&gt;
+            &lt;titulo&gt;Listado de libros&lt;/titulo&gt;
 
-                &lt;xsl:for-each select="libro"&gt;
+            &lt;xsl:for-each select="libro"&gt;
 
-                    &lt;xsl:choose&gt;
+                &lt;xsl:choose&gt;
 
-                        &lt;xsl:when test="precio = 0"&gt;
-                            &lt;color&gt;rojo&lt;/color&gt;
-                        &lt;/xsl:when&gt;
-                        &lt;xsl:when test="precio = 10"&gt;
-                            &lt;color&gt;naranja&lt;/color&gt;
-                        &lt;/xsl:when&gt;
-                        &lt;xsl:when test="precio > 20"&gt;
-                            &lt;color&gt;verde&lt;/color&gt;
-                        &lt;/xsl:when&gt;
+                    &lt;xsl:when test="precio = 0"&gt;
+                        &lt;color&gt;rojo&lt;/color&gt;
+                    &lt;/xsl:when&gt;
+                    &lt;xsl:when test="precio = 10"&gt;
+                        &lt;color&gt;naranja&lt;/color&gt;
+                    &lt;/xsl:when&gt;
+                    &lt;xsl:when test="precio > 20"&gt;
+                        &lt;color&gt;verde&lt;/color&gt;
+                    &lt;/xsl:when&gt;
 
-                        &lt;xsl:otherwise&gt;
-                            &lt;color&gt;negro&lt;/color&gt;
-                        &lt;/xsl:otherwise&gt;
+                    &lt;xsl:otherwise&gt;
+                        &lt;color&gt;negro&lt;/color&gt;
+                    &lt;/xsl:otherwise&gt;
 
-                    &lt;/xsl:choose&gt;
+                &lt;/xsl:choose&gt;
 
-                &lt;/xsl:for-each&gt;
-            &lt;/biblioteca&gt;
-        &lt;/xsl:template&gt;
+            &lt;/xsl:for-each&gt;
+        &lt;/biblioteca&gt;
+    &lt;/xsl:template&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -1209,9 +1209,9 @@ Código por byAd12
                     <p>Este elemento permite almacenar valores para ser usados más tarde en otras partes del documento:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:variable name="nombre" select="expresion-xpath"&gt;
 
-        &lt;!-- Aquí se definirá que valor guardará la variable --&gt;
+    &lt;!-- Aquí se definirá que valor guardará la variable --&gt;
         
-    &lt;/xsl:variable&gt;</code></pre>
+&lt;/xsl:variable&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -1274,31 +1274,31 @@ Código por byAd12
                     <p>Con el siguiente código se crea una variable cuyo valor es un estilo CSS y a este se le aplicará a todas las etiquetas:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
 
-        &lt;xsl:template match="/biblioteca"&gt;
-            &lt;html&gt;
-                &lt;body&gt;
-                    &lt;h2&gt;Listado de libros&lt;/h2&gt;
+    &lt;xsl:template match="/biblioteca"&gt;
+        &lt;html&gt;
+            &lt;body&gt;
+                &lt;h2&gt;Listado de libros&lt;/h2&gt;
 
-                    &lt;xsl:for-each select="libro"&gt;
+                &lt;xsl:for-each select="libro"&gt;
 
-                        &lt;div style="{$estilo_css}"&gt;
+                    &lt;div style="{$estilo_css}"&gt;
 
-                            &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
-                            &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
-                        &lt;/div&gt;
+                        &lt;h3&gt; &lt;xsl:value-of select="titulo" /&gt; &lt;/h3&gt;
+                        &lt;p&gt;Autor: &lt;xsl:value-of select="autor" /&gt;&lt;/p&gt;
+                    &lt;/div&gt;
 
-                    &lt;/xsl:for-each&gt;
+                &lt;/xsl:for-each&gt;
 
-                &lt;/body&gt;
-            &lt;/html&gt;
-        &lt;/xsl:template&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
 
-        &lt;!-- Esta es una variable global --&gt;
-        &lt;xsl:variable name="estilo_css"&gt;
-            border: 1px solid red; background-color: white;
-        &lt;/xsl:variable&gt;
+    &lt;!-- Esta es una variable global --&gt;
+    &lt;xsl:variable name="estilo_css"&gt;
+        border: 1px solid red; background-color: white;
+    &lt;/xsl:variable&gt;
 
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 
@@ -1318,18 +1318,18 @@ Código por byAd12
                 
                     <p>Este elemento se sitúa directamente dentro del <a href="#Elemento_Raiz">elemento raíz</a>. Sirve para definir los caracteres y símbolos utilizados para convertir números en cadenas de texto:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;xsl:decimal-format
-        name="string"
-        decimal-separator="char"
-        grouping-separator="char"
-        infinity="string"
-        minus-sign="char"
-        NaN="string"
-        percent="char"
-        per-mille="char"
-        zero-digit="char"
-        digit="char"
-        pattern-separator="char"
-    /&gt;</code></pre>
+    name="string"
+    decimal-separator="char"
+    grouping-separator="char"
+    infinity="string"
+    minus-sign="char"
+    NaN="string"
+    percent="char"
+    per-mille="char"
+    zero-digit="char"
+    digit="char"
+    pattern-separator="char"
+/&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -1392,23 +1392,23 @@ Código por byAd12
                     <h3 id="Función_Format_Number">Elemento <span>&lt;xsl:decimal-format&gt;</span> - Formatear valores con <span>format-number()</span></h3>
                 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
-        &lt;xsl:decimal-format decimal-separator="," grouping-separator="."/&gt;
-        &lt;xsl:template match="/"&gt;
-            &lt;html&gt;
-                &lt;body&gt;
-                    &lt;table border="1"&gt;
-                        &lt;xsl:for-each select="catalogo/cd"&gt;
-                            &lt;tr&gt;
-                                &lt;td&gt;&lt;xsl:value-of select="titulo"/&gt;&lt;/td&gt;
-                                &lt;td&gt;&lt;xsl:value-of select="format-number(precio, '#.##0,00 EUR')"/&gt;&lt;/td&gt;
-                            &lt;/tr&gt;
-                        &lt;/xsl:for-each&gt;
-                    &lt;/table&gt;
-                &lt;/body&gt;
-            &lt;/html&gt;
-        &lt;/xsl:template&gt;
-    &lt;/xsl:stylesheet&gt;</code></pre>
+&lt;xsl:stylesheet version="2.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+    &lt;xsl:decimal-format decimal-separator="," grouping-separator="."/&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;html&gt;
+            &lt;body&gt;
+                &lt;table border="1"&gt;
+                    &lt;xsl:for-each select="catalogo/cd"&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;&lt;xsl:value-of select="titulo"/&gt;&lt;/td&gt;
+                            &lt;td&gt;&lt;xsl:value-of select="format-number(precio, '#.##0,00 EUR')"/&gt;&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/xsl:for-each&gt;
+                &lt;/table&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;</code></pre>
 
                 </div>
 

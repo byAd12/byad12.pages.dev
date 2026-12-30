@@ -16,11 +16,11 @@ Código por byAd12
         <title>Packet Tracer - CLI</title>
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -171,31 +171,31 @@ Código por byAd12
                     
                     <p>Para ver la ruta actual de arranque use <span class="span_contenido" translate="no">set</span> y para inicializar el sistema de ficheros flash use <span class="span_contenido" translate="no">flash_init</span>:</p>
                     <pre class="codigo" translate="no"><code class="cisco">switch: set
-    BOOT=flash:/c2960-lanbasek9-mz.122-55.SE7/c2960-lanbasek9-mz.122-55.SE7.bin
-    (output omitted)
+BOOT=flash:/c2960-lanbasek9-mz.122-55.SE7/c2960-lanbasek9-mz.122-55.SE7.bin
+(output omitted)
 
-    switch: flash_init
-    Initializing Flash...
-    flashfs[0]: 2 files, 1 directories
-    flashfs[0]: 0 orphaned files, 0 orphaned directories
-    flashfs[0]: Total bytes: 32514048
-    flashfs[0]: Bytes used: 11838464
-    flashfs[0]: Bytes available: 20675584
-    flashfs[0]: flashfs fsck took 10 seconds.
-    ...done Initializing Flash.</code></pre>
+switch: flash_init
+Initializing Flash...
+flashfs[0]: 2 files, 1 directories
+flashfs[0]: 0 orphaned files, 0 orphaned directories
+flashfs[0]: Total bytes: 32514048
+flashfs[0]: Bytes used: 11838464
+flashfs[0]: Bytes available: 20675584
+flashfs[0]: flashfs fsck took 10 seconds.
+...done Initializing Flash.</code></pre>
 
                     <p>Después de inicializar, puede ver los ficheros disponibles con <span class="span_contenido" translate="no">dir flash:</span>:</p>
                     <pre class="codigo" translate="no"><code class="cisco">switch: dir flash:
-    Directory of flash:/
-        2  -rwx  11834846  &lt;date&gt;               c2960-lanbasek9-mz.150-2.SE8.bin
-        3  -rwx  2072      &lt;date&gt;               multiple-fs</code></pre>
+Directory of flash:/
+    2  -rwx  11834846  &lt;date&gt;               c2960-lanbasek9-mz.150-2.SE8.bin
+    3  -rwx  2072      &lt;date&gt;               multiple-fs</code></pre>
 
                     <p>Para cambiar la variable de arranque al nuevo IOS y reiniciar el sistema:</p>
                     <pre class="codigo" translate="no"><code class="cisco">switch: BOOT=flash:c2960-lanbasek9-mz.150-2.SE8.bin
-    switch: set
-    BOOT=flash:c2960-lanbasek9-mz.150-2.SE8.bin
-    (output omitted)
-    switch: boot</code></pre>
+switch: set
+BOOT=flash:c2960-lanbasek9-mz.150-2.SE8.bin
+(output omitted)
+switch: boot</code></pre>
 
                     <p class="Expl">Los comandos del gestor de arranque admiten la inicialización de flash, el formateo, la instalación de un nuevo IOS y la recuperación de contraseñas perdidas.</p>
                 </div>
@@ -349,10 +349,10 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="cisco">show ipv6 interface brief</code></pre>
                     <p class="Expl">Enseña de cada interfaz el nombre, IP, Si está reconocida por el sistema (OK?), estado y protocolo. <u>Ejemplo</u>:</p>
                     <pre class="codigo" translate="no"><code class="cisco">Router# show ip interface brief
-    Interface              IP-Address      OK? Method Status                Protocol
-    FastEthernet0/0        192.168.1.1     YES manual up                    up
-    FastEthernet0/1        unassigned      YES unset  administratively down down
-    Vlan1                  unassigned      YES unset  administratively down down</code></pre>
+Interface              IP-Address      OK? Method Status                Protocol
+FastEthernet0/0        192.168.1.1     YES manual up                    up
+FastEthernet0/1        unassigned      YES unset  administratively down down
+Vlan1                  unassigned      YES unset  administratively down down</code></pre>
 
                     <p>Para ver todas las estadísticas y estado de todas las interfaces del equipo:</p>
                     <pre class="codigo" translate="no"><code class="cisco">show interfaces</code></pre>
@@ -442,13 +442,13 @@ Código por byAd12
 
                     <p>Podemos salir de cualquier modo de configuración al anterior. Ej. Si nos encontramos en (config-if) y enviamos este comando pasamos a (config):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config-if)# exit
-    (config)# exit
-    # exit
-    > &lt;Comandos&gt;</code></pre>
+(config)# exit
+# exit
+> &lt;Comandos&gt;</code></pre>
 
                     <p>O podemos salir de cualquier modo de configuración al modo inicial:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config-if)# end
-    # &lt;Comandos&gt;</code></pre>
+# &lt;Comandos&gt;</code></pre>
 
                 </div>
 
@@ -726,14 +726,14 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="cisco"># show interfaces &lt;Interfaz&gt; switchport</code></pre>
                     <p class="Expl">Esto devolverá algo parecido a:</p>
                     <pre class="codigo" translate="no"><code class="cisco">Switchport: Enabled
-    Administrative Mode: trunk
-    Operational Mode: trunk
-    Administrative Trunking Encapsulation: dot1q
-    Operational Trunking Encapsulation: dot1q
-    Access Mode VLAN: 1 (default)
-    Trunking Native Mode VLAN: 99 (VLAN0099)
-    Voice VLAN: none
-    Trunking VLANs Enabled: 10,20,30,99</code></pre>
+Administrative Mode: trunk
+Operational Mode: trunk
+Administrative Trunking Encapsulation: dot1q
+Operational Trunking Encapsulation: dot1q
+Access Mode VLAN: 1 (default)
+Trunking Native Mode VLAN: 99 (VLAN0099)
+Voice VLAN: none
+Trunking VLANs Enabled: 10,20,30,99</code></pre>
 
                 </div>
 
@@ -1083,7 +1083,7 @@ Código por byAd12
                     </p>
                     <p class="Expl">También puede verificar si una VLAN específica está inactiva (creada pero no activa) filtrando la configuración de la interfaz:</p>
                     <pre class="codigo" translate="no"><code class="cisco"># show interface &lt;Interfaz&gt; switchport | include Access Mode VLAN
-                Access Mode VLAN: &lt;VLAN_ID&gt; (Inactive)</code></pre>
+            Access Mode VLAN: &lt;VLAN_ID&gt; (Inactive)</code></pre>
 
                     <p><b><span style="color: rgb(147, 147, 206) !important;">2. Estado de la Interfaz Virtual (SVI)</span></b>:</p>
                     <pre class="codigo" translate="no"><code class="cisco"># show interface vlan &lt;VLAN_ID&gt;</code></pre>
@@ -1336,12 +1336,12 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="cisco"># show etherchannel summary</code></pre>
                     <p class="Expl"><span style="color: orange;">Importante</span>: En el apartado "Ports" debe aparecer una <span class="span_contenido" translate="no">P</span> como en el siguiente ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="cisco"># show etherchannel summary
-        Number of channel-groups in use: 1
-        Number of aggregators:           1
+    Number of channel-groups in use: 1
+    Number of aggregators:           1
 
-        Group  Port-channel  Protocol    Ports
-        ------+-------------+-----------+------------------
-        1      Po1(SU)           LACP   Gig0/1(P) Gig0/2(P)</code></pre>
+    Group  Port-channel  Protocol    Ports
+    ------+-------------+-----------+------------------
+    1      Po1(SU)           LACP   Gig0/1(P) Gig0/2(P)</code></pre>
 
                     <p>Otra manera de verificarlo es mirar si la interfaz port-channel está encendida:</p>
                     <pre class="codigo" translate="no"><code class="cisco"># show interfaces port-channel &lt;Número&gt;</code></pre>
@@ -1355,7 +1355,7 @@ Código por byAd12
 
                     <p>1. Entrar a las interfaces y eliminar el channel-group:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface range &lt;Interfaz1,Interfaz2,...&gt;
-    (config-if-range)# no channel-group &lt;Número&gt;</code></pre>
+(config-if-range)# no channel-group &lt;Número&gt;</code></pre>
 
                     <p>2. Eliminar el port-channel:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# no interface port-channel &lt;Número&gt;</code></pre>
@@ -1450,11 +1450,11 @@ Código por byAd12
                     <p><b>Método 1</b> - Cambiar el modo a Transparente y volver al modo cliente:</p>
                     <p class="Expl">Al pasar a modo transparente, el contador de revisión se reinicia a 0.</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# vtp mode transparent
-    (config)# vtp mode client</code></pre>
+(config)# vtp mode client</code></pre>
 
                     <p><b>Método 2</b> - Borrar la base de datos de VLANs:</p>
                     <pre class="codigo" translate="no"><code class="cisco"># delete vlan.dat
-    # reload</code></pre>
+# reload</code></pre>
 
                 </div>
 
@@ -1997,11 +1997,11 @@ Código por byAd12
 
                     <p>Es buena práctica crear una vlan llamada BlackHole y meter dentro todos los puertos que no se vayan a usar:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# vlan &lt;Número_VLAN_Sin_Usar&gt;
-    (config-vlan)# name BlackHole
-    (config-vlan)# exit</code></pre>
+(config-vlan)# name BlackHole
+(config-vlan)# exit</code></pre>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface range &lt;Interfaces_Sin_Usar&gt;
-    (config-if)# switchport mode access
-    (config-if)# switchport access vlan &lt;Número_VLAN_BlackHole&gt;</code></pre>
+(config-if)# switchport mode access
+(config-if)# switchport access vlan &lt;Número_VLAN_BlackHole&gt;</code></pre>
 
                 </div>
 
@@ -2379,7 +2379,7 @@ Código por byAd12
 
                     <p>Se puede ahorrar tiempo de configuración creando menos rutas. Para ello, podemos crear una dirección de red que englobe a varias subredes como por ejemplo las siguientes:</p>
                     <pre class="codigo" translate="no"><code class="cisco">192.168.0.0/24
-    192.168.1.0/24</code></pre>
+192.168.1.0/24</code></pre>
                     <p class="Expl">Que se pueden sumarizar a una única subred cambiando su máscara:</p>
                     <pre class="codigo" translate="no"><code class="cisco">192.168.0.0/23</code></pre>
 
@@ -2393,16 +2393,16 @@ Código por byAd12
                     <br>
                     <p>También se pueden omitir rutas si estas coinciden con la ruta por defecto. Por ejemplo si tenemos las siguientes rutas:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip route 192.168.0.0 255.255.254.0 s0/1/1
-    (config)# ip route 0.0.0.0 0.0.0 s0/1/1</code></pre>
+(config)# ip route 0.0.0.0 0.0.0 s0/1/1</code></pre>
                     <p class="Expl">Se puede simplificar a una sola ruta:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip route 0.0.0.0 0.0.0 s0/1/1</code></pre>
                     <p>Otro ejemplo sería el siguiente, donde tenemos una ruta de respaldo y una ruta por defecto:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip route 192.168.0.0 255.255.254.0 s0/1/1
-    (config)# ip route 192.168.0.0 255.255.254.0 s0/1/0 100
-    (config)# ip route 0.0.0.0 0.0.0 s0/1/0</code></pre>
+(config)# ip route 192.168.0.0 255.255.254.0 s0/1/0 100
+(config)# ip route 0.0.0.0 0.0.0 s0/1/0</code></pre>
                     <p class="Expl">Se puede quitar la segunda ruta ya que coincide con la ruta por defecto:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip route 192.168.0.0 255.255.254.0 s0/1/1
-    (config)# ip route 0.0.0.0 0.0.0 s0/1/0</code></pre>
+(config)# ip route 0.0.0.0 0.0.0 s0/1/0</code></pre>
                     
                     <br>
                     <p>
@@ -2951,18 +2951,18 @@ Código por byAd12
 
                     <p>1. En todos los routers de la red se debe configurar el <a href="#OSPF_Configuracion_Basica">mismo ID de proceso</a> OSPF junto con un <a href="#OSPF_Router_ID">Router ID</a> único para cada dispositivo:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# router ospf &lt;Número_Proceso&gt;
-    (config-router)# router-id &lt;Dirección_IPv4_Única&gt;</code></pre>
+(config-router)# router-id &lt;Dirección_IPv4_Única&gt;</code></pre>
 
                     <p>2. En cada router se debe indicar a qué área pertenece cada interfaz:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz&gt;
-    (config-if)# ip ospf &lt;Número_Proceso&gt; area &lt;ID_Área&gt;
-    (config-if)# ...</code></pre>
+(config-if)# ip ospf &lt;Número_Proceso&gt; area &lt;ID_Área&gt;
+(config-if)# ...</code></pre>
                     
                     <p>3. En los <u>routers de borde de área</u> (<b>ABR</b>) se debe realizar la misma configuración anterior, asegurándose de que al menos una de sus interfaces pertenezca al área 0.</p>
 
                     <p>4. En cada ABR se deben anunciar las redes sumarizadas de las áreas a las que está conectado directamente:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# router ospf &lt;Número_Proceso&gt;
-    (config-router)# area &lt;ID_Área_Origen&gt; range &lt;IP_Red_Sumarizada&gt; &lt;Máscara_Subred&gt;</code></pre>
+(config-router)# area &lt;ID_Área_Origen&gt; range &lt;IP_Red_Sumarizada&gt; &lt;Máscara_Subred&gt;</code></pre>
                     <ul class="Expl">
                         <li><b>ID_Área_Origen</b>: identificador del área donde se encuentran las rutas que se desean resumir.</li>
                         <li><b>IP_Red_Sumarizada</b>: dirección de red que engloba el conjunto de subredes del área.</li>
@@ -3060,7 +3060,7 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="cisco">(config)# access-list 10 permit 192.168.0.0 0.0.1.255</code></pre>
                     <p class="Expl">Sin sumarizar tendríamos 2 reglas a configurar:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# access-list 10 permit 192.168.0.0 0.0.0.255
-    (config)# access-list 10 permit 192.168.1.0 0.0.0.255</code></pre>
+(config)# access-list 10 permit 192.168.1.0 0.0.0.255</code></pre>
 
                 </div>
 
@@ -3142,7 +3142,7 @@ Código por byAd12
 
                     <p>Permitir solo el tráfico HTTP/TCP y HTTPS/TCP de la red 192.168.10.0/24 a cualquier destino:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# access-list 100 permit tcp 192.168.10.0 0.0.0.255 any eq 80
-    (config)# access-list 100 permit tcp 192.168.10.0 0.0.0.255 any eq 443</code></pre>
+(config)# access-list 100 permit tcp 192.168.10.0 0.0.0.255 any eq 443</code></pre>
                     <p class="Expl">Esta ACL "100" debería asignarse a la entrada de tráfico de la interfaz donde el router tenga conectado la red 192.168.10.0/24.</p>
                     <p class="Expl">
                         Opcionalmente también se puede limitar las respuestas de entrada a la red desde Internet para que solo se permita el tráfico de las 
@@ -3155,7 +3155,7 @@ Código por byAd12
 
                     <p>Denegar el tráfico SSH/TCP de cualquier IP a la red local 192.168.10.0/24:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# access-list 102 deny tcp any 192.168.10.0 0.0.0.255 eq 22
-    (config)# access-list 102 permit ip any any</code></pre>
+(config)# access-list 102 permit ip any any</code></pre>
                     <p class="Expl">
                         Esta ACL "102" debería asignarse a la entrada de tráfico de la interfaz donde el router tenga conectado la red 192.168.10.0/24.
                         <br>
@@ -3187,14 +3187,14 @@ Código por byAd12
                     <p>Si es una ACL estándar:</p>
 
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list standard &lt;Nombre_ACL&gt;
-    (config-std-nacl)# &lt;permit / deny&gt; &lt;A_Quien&gt;
-    (config-std-nacl)# ...</code></pre>
+(config-std-nacl)# &lt;permit / deny&gt; &lt;A_Quien&gt;
+(config-std-nacl)# ...</code></pre>
                     
                     <p>Si es una ACL extendida:</p>
 
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list extended &lt;Nombre_ACL&gt;
-    (config-ext-nacl)# &lt;permit / deny&gt; &lt;Protocolo&gt; &lt;Origen&gt; [Puerto_Origen] &lt;Destino&gt; [Puerto_Destino] [established] [log]
-    (config-ext-nacl)# ...</code></pre>
+(config-ext-nacl)# &lt;permit / deny&gt; &lt;Protocolo&gt; &lt;Origen&gt; [Puerto_Origen] &lt;Destino&gt; [Puerto_Destino] [established] [log]
+(config-ext-nacl)# ...</code></pre>
 
                 </div>
 
@@ -3211,7 +3211,7 @@ Código por byAd12
                     <p>También se puede poner comentarios si la ACL se creó por un nombre:</p>
                     <p class="Expl">Si es una ACL estándar:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list standard &lt;Nombre_ACL&gt;
-    (config-std-nacl)# remark &lt;Texto&gt;</code></pre>
+(config-std-nacl)# remark &lt;Texto&gt;</code></pre>
 
                     <p class="Expl">En una ACL extendida se hace igual pero cambiando "standard" por "extended".</p>
 
@@ -3225,8 +3225,8 @@ Código por byAd12
                     
                     <p>Métete a la ACL para eliminar la regla con el número de secuencia del paso anterior y luego crea la regla de nuevo pero indicando el número de secuencia:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list standard &lt;Número_ACL / Nombre_ACL&gt;
-    (config-std-nacl)# no &lt;Número_Secuencia_Regla&gt;
-    (config-std-nacl)# &lt;Número_Secuencia_Regla&gt; &lt;Pon_La_Regla_Aquí&gt;</code></pre>
+(config-std-nacl)# no &lt;Número_Secuencia_Regla&gt;
+(config-std-nacl)# &lt;Número_Secuencia_Regla&gt; &lt;Pon_La_Regla_Aquí&gt;</code></pre>
                     <p class="Expl">En una ACL extendida se hace igual pero cambiando "standard" por "extended".</p>
 
                 </div>
@@ -3240,7 +3240,7 @@ Código por byAd12
                     
                     <p>Métete a la ACL a editar para ingresar la nueva regla con el número de secuencia escogido en el paso anterior:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list standard &lt;Número_ACL / Nombre_ACL&gt;
-    (config-std-nacl)# &lt;Número_Secuencia_Intermedio_Regla&gt; &lt;Crea_La_Regla_Aquí&gt;</code></pre>
+(config-std-nacl)# &lt;Número_Secuencia_Intermedio_Regla&gt; &lt;Crea_La_Regla_Aquí&gt;</code></pre>
                     <p class="Expl">En una ACL extendida se hace igual pero cambiando "standard" por "extended".</p>
 
                 </div>
@@ -3273,18 +3273,18 @@ Código por byAd12
                     <p><b>Ejemplo</b>: Se permite a la red acceder a sitios web y solo se permiten conexiones TCP a la red si están establecidas:</p>
 
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list extended SURFING
-    (config-ext-nacl)# permit tcp 192.168.10.0 0.0.0.255 any eq 80
-    (config-ext-nacl)# permit tcp 192.168.10.0 0.0.0.255 any eq 443
-    (config-ext-nacl)# exit
-    (config)#
-    (config)# ip access-list extended BROWSING
-    (config-ext-nacl)# permit tcp any 192.168.10.0 0.0.0.255 established
-    (config-ext-nacl)# exit
-    (config)#
-    (config)# interface g0/0/0
-    (config-if)# ip access-group SURFING in
-    (config-if)# ip access-group BROWSING out
-    (config-if)# end</code></pre>
+(config-ext-nacl)# permit tcp 192.168.10.0 0.0.0.255 any eq 80
+(config-ext-nacl)# permit tcp 192.168.10.0 0.0.0.255 any eq 443
+(config-ext-nacl)# exit
+(config)#
+(config)# ip access-list extended BROWSING
+(config-ext-nacl)# permit tcp any 192.168.10.0 0.0.0.255 established
+(config-ext-nacl)# exit
+(config)#
+(config)# interface g0/0/0
+(config-if)# ip access-group SURFING in
+(config-if)# ip access-group BROWSING out
+(config-if)# end</code></pre>
 
                 </div>
 
@@ -3294,12 +3294,12 @@ Código por byAd12
                     <p>Para permitir a un unos equipos específicos el acceso remoto VTY de un router tendremos que crear primero una ACL:</p>
                     
                     <pre class="codigo" translate="no"><code class="cisco">(config)# ip access-list standard &lt;Nombre_ACL&gt;
-    (config-std-nacl)# permit host &lt;IP_Host&gt;
-    (config-std-nacl)# deny any</code></pre>
+(config-std-nacl)# permit host &lt;IP_Host&gt;
+(config-std-nacl)# deny any</code></pre>
 
                     <p>Luego tendremos que meternos a las conexiones VTY y aplicar la ACL:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# line vty 0 15
-    (config-line)# access-class &lt;Nombre_ACL&gt; in</code></pre>
+(config-line)# access-class &lt;Nombre_ACL&gt; in</code></pre>
                     <p>Si el acceso remoto no está configurado todavía, se recomienda seguir la guía: <a href="#Servidor_SSH">Configuración de un servidor SSH</a>.</p>
 
                 </div>
@@ -3360,11 +3360,11 @@ Código por byAd12
                     <p>2. Ahora hay que definir que interfaces actuarán como interna y externa:</p>
                     <p class="Expl"><b>Interna</b> - Son aquellas interfaces conectadas a la red privada (LAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Interna&gt;
-    (config-if)# ip nat inside</code></pre>
+(config-if)# ip nat inside</code></pre>
 
                     <p class="Expl"><b>Externa</b> - Son aquellas interfaces conectadas a la red pública (WAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Externa&gt;
-    (config-if)# ip nat outside</code></pre>
+(config-if)# ip nat outside</code></pre>
 
                     <p>A estas interfaces también hay que <a href="#Direccionamiento">configurarles una IP</a> y definir que estén activas.</p>
 
@@ -3418,11 +3418,11 @@ Código por byAd12
                     <p>4. Ahora hay que definir que interfaces actuarán como interna y externa:</p>
                     <p class="Expl"><b>Interna</b> - Son aquellas interfaces conectadas a la red privada (LAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Interna&gt;
-    (config-if)# ip nat inside</code></pre>
+(config-if)# ip nat inside</code></pre>
 
                     <p class="Expl"><b>Externa</b> - Son aquellas interfaces conectadas a la red pública (WAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Externa&gt;
-    (config-if)# ip nat outside</code></pre>
+(config-if)# ip nat outside</code></pre>
 
                     <p><u>Nota</u>: Las traducciones dinámicas se crean cuando hay tráfico y se eliminan tras un tiempo de inactividad.</p>
 
@@ -3482,11 +3482,11 @@ Código por byAd12
                     <p>3. Ahora hay que definir que interfaces actuarán como interna y externa:</p>
                     <p class="Expl"><b>Interna</b> - Son aquellas interfaces conectadas a la red privada (LAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Interna&gt;
-    (config-if)# ip nat inside</code></pre>
+(config-if)# ip nat inside</code></pre>
 
                     <p class="Expl"><b>Externa</b> - Son aquellas interfaces conectadas a la red pública (WAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Externa&gt;
-    (config-if)# ip nat outside</code></pre>
+(config-if)# ip nat outside</code></pre>
                     
                 </div>
 
@@ -3524,11 +3524,11 @@ Código por byAd12
                     <p>4. Ahora hay que definir que interfaces actuarán como interna y externa:</p>
                     <p class="Expl"><b>Interna</b> - Son aquellas interfaces conectadas a la red privada (LAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Interna&gt;
-    (config-if)# ip nat inside</code></pre>
+(config-if)# ip nat inside</code></pre>
 
                     <p class="Expl"><b>Externa</b> - Son aquellas interfaces conectadas a la red pública (WAN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# interface &lt;Interfaz_Externa&gt;
-    (config-if)# ip nat outside</code></pre>
+(config-if)# ip nat outside</code></pre>
                     
                 </div>
 
@@ -3728,14 +3728,14 @@ Código por byAd12
 
                     <p class="Expl">Para redistribuir todas las rutas aprendidas por BGP desde otros AS, es necesario indicar el número de sistema autónomo propio (ASN):</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# router ospf &lt;Número_Proceso&gt;
-    (config-router)# ! Configuración de router-id, passive-interface, network, etc.
-    (config-router)# redistribute bgp &lt;Número_ASN&gt; subnets</code></pre>
+(config-router)# ! Configuración de router-id, passive-interface, network, etc.
+(config-router)# redistribute bgp &lt;Número_ASN&gt; subnets</code></pre>
                     
                     <p class="Expl">Si además existe una ruta por defecto en la tabla de enrutamiento (aprendida por BGP o configurada estáticamente), esta debe anunciarse explícitamente:</p>
                     <pre class="codigo" translate="no"><code class="cisco">(config)# router ospf &lt;Número_Proceso&gt;
-    (config-router)# ! Configuración de router-id, passive-interface, network, etc.
-    (config-router)# redistribute bgp &lt;Número_ASN&gt; subnets
-    (config-router)# default-information originate</code></pre>
+(config-router)# ! Configuración de router-id, passive-interface, network, etc.
+(config-router)# redistribute bgp &lt;Número_ASN&gt; subnets
+(config-router)# default-information originate</code></pre>
                     <ul class="Expl">
                         <li>Se debe poner "default-information originate" solo en el router que está conectado directamente a Internet.</li>
                         <li>No suele ser necesario redistribuir las rutas de un router conectado directamente a Internet si este solo tiene la ruta por defecto, pero en Packet Tracer no funciona del todo bien.</li>

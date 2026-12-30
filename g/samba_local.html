@@ -16,11 +16,11 @@ Código por byAd12
         <title>SAMBA</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/ini.min.js"></script>
@@ -63,10 +63,10 @@ Código por byAd12
 
                     <pre class="codigo" translate="no"><code class="bash">mkdir /[Carpeta_a_compartir]</code></pre>
                     <pre class="codigo" translate="no"><code class="bash">groupadd [Nombre_grupo]
-    useradd -g [Nombre_grupo] [Nombre_usuario]
-    passwd [Nombre_usuario]</code></pre>
+useradd -g [Nombre_grupo] [Nombre_usuario]
+passwd [Nombre_usuario]</code></pre>
                     <pre class="codigo" translate="no"><code class="bash">chown [Nombre_usuario]:[Nombre_grupo] /[Carpeta_a_compartir]
-    chmod permisos /[Carpeta_a_compartir]</code></pre>
+chmod permisos /[Carpeta_a_compartir]</code></pre>
                     <p class="Expl">El usuario debe tener un nombre igual que en la máquina Windows en la que se vaya a iniciar sesión.</p>
                     <p class="Expl"><u>Importante</u>: Los usuarios no pueden listar el contenido de la carpeta sin el permiso <span class="span_contenido" translate="no">x</span> (eXecute).</p>
                     <p class="Expl"><u>Riesgo de seguridad</u>: Deben configurarse los permisos locales antes de compartir la carpeta ya que, durante el tiempo que se comparte sin los permisos adecuados, se estará permitiendo accesos no deseados al recurso que se esté compartiendo.</p>
@@ -116,27 +116,27 @@ Código por byAd12
                     
                     <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
                     <pre class="codigo" translate="no"><code class="ini">[Nombre_recurso]
-        comment = Comentario del recurso compartido.
-        path = /[Carpeta_a_compartir]
-        browseable = no                # Por defecto: yes
-        valid users = [Usuario1],[Usuario2],%S
-        force user = [Usuario1]        # Por defecto: El usuario que inicia la conexión
-        force group = [Grupo1]         # Por defecto: El grupo primario del usuario que inicia la conexión
-        read only = no                 # Por defecto: yes
-        read list = [Usuario1],[Usuario2]
-        write list = [Usuario1],[Usuario2]
-        create mask = 0700
-        directory mask = 0700
-        guest ok = no                 # Por defecto: no
-        guest only = no               # Por defecto: no
-        guest account = [Usuario1]    # Por defecto: nobody
-        hide files = *.tmp
-        hide dot files = yes
-        follow symlinks = yes         # Por defecto: yes
-        inherit permissions = no      # Por defecto: no
-        wide links = no
-        hosts allow = [PC1]           # Por defecto: (todos)
-        hosts deny = [PC2]
+    comment = Comentario del recurso compartido.
+    path = /[Carpeta_a_compartir]
+    browseable = no                # Por defecto: yes
+    valid users = [Usuario1],[Usuario2],%S
+    force user = [Usuario1]        # Por defecto: El usuario que inicia la conexión
+    force group = [Grupo1]         # Por defecto: El grupo primario del usuario que inicia la conexión
+    read only = no                 # Por defecto: yes
+    read list = [Usuario1],[Usuario2]
+    write list = [Usuario1],[Usuario2]
+    create mask = 0700
+    directory mask = 0700
+    guest ok = no                 # Por defecto: no
+    guest only = no               # Por defecto: no
+    guest account = [Usuario1]    # Por defecto: nobody
+    hide files = *.tmp
+    hide dot files = yes
+    follow symlinks = yes         # Por defecto: yes
+    inherit permissions = no      # Por defecto: no
+    wide links = no
+    hosts allow = [PC1]           # Por defecto: (todos)
+    hosts deny = [PC2]
     </code></pre>
 
                     <div class="TablaDivScroll Expl">
@@ -297,15 +297,15 @@ Código por byAd12
                     
                     <p>Ejemplo de un bloque completo en el fichero <span class="span_url" translate="no">/etc/samba/smb.conf</span>:</p>
                     <pre class="codigo" translate="no"><code class="ini">[global]
-        server role = standalone server # Por defecto: auto
-        netbios name = [Hostname]
-        workgroup = [Nombre_dominio]    # Por defecto: (nulo)
-        security = [Nivel]              # Por defecto: user
-        encrypt passwords = no          # Por defecto: no
-        password server = [Contraseña]  # Por defecto: (nulo)
-        map to guest = never            # Por defecto: never
-        log level = 1
-        log file = /[Ruta_fichero_logs]
+    server role = standalone server # Por defecto: auto
+    netbios name = [Hostname]
+    workgroup = [Nombre_dominio]    # Por defecto: (nulo)
+    security = [Nivel]              # Por defecto: user
+    encrypt passwords = no          # Por defecto: no
+    password server = [Contraseña]  # Por defecto: (nulo)
+    map to guest = never            # Por defecto: never
+    log level = 1
+    log file = /[Ruta_fichero_logs]
     </code></pre>
 
                     <div class="TablaDivScroll Expl">

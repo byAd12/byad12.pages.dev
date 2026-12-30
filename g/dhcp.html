@@ -20,11 +20,11 @@ Código por byAd12
         <title>ISC DHCP - Linux</title>
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -61,8 +61,7 @@ Código por byAd12
                     <h3>1. Instalación</h3>
 
                     <p>En el servidor hay que instalar el servicio correspondiente:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y isc-dhcp-server</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y isc-dhcp-server</code></pre>
 
                 </div>
 
@@ -100,10 +99,10 @@ Código por byAd12
 
                     <p>A continuación hay que modificar las siguientes líneas del fichero...</p>
                     <pre class="codigo" translate="no"><code class="language-ini">INTERFACESv4=""
-    INTERFACESv6=""</code></pre>
+INTERFACESv6=""</code></pre>
                     <p class="Expl">... con el siguiente contenido:</p>
                     <pre class="codigo" translate="no"><code class="language-ini">INTERFACESv4="[Nombre_interfaz_red]"
-    #INTERFACESv6=""</code></pre>
+#INTERFACESv6=""</code></pre>
                     <p class="Expl">
                         <span class="span_contenido" translate="no">INTERFACESv4</span>: Se definen las interfaces de red IPv4 en la que funcionará el servidor.
                         <br>
@@ -125,8 +124,8 @@ Código por byAd12
                     <p>Esta configuración permite configurar el tiempo de concesión de una configuración IP a un equipo:</p>
 
                     <pre class="codigo" translate="no"><code class="language-ini">default-lease-time [Segundos];
-    max-lease-time [Segundos];
-    min-lease-time [Segundos];</code></pre>
+max-lease-time [Segundos];
+min-lease-time [Segundos];</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -153,21 +152,21 @@ Código por byAd12
 
                     <p>Esta configuración crea una subnet donde se define la configuración IP a conceder y los rangos de IPs a asignar:</p>
     <pre class="codigo" translate="no"><code class="language-ini">subnet [Dirección_de_red] netmask [Máscara_punteada] {
-        # Configuración básica
-        option routers [IP_default_gateway];
+    # Configuración básica
+    option routers [IP_default_gateway];
 
-        # Configuración DNS
-        option domain-name "[Nombre_dominio]";
-        option domain-name-servers [IP_servidor_DNS];
+    # Configuración DNS
+    option domain-name "[Nombre_dominio]";
+    option domain-name-servers [IP_servidor_DNS];
 
-        # Configuración de rangos DHCP
-        range [IP_inicial_1] [IP_final_1];
-        range [IP_inicial_2] [IP_final_2];
-        # ...
+    # Configuración de rangos DHCP
+    range [IP_inicial_1] [IP_final_1];
+    range [IP_inicial_2] [IP_final_2];
+    # ...
 
-        # Configuración de un servicio TFTP para el arranque en red de Debian:
-        ## > https://byad12.pages.dev/g/debian_pxe
-    }</code></pre>
+    # Configuración de un servicio TFTP para el arranque en red de Debian:
+    ## > https://byad12.pages.dev/g/debian_pxe
+}</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -224,9 +223,9 @@ Código por byAd12
                     <p>Opcional - también se puede definir una IP estática mediante la dirección MAC del dispositivo:</p>
 
                     <pre class="codigo" translate="no"><code class="language-ini">host [Nombre_dispositivo] {
-        hardware ethernet [MAC_dispositivo];
-        fixed-address [IP_estática];
-    }</code></pre>
+    hardware ethernet [MAC_dispositivo];
+    fixed-address [IP_estática];
+}</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">

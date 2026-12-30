@@ -16,11 +16,11 @@ Código por byAd12
         <title>CUPS</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -66,8 +66,7 @@ Código por byAd12
                     <h3>1. Instalación</h3>
                     
                     <p>En el equipo donde se podrá administrar el servicio hay que instalar los paquetes necesarios:</p>
-                    <pre class="codigo" translate="no"><code class="language-bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="language-bash">apt-get install -y cups cups-pdf</code></pre>
+                    <pre class="codigo" translate="no"><code class="language-bash">apt-get update && apt-get install -y cups cups-pdf</code></pre>
                 </div>
 
                 <div>
@@ -94,10 +93,10 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="language-bash">nano /etc/cups/cupsd.conf</code></pre>
                     <p class="Expl">Hay que configurar la sección <span class="span_contenido" translate="no">&lt;Location /&gt;</span> como en el siguiente bloque, pero definiendo el valor <span class="span_url" translate="no">Dirección_de_red_local</span>:</p>
                     <pre class="codigo" translate="no"><code class="language-bash">&lt;Location /&gt;
-    Order allow,deny
-    Allow localhost
-    Allow [Dirección_de_red_local]
-    &lt;/Location&gt;</code></pre>
+Order allow,deny
+Allow localhost
+Allow [Dirección_de_red_local]
+&lt;/Location&gt;</code></pre>
 
                     <p>Para aplicar los cambios hay que reiniciar el servicio:</p>
                     <pre class="codigo" translate="no"><code class="language-bash">systemctl restart cups</code></pre>

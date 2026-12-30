@@ -16,11 +16,11 @@ Código por byAd12
         <title>VSFTPD - Linux y FileZilla</title>
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -57,8 +57,7 @@ Código por byAd12
                     <h3>Instalación</h3>
 
                     <p>Hay que instalar el servicio correspondiente en el servidor:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y vsftpd</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y vsftpd</code></pre>
 
                     <p class="Expl">Al instalarlo se crea un usuario <span class="span_contenido" translate="no">ftp</span> automáticamente, que se incluye en el grupo <span class="span_contenido" translate="no">ftp</span>.</p>
                     <p class="Expl">También crea el directorio <span class="span_url" translate="no">/srv/ftp</span>, que su propietario es <span class="span_contenido" translate="no">root</span> y su grupo <span class="span_contenido" translate="no">ftp</span>. Sirve como directorio para los usuarios anónimos.</p>
@@ -149,13 +148,13 @@ Código por byAd12
 
                     <p>Enjaular a un usuario local específico - <span class="span_url" translate="no">/etc/vsftpd.conf</span>:</p>
                     <pre class="codigo" translate="no"><code class="bash">chroot_local_user=NO
-    allow_writeable_chroot=YES
-    chroot_list_enable=YES
-    chroot_list_file=/etc/vsftpd.chroot_list</code></pre>
+allow_writeable_chroot=YES
+chroot_list_enable=YES
+chroot_list_file=/etc/vsftpd.chroot_list</code></pre>
                     <p class="Expl">Lista de usuarios a enjaular - <span class="span_url" translate="no">/etc/vsftpd.chroot_list</span>:</p>
                     <pre class="codigo" translate="no"><code class="bash">Nombre_usuario_1
-    Nombre_usuario_2
-    ...</code></pre>
+Nombre_usuario_2
+...</code></pre>
 
                 </div>
 

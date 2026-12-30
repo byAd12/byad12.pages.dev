@@ -16,11 +16,11 @@ Código por byAd12
         <title>NFS</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -56,12 +56,10 @@ Código por byAd12
                     <h3>Instalación</h3>
 
                     <p>En los <b>clientes</b> hay que instalar el siguiente paquete para poder acceder a carpetas compartidas por NFS:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y nfs-common</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y nfs-common</code></pre>
                     
                     <p>En el <b>servidor</b> hay que instalar el siguiente paquete para poder compartir una carpeta por NFS:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y nfs-kernel-server</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y nfs-kernel-server</code></pre>
                     <p class="Expl">Al instalarlo informará que se creó el fichero <span class="span_url" translate="no">/etc/exports</span>.</p>
 
                 </div>

@@ -16,11 +16,11 @@ Código por byAd12
         <title>JavaScript - Linux</title>
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -184,14 +184,14 @@ Código por byAd12
 
                     <p>Formato:</p>
                     <pre class="codigo" translate="no"><code class="js">if (condición1) {
-        // Qué hacer si se cumple condición1
+    // Qué hacer si se cumple condición1
 
-    } else if (condición2) {
-        // Qué hacer si no se cumple pero sí cumple la condición2
+} else if (condición2) {
+    // Qué hacer si no se cumple pero sí cumple la condición2
         
-    } else {
-        // Qué hacer si no se cumple ninguna condición
-    }</code></pre>
+} else {
+    // Qué hacer si no se cumple ninguna condición
+}</code></pre>
 
                 </div>
 
@@ -200,8 +200,8 @@ Código por byAd12
 
                     <p>Ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="js">Lista.forEach((value, key) => {
-        console.log(`${key}: ${value}`);
-    });</code></pre>
+    console.log(`${key}: ${value}`);
+});</code></pre>
                     <p class="Expl">La lista puede ser de una de estas formas:</p>
                     <pre class="codigo" translate="no"><code class="js">Lista = new Map([['Iván', '99'], ['Chema', '98'], ['Iván', '97']]);</code></pre>
                     <pre class="codigo" translate="no"><code class="js">Lista = ['David', 'Chema', 'Iván'];</code></pre>
@@ -214,19 +214,19 @@ Código por byAd12
 
                     <p>Formato:</p>
                     <pre class="codigo" translate="no"><code class="js">function nombre_funcion (parámetros) {
-        // Dentro de la función
-    }</code></pre>
+    // Dentro de la función
+}</code></pre>
                     <p>Para usar un parámetro pasado a la función se llama con su nombre o con <span class="span_contenido" translate="no">${nombre_funcion}</span> si está dentro de un string:</p>
                     <pre class="codigo" translate="no"><code class="js">function nombre_funcion(nombre) {
-        console.log(nombre);
-        console.log(`${nombre}`);
-    }</code></pre>
+    console.log(nombre);
+    console.log(`${nombre}`);
+}</code></pre>
 
                     <p>Se puede devolver un valor con <span class="span_contenido" translate="no">return [valor]</span>:</p>
                     <pre class="codigo" translate="no"><code class="js">function nombre_funcion(nombre) {
-        return `hola ${nombre}`;
-    }
-    console.log(nombre_funcion('Iván'));
+    return `hola ${nombre}`;
+}
+console.log(nombre_funcion('Iván'));
     </code></pre>
 
 
@@ -237,15 +237,15 @@ Código por byAd12
 
                     <p>Formato:</p>
                     <pre class="codigo" translate="no"><code class="js">function a(){
-        let cantidad = 5;
-        const contenedor = document.getElementById("contenedor");
-        for (let i = 1; i &lt;= cantidad; i++) {
-            let nuevoElemento = document.createElement("div");
-            nuevoElemento.classList.add("elemento");
-            nuevoElemento.textContent = "Elemento " + i;
-            contenedor.appendChild(nuevoElemento);
-        }
-    }</code></pre>
+    let cantidad = 5;
+    const contenedor = document.getElementById("contenedor");
+    for (let i = 1; i &lt;= cantidad; i++) {
+        let nuevoElemento = document.createElement("div");
+        nuevoElemento.classList.add("elemento");
+        nuevoElemento.textContent = "Elemento " + i;
+        contenedor.appendChild(nuevoElemento);
+    }
+}</code></pre>
 
                 </div>
 
@@ -263,8 +263,8 @@ Código por byAd12
 
                     <p>En un .html se puede poner de varias formas:</p>
                     <pre class="codigo" translate="no"><code class="js">&lt;script&gt;
-        CÓDIGO DE JS          
-    &lt;/script&gt;</code></pre>
+    CÓDIGO DE JS          
+&lt;/script&gt;</code></pre>
                     <pre class="codigo" translate="no"><code class="js">&lt;script src="fichero.js"&gt;&lt;/script&gt;</code></pre>
                     <pre class="codigo" translate="no"><code class="js">&lt;button onclick="funcion(parámetros)"&gt;BOTÓN&lt;/button&gt;</code></pre>
                     <pre class="codigo" translate="no"><code class="js">&lt;input onchange="funcion(parámetros)"&gt;</code></pre>
@@ -295,9 +295,9 @@ Código por byAd12
 
                     <p>Seleccionar todos los elementos que coincidan, Pej.: "h1", "p, div":</p>
                     <pre class="codigo" translate="no"><code class="js">const var1 = document.querySelectorAll("BLOQUE");
-    var1.forEach(elemento => {
-        elemento.style.color = "blue";
-    });</code></pre>
+var1.forEach(elemento => {
+    elemento.style.color = "blue";
+});</code></pre>
                 </div>
 
                 <div>
@@ -365,7 +365,7 @@ Código por byAd12
 
                     <p>Seleccionamos el objeto y reemplazamos todas las cadenas que coincidan por otras.:</p>
                     <pre class="codigo" translate="no"><code class="js">let texto = "palabra1__palabra2__palabra3";
-    console.log(texto.replace(/__/g, "\n"));</code></pre>
+console.log(texto.replace(/__/g, "\n"));</code></pre>
                     <p class="Expl">En este caso se reemplazan todos los <span class="span_contenido" translate="no">__</span> por <span class="span_contenido" translate="no">\n</span>.</p>
 
                 </div>

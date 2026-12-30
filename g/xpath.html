@@ -16,11 +16,11 @@ Código por byAd12
         <title>XPATH</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/xml.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -109,13 +109,13 @@ Código por byAd12
                     <p class="Expl">En el ejemplo se puede identificar el nodo raíz - <span class="span_url" translate="no">/</span>, seguido de una serie de nodos de elementos hasta el nodo <span class="span_url" translate="no">nombre</span>, a la cual se le aplica una función para obtener un nodo de texto.</p>
                     <p class="Expl">El documento XML se podría ver por ejemplo así:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
-    &lt;tienda&gt;
-        &lt;productos&gt;
-            &lt;producto id="p01"&gt;
-                &lt;nombre&gt;Agua&lt;/nombre&gt;
-            &lt;/producto&gt;
-        &lt;/productos&gt;
-    &lt;/tienda&gt;</code></pre>
+&lt;tienda&gt;
+    &lt;productos&gt;
+        &lt;producto id="p01"&gt;
+            &lt;nombre&gt;Agua&lt;/nombre&gt;
+        &lt;/producto&gt;
+    &lt;/productos&gt;
+&lt;/tienda&gt;</code></pre>
                     <p class="Expl">Y como resultado cogería todos los nodos de texto dentro de todos los nodos elementos <span class="span_url" translate="no">nombre</span>.</p>
                 
                     <p>Hay que tener en cuenta que se puede definir con rutas absolutas o relativas:</p>
@@ -175,9 +175,9 @@ Código por byAd12
                     
                     <p class="Expl">Tomando como ejemplo este nodo raíz:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;producto&gt;
-        &lt;nombre&gt;Pantalla&lt;/nombre&gt;
-        &lt;precio&gt;19.99&lt;/precio&gt;
-    &lt;/producto&gt;</code></pre>
+    &lt;nombre&gt;Pantalla&lt;/nombre&gt;
+    &lt;precio&gt;19.99&lt;/precio&gt;
+&lt;/producto&gt;</code></pre>
 
                     <p class="Expl">Si aplicamos <span class="span_url" translate="no">string()</span> al nodo raíz:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">/producto/string()</code></pre>
@@ -193,13 +193,13 @@ Código por byAd12
                     
                     <p>Primero hay que llegar a la ruta donde se situe el nodo elemento <span class="span_url" translate="no">tiempo_ejecucion</span> del siguiente documento XML:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
-    &lt;servidor&gt;
-        &lt;servicios&gt;
-            &lt;servicio programa="bind9"&gt;
-                &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
-            &lt;/servicio&gt;
-        &lt;/servicios&gt;
-    &lt;/servidor&gt;</code></pre>
+&lt;servidor&gt;
+    &lt;servicios&gt;
+        &lt;servicio programa="bind9"&gt;
+            &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
+        &lt;/servicio&gt;
+    &lt;/servicios&gt;
+&lt;/servidor&gt;</code></pre>
                     <p class="Expl">Si se quiere obtener la etiqueta completa con todo su contenido simplemente se deja así:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">/servidor/servicios/servicio/tiempo_ejecucion</code></pre>
 
@@ -217,13 +217,13 @@ Código por byAd12
                     
                     <p>Primero hay que llegar a la ruta donde se situe el nodo atributo <span class="span_url" translate="no">unidad</span> del siguiente documento XML:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
-    &lt;servidor&gt;
-        &lt;servicios&gt;
-            &lt;servicio programa="bind9"&gt;
-                &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
-            &lt;/servicio&gt;
-        &lt;/servicios&gt;
-    &lt;/servidor&gt;</code></pre>
+&lt;servidor&gt;
+    &lt;servicios&gt;
+        &lt;servicio programa="bind9"&gt;
+            &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
+        &lt;/servicio&gt;
+    &lt;/servicios&gt;
+&lt;/servidor&gt;</code></pre>
                     <p class="Expl">Para seleccionar el nodo atributo se debe poner el símbolo <span class="span_contenido" translate="no">@</span> antes del nombre del atributo.</p>
                     <p class="Expl">En versiones modernas de XPATH hay que definir que se va a coger el contenido dentro del atributo con <span class="span_contenido" translate="no">string()</span>, lo que devolverá "segundos":</p>
                     <pre class="codigo" translate="no"><code class="language-xml">/servidor/servicios/servicio/tiempo_ejecucion/@unidad/string()</code></pre>
@@ -257,34 +257,34 @@ Código por byAd12
                     
                     <p>Se puede filtrar los servicios del siguiente XML que cumplan una condición:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
-    &lt;servidor&gt;
-        &lt;servicios&gt;
-            &lt;servicio programa="bind9"&gt;
-                &lt;tipo_proceso&gt;Padre&lt;/tipo_proceso&gt;
-                &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
-            &lt;/servicio&gt;
-            &lt;servicio programa="apache"&gt;
-                &lt;tipo_proceso&gt;Hijo&lt;/tipo_proceso&gt;
-                &lt;tiempo_ejecucion unidad="minutos"&gt;312&lt;/tiempo_ejecucion&gt;
-            &lt;/servicio&gt;
-        &lt;/servicios&gt;
-    &lt;/servidor&gt;</code></pre>
+&lt;servidor&gt;
+    &lt;servicios&gt;
+        &lt;servicio programa="bind9"&gt;
+            &lt;tipo_proceso&gt;Padre&lt;/tipo_proceso&gt;
+            &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
+        &lt;/servicio&gt;
+        &lt;servicio programa="apache"&gt;
+            &lt;tipo_proceso&gt;Hijo&lt;/tipo_proceso&gt;
+            &lt;tiempo_ejecucion unidad="minutos"&gt;312&lt;/tiempo_ejecucion&gt;
+        &lt;/servicio&gt;
+    &lt;/servicios&gt;
+&lt;/servidor&gt;</code></pre>
 
                     <p>Se puede filtrar los servicios cuyo programa sea exactamente "bind9":</p>
                     <pre class="codigo" translate="no"><code class="language-xml">/servidor/servicios/servicio[@programa = "bind9"]</code></pre>
                     <p class="Expl">Según el ejemplo devolverá:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;servicio programa="bind9"&gt;
-        &lt;tipo_proceso&gt;Padre&lt;/tipo_proceso&gt;
-        &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
-    &lt;/servicio&gt;</code></pre>
+    &lt;tipo_proceso&gt;Padre&lt;/tipo_proceso&gt;
+    &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
+&lt;/servicio&gt;</code></pre>
 
                     <p>Se puede filtrar los servicios cuyo contenido de texto no sea exactamente "bind9":</p>
                     <pre class="codigo" translate="no"><code class="language-xml">/servidor/servicios/servicio[@programa != "bind9"]</code></pre>
                     <p class="Expl">Según el ejemplo devolverá:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;servicio programa="apache"&gt;
-        &lt;tipo_proceso&gt;Hijo&lt;/tipo_proceso&gt;
-        &lt;tiempo_ejecucion unidad="minutos"&gt;312&lt;/tiempo_ejecucion&gt;
-    &lt;/servicio&gt;</code></pre>
+    &lt;tipo_proceso&gt;Hijo&lt;/tipo_proceso&gt;
+    &lt;tiempo_ejecucion unidad="minutos"&gt;312&lt;/tiempo_ejecucion&gt;
+&lt;/servicio&gt;</code></pre>
 
                     <p>Los ejemplos anteriores devolverán todo el nodo <span class="span_url" translate="no">servicio</span> incluido todo los nodos que contenga.</p>
                     
@@ -299,18 +299,18 @@ Código por byAd12
                     
                     <p>Se puede filtrar los servicios del siguiente XML que cumplan una condición sobre un número:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
-    &lt;servidor&gt;
-        &lt;servicios&gt;
-            &lt;servicio programa="bind9"&gt;
-                &lt;tipo_proceso&gt;Padre&lt;/tipo_proceso&gt;
-                &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
-            &lt;/servicio&gt;
-            &lt;servicio programa="apache"&gt;
-                &lt;tipo_proceso&gt;Hijo&lt;/tipo_proceso&gt;
-                &lt;tiempo_ejecucion unidad="minutos"&gt;312&lt;/tiempo_ejecucion&gt;
-            &lt;/servicio&gt;
-        &lt;/servicios&gt;
-    &lt;/servidor&gt;</code></pre>
+&lt;servidor&gt;
+    &lt;servicios&gt;
+        &lt;servicio programa="bind9"&gt;
+            &lt;tipo_proceso&gt;Padre&lt;/tipo_proceso&gt;
+            &lt;tiempo_ejecucion unidad="segundos"&gt;135&lt;/tiempo_ejecucion&gt;
+        &lt;/servicio&gt;
+        &lt;servicio programa="apache"&gt;
+            &lt;tipo_proceso&gt;Hijo&lt;/tipo_proceso&gt;
+            &lt;tiempo_ejecucion unidad="minutos"&gt;312&lt;/tiempo_ejecucion&gt;
+        &lt;/servicio&gt;
+    &lt;/servicios&gt;
+&lt;/servidor&gt;</code></pre>
 
                     <p>Filtramos los tiempos de ejecución si son mayores a 100:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">/servidor/servicios/servicio[tiempo_ejecucion/text() &gt; "100"]</code></pre>

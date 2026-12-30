@@ -16,11 +16,11 @@ Código por byAd12
         <title>XML - Extensible Markup Language</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/xml.min.js"></script>
@@ -56,30 +56,30 @@ Código por byAd12
                 <div>
                     <h3>Ejemplo</h3>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?>
-    &lt;!DOCTYPE clase SYSTEM "validacion.dtd">
-    &lt;clase asignatura="FOL" curso="2025">
+&lt;!DOCTYPE clase SYSTEM "validacion.dtd">
+&lt;clase asignatura="FOL" curso="2025">
 
-        &lt;alumnos&gt;
+    &lt;alumnos&gt;
 
-            &lt;!-- ALUMNO 1 --&gt;
-            &lt;alumno genero="hombre"&gt;
-                &lt;nombre>PEPITO &lt;apellido&gt;GRILLO&lt;/apellido&gt;&lt;/nombre&gt;
-                &lt;nota examen="1">9.8&lt;/nota&gt;
-                &lt;nota examen="2">7.2&lt;/nota&gt;
-                &lt;actividades hechas="si" dia="18" mes="10"/&gt;
-            &lt;/alumno&gt;
+        &lt;!-- ALUMNO 1 --&gt;
+        &lt;alumno genero="hombre"&gt;
+            &lt;nombre>PEPITO &lt;apellido&gt;GRILLO&lt;/apellido&gt;&lt;/nombre&gt;
+            &lt;nota examen="1">9.8&lt;/nota&gt;
+            &lt;nota examen="2">7.2&lt;/nota&gt;
+            &lt;actividades hechas="si" dia="18" mes="10"/&gt;
+        &lt;/alumno&gt;
 
-            &lt;!-- ALUMNO 2 --&gt;
-            &lt;alumno genero="mujer"&gt;
-                &lt;nombre>PEPA &lt;apellido&gt;POMBO&lt;/apellido&gt;&lt;/nombre&gt;
-                &lt;nota examen="1">4.2&lt;/nota&gt;
-                &lt;nota examen="2">5.5&lt;/nota&gt;
-                &lt;actividades hechas="no" dia="0" mes="0"/&gt;
-            &lt;/alumno&gt;
+        &lt;!-- ALUMNO 2 --&gt;
+        &lt;alumno genero="mujer"&gt;
+            &lt;nombre>PEPA &lt;apellido&gt;POMBO&lt;/apellido&gt;&lt;/nombre&gt;
+            &lt;nota examen="1">4.2&lt;/nota&gt;
+            &lt;nota examen="2">5.5&lt;/nota&gt;
+            &lt;actividades hechas="no" dia="0" mes="0"/&gt;
+        &lt;/alumno&gt;
         
-        &lt;/alumnos&gt;
+    &lt;/alumnos&gt;
 
-    &lt;/clase&gt;</code></pre>
+&lt;/clase&gt;</code></pre>
                 </div>
 
                 <div>
@@ -89,12 +89,12 @@ Código por byAd12
 
                     <p class="Expl"><b>DOCUMENT PROLOG</b> (Opcional): Siempre va en la parte superior del documento, antes del elemento raíz. Contiene las declaraciones de XML y tipos de documentos.</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="utf-8" standalone="no"?>
-    &lt;!DOCTYPE clase SYSTEM "validacion.dtd"></code></pre>
+&lt;!DOCTYPE clase SYSTEM "validacion.dtd"></code></pre>
                     
                     <p class="Expl"><b>DOCUMENT ELEMENTS</b>: Empieza en el elemento raíz (root) y acaba en la última línea del documento.</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;clase asignatura="FOL" curso="2025">
-        ...
-    &lt;/clase></code></pre>
+    ...
+&lt;/clase></code></pre>
 
                     <p>
                         <b><span style="color: rgb(147, 147, 206) !important;">Comentarios</span></b>:
@@ -147,9 +147,9 @@ Código por byAd12
 
                     <p>Para solucionar lo anterior se debería de separar cada valor en etiquetas diferentes:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;idiomas&gt; 
-        &lt;idioma&gt;Español&lt;/idioma&gt;
-        &lt;idioma&gt;Gallego&lt;/idioma&gt;
-    &lt;/idiomas&gt;</code></pre>
+    &lt;idioma&gt;Español&lt;/idioma&gt;
+    &lt;idioma&gt;Gallego&lt;/idioma&gt;
+&lt;/idiomas&gt;</code></pre>
                 </div>
 
                 <div>
@@ -169,9 +169,9 @@ Código por byAd12
                     <p>También si no se pone ningún salto de línea en este caso se interpretará como en el segundo cuadro de código:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;idiomas&gt;&lt;idioma&gt;Español&lt;/idioma&gt;&lt;idioma&gt;Gallego&lt;/idioma&gt;&lt;/idiomas&gt;</code></pre>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;idiomas&gt; 
-        &lt;idioma&gt;Español&lt;/idioma&gt;
-        &lt;idioma&gt;Gallego&lt;/idioma&gt;
-    &lt;/idiomas&gt;</code></pre>
+    &lt;idioma&gt;Español&lt;/idioma&gt;
+    &lt;idioma&gt;Gallego&lt;/idioma&gt;
+&lt;/idiomas&gt;</code></pre>
                 </div>
 
             </div>
@@ -351,8 +351,8 @@ Código por byAd12
                     </p>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;![CDATA[
-    CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
-    ]]&gt;</code></pre>
+CONTENIDO CON &lt; &gt; &amp; &apos; &quot;
+]]&gt;</code></pre>
 
                 </div>
 
@@ -393,26 +393,26 @@ Código por byAd12
                     <p>Estos son los documentos XML a juntar:</p>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!-- visitantes.xml --&gt;
-    &lt;usuarios&gt;
-        &lt;usuario dni=""/&gt;
-    &lt;/usuarios&gt;</code></pre>
+&lt;usuarios&gt;
+    &lt;usuario dni=""/&gt;
+&lt;/usuarios&gt;</code></pre>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!-- clientes.xml --&gt;
-    &lt;usuarios&gt;
-        &lt;usuario dni=""/&gt;
-    &lt;/usuarios&gt;</code></pre>
+&lt;usuarios&gt;
+    &lt;usuario dni=""/&gt;
+&lt;/usuarios&gt;</code></pre>
 
                     <p>Al juntarlos sin namespaces, no se puede distinguir a qué documento pertenece cada elemento:</p>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;raiz&gt;
-        &lt;usuarios&gt; &lt;!-- visitantes.xml --&gt;
-            &lt;usuario dni=""/&gt;
-        &lt;/usuarios&gt;
+    &lt;usuarios&gt; &lt;!-- visitantes.xml --&gt;
+        &lt;usuario dni=""/&gt;
+    &lt;/usuarios&gt;
 
-        &lt;usuarios&gt; &lt;!-- clientes.xml --&gt;
-            &lt;usuario dni=""/&gt;
-        &lt;/usuarios&gt;
-    &lt;/raiz&gt;</code></pre>
+    &lt;usuarios&gt; &lt;!-- clientes.xml --&gt;
+        &lt;usuario dni=""/&gt;
+    &lt;/usuarios&gt;
+&lt;/raiz&gt;</code></pre>
 
                 </div>
 
@@ -424,34 +424,34 @@ Código por byAd12
                     <p>1. Declaramos en el elemento raíz o en la propia etiqueta "usuarios" un nombre personalizado (prefijo) para cada documento usando <span class="span_contenido" translate="no">xmlns</span>:</p>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;raiz 
-        xmlns:visitantes="https://byad12.pages.dev/visitantes.xml" 
-        xmlns:clientes="https://byad12.pages.dev/clientes.xml"
-    &gt;</code></pre>
+    xmlns:visitantes="https://byad12.pages.dev/visitantes.xml" 
+    xmlns:clientes="https://byad12.pages.dev/clientes.xml"
+&gt;</code></pre>
                     <p class="Expl">La URL identifica de forma única el vocabulario de cada documento; no necesariamente apunta al fichero real.</p>
 
                     <p>2. Modificamos los elementos para incluir el prefijo del namespace: <span class="span_contenido" translate="no">(Prefijo_xmlns):(Nombre_tag)</span> formando así un <b>nombre cualificado</b>. También aplicamos el prefijo a los sub-elementos:</p>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;visitantes:usuarios&gt;
-        &lt;visitantes:usuario dni=""/&gt;
-    &lt;/visitantes:usuarios&gt;</code></pre>
+    &lt;visitantes:usuario dni=""/&gt;
+&lt;/visitantes:usuarios&gt;</code></pre>
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;clientes:usuarios&gt;
-        &lt;clientes:usuario dni=""/&gt;
-    &lt;/clientes:usuarios&gt;</code></pre>
+    &lt;clientes:usuario dni=""/&gt;
+&lt;/clientes:usuarios&gt;</code></pre>
 
                     <p>Ejemplo completo con todos los cambios:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;raiz 
-        xmlns:visitantes="https://byad12.pages.dev/visitantes.xml" 
-        xmlns:clientes="https://byad12.pages.dev/clientes.xml"
-    &gt;
-        &lt;visitantes:usuarios&gt;
-            &lt;visitantes:usuario dni=""/&gt;
-        &lt;/visitantes:usuarios&gt;
+    xmlns:visitantes="https://byad12.pages.dev/visitantes.xml" 
+    xmlns:clientes="https://byad12.pages.dev/clientes.xml"
+&gt;
+    &lt;visitantes:usuarios&gt;
+        &lt;visitantes:usuario dni=""/&gt;
+    &lt;/visitantes:usuarios&gt;
 
-        &lt;clientes:usuarios&gt;
-            &lt;clientes:usuario dni=""/&gt;
-        &lt;/clientes:usuarios&gt;
-    &lt;/raiz&gt;</code></pre>
+    &lt;clientes:usuarios&gt;
+        &lt;clientes:usuario dni=""/&gt;
+    &lt;/clientes:usuarios&gt;
+&lt;/raiz&gt;</code></pre>
 
                 </div>
 
@@ -494,10 +494,10 @@ Código por byAd12
 
                     <p>Se puede colocar las declaraciones dentro del mismo documento XML:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!DOCTYPE elemento_raiz [
-        declaración1
-        declaración2
-        ...
-    ]&gt;</code></pre>
+    declaración1
+    declaración2
+    ...
+]&gt;</code></pre>
 
                 </div>
 
@@ -506,10 +506,10 @@ Código por byAd12
 
                     <p>Se puede usar declaraciones internas y externas en el mismo <span class="span_contenido" translate="no">DOCTYPE</span>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!DOCTYPE elemento_raiz SYSTEM "fichero.dtd" [
-        declaración1
-        declaración2
-        ...
-    ]&gt;</code></pre>
+    declaración1
+    declaración2
+    ...
+]&gt;</code></pre>
 
                 </div>
 
@@ -535,12 +535,12 @@ Código por byAd12
 
                     <p>En el elemento raíz del documento XML se añadirán los siguientes atributos:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
-    &lt;elemento_raiz 
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="ruta_documento.xsd"
-    &gt;
-        ...
-    &lt;/elemento_raiz&gt;</code></pre>
+&lt;elemento_raiz 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="ruta_documento.xsd"
+&gt;
+    ...
+&lt;/elemento_raiz&gt;</code></pre>
                     <p class="Expl">
                         <b>xmlns:xsi</b> es la definición de un namespace que se le asigna el sufijo <span class="span_contenido" translate="no">xsi</span>, que puede cambiarse a otro pero debe usarse <u>siempre</u> el mismo en todo el documento. 
                         Tiene que tener como valor la URL <span class="span_url" translate="no">http://www.w3.org/2001/XMLSchema-instance</span>.

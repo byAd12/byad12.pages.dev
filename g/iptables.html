@@ -16,11 +16,11 @@ Código por byAd12
         <title>iptables</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -486,19 +486,19 @@ Código por byAd12
 
                     <p>Se puede crear un script de shell donde se definirán todas las reglas y cadenas como el siguiente script de ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="bash">#!/bin/bash
-    iptables -F
-    iptables -t nat -F
-    iptables -Z
-    iptables -t nat -Z
+iptables -F
+iptables -t nat -F
+iptables -Z
+iptables -t nat -Z
 
-    iptables -P INPUT DROP
-    iptables -P OUTPUT DROP
-    iptables -P FORWARD DROP
+iptables -P INPUT DROP
+iptables -P OUTPUT DROP
+iptables -P FORWARD DROP
 
-    # Crear cadenas
-    # Poner reglas INPUT
-    # Poner reglas OUTPUT
-    # Poner reglas FORWARD</code></pre>
+# Crear cadenas
+# Poner reglas INPUT
+# Poner reglas OUTPUT
+# Poner reglas FORWARD</code></pre>
                     <p class="Expl">Es una buena manera de configurar varios equipos sin escribir las cadenas cada vez, además que se permite una organización con comentarios.</p>
                     <p class="Expl"><u>Importante</u>: Antes de ejecutar el script por SSH se debe permitir explícitamente el puerto 22, de lo contrario se perderá la conexión SSH al instante</p>
 

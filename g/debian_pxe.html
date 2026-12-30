@@ -18,11 +18,11 @@ Código por byAd12
         <title>Debian PXE</title>
         
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -75,8 +75,7 @@ Código por byAd12
 
                     <!-- ......................................................... -->
                     <p>1.1. Hay que instalar el servicio correspondiente en el servidor:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y isc-dhcp-server</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y isc-dhcp-server</code></pre>
 
                     <!-- ......................................................... -->
                     <br>
@@ -84,10 +83,10 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="bash">nano /etc/default/isc-dhcp-server</code></pre>
                     <p class="Expl">Dentro de este fichero se deben reemplazar las siguientes líneas:</p>
                     <pre class="codigo" translate="no"><code class="language-ini">INTERFACESv4=""
-    INTERFACESv6=""</code></pre>
+INTERFACESv6=""</code></pre>
                     <p class="Expl">Por las siguientes líneas:</p>
                     <pre class="codigo" translate="no"><code class="language-ini">INTERFACESv4="[Nombre_interfaz_de_red]"
-    #INTERFACESv6=""</code></pre>
+#INTERFACESv6=""</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -123,8 +122,8 @@ Código por byAd12
                     <p class="Expl">1.3.2. Además se debe configurar el tiempo de concesión de las IPs:</p>
 
                     <pre class="codigo" translate="no"><code class="language-ini">default-lease-time [Segundos];
-    max-lease-time [Segundos];
-    min-lease-time [Segundos];</code></pre>
+max-lease-time [Segundos];
+min-lease-time [Segundos];</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -152,31 +151,31 @@ Código por byAd12
                     <p class="Expl">1.3.3. La configuración de las concesiones IP se configuran con el siguiente bloque:</p>
 
                     <pre class="codigo" translate="no"><code class="language-ini">subnet [Dirección_de_red] netmask [Máscara_punteada] {
-        # Configuración básica
-        option routers [IP_default_gateway];
-        next-server [IP_servidor_TFTP];
+    # Configuración básica
+    option routers [IP_default_gateway];
+    next-server [IP_servidor_TFTP];
 
-        # Configuración DNS
-        option domain-name "[Nombre_dominio]";
-        option domain-name-servers [IP_servidor_DNS];
+    # Configuración DNS
+    option domain-name "[Nombre_dominio]";
+    option domain-name-servers [IP_servidor_DNS];
 
-        # Configuración de rangos DHCP
-        range [IP_inicial_1] [IP_final_2];
-        range [IP_inicial_2] [IP_final_2];
-        # ...
+    # Configuración de rangos DHCP
+    range [IP_inicial_1] [IP_final_2];
+    range [IP_inicial_2] [IP_final_2];
+    # ...
 
-        # Permitir arranque por red
-        allow booting;
-        allow bootp;
+    # Permitir arranque por red
+    allow booting;
+    allow bootp;
 
-        # Obtener la arquitectura del cliente 
-        # y seleccionar el fichero de arranque
-        if option arch = 00:07 or option arch = 00:09 {
-            filename "bootnetx64.efi"; # UEFI
-        } else {
-            filename "pxelinux.0"; # BIOS
-        }
-    }</code></pre>
+    # Obtener la arquitectura del cliente 
+    # y seleccionar el fichero de arranque
+    if option arch = 00:07 or option arch = 00:09 {
+        filename "bootnetx64.efi"; # UEFI
+    } else {
+        filename "pxelinux.0"; # BIOS
+    }
+}</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -289,8 +288,7 @@ Código por byAd12
 
                     <!-- ......................................................... -->
                     <p>2.1. Hay que instalar el servicio correspondiente en el servidor:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install tftpd-hpa</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install tftpd-hpa</code></pre>
                     <p class="Expl">El servicio no requiere configuración pero si descargar los ficheros necesarios.</p>
 
                     <!-- ......................................................... -->
@@ -390,14 +388,14 @@ Código por byAd12
 
                     <p class="Expl">Definir la contraseña del usuario root:</p>
                     <pre class="codigo" translate="no"><code class="text">passwd passwd/root-password password contraseña_segura
-    passwd passwd/root-password-again password contraseña_segura</code></pre>
+passwd passwd/root-password-again password contraseña_segura</code></pre>
 
                     <p class="Expl">Crear un nuevo usuario local [se solicita obligatoriamente]:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i passwd/user-fullname string [Nombre_completo_usuario]
-    d-i passwd/username string [Nombre_usuario]
+d-i passwd/username string [Nombre_usuario]
 
-    d-i passwd/user-password password [Contraseña_segura]
-    d-i passwd/user-password-again password [Contraseña_segura]</code></pre>
+d-i passwd/user-password password [Contraseña_segura]
+d-i passwd/user-password-again password [Contraseña_segura]</code></pre>
 
                     <p class="Expl">Asignar la contraseña al usuario local mediante un hash MD5 [opcional]:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i passwd/user-password-crypted password [Hash_MD5]</code></pre>
@@ -442,9 +440,9 @@ Código por byAd12
 
                     <p class="Expl">Después de configurar el particionado se debe especificar que se aplique el proceso sin más preguntas:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i partman-partitioning/confirm_write_new_label boolean true
-    d-i partman/choose_partition select finish
-    d-i partman/confirm boolean true
-    d-i partman/confirm_nooverwrite boolean true</code></pre>
+d-i partman/choose_partition select finish
+d-i partman/confirm boolean true
+d-i partman/confirm_nooverwrite boolean true</code></pre>
                     <p class="Expl">
                         En la sección de "<a href="#fichero-de-respuestas-crear-particiones-manualmente">Fichero de respuestas: crear particiones manualmente</a>" 
                         se explica detalladamente como crear cada partición necesaria gestionando manualmente su espacio en disco.
@@ -455,9 +453,9 @@ Código por byAd12
 
                     <p class="Expl">Ya que netinst requiere el uso de red, hay que elegir que mirror se usará para la instalación del sistema:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i mirror/country string manual
-    d-i mirror/http/hostname string deb.debian.org
-    d-i mirror/http/directory string /debian
-    d-i mirror/http/proxy string</code></pre>
+d-i mirror/http/hostname string deb.debian.org
+d-i mirror/http/directory string /debian
+d-i mirror/http/proxy string</code></pre>
 
                     <br>
                     <p>Configuraciones de personalización:</p>
@@ -470,7 +468,7 @@ Código por byAd12
 
                     <p class="Expl">Para instalar el sistema estándar <b>con</b> interfaz gráfica (GNOME, MATE...) y un entorno de escritorio:</p>
                     <pre class="codigo" translate="no"><code class="text">tasksel tasksel/first multiselect standard, desktop
-    tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
+tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
 
                     <p class="Expl">Para instalar el sistema estándar <b>sin</b> interfaz gráfica ni entorno de escritorio:</p>
                     <pre class="codigo" translate="no"><code class="text">tasksel tasksel/first multiselect standard</code></pre>
@@ -506,9 +504,9 @@ Código por byAd12
 
                     <p class="Expl">Dentro de ese fichero hay varios bloques de configuración como el siguiente:</p>
                     <pre class="codigo" translate="no"><code class="text">label install
-            menu label ^Install
-            kernel debian-installer/amd64/linux
-            append vga=788 initrd=debian-installer/amd64/initrd.gz --- quiet</code></pre>
+        menu label ^Install
+        kernel debian-installer/amd64/linux
+        append vga=788 initrd=debian-installer/amd64/initrd.gz --- quiet</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -559,9 +557,9 @@ Código por byAd12
                     <br>
                     <p>5.2. Lo que hay que hacer es añadir debajo del bloque de configuración existente otro bloque separado por una línea vacía:</p>
                     <pre class="codigo" translate="no"><code class="text">label instalacion-desatendida-gnome
-            menu label Instalación desatendida de ^GNOME
-            kernel debian-installer/amd64/linux
-            append vga=788 initrd=debian-installer/amd64/initrd.gz auto=true priority=critical preseed/url=tftp://[IP_servidor_TFTP]/[Fichero_Respuestas].cfg --- quiet</code></pre>
+        menu label Instalación desatendida de ^GNOME
+        kernel debian-installer/amd64/linux
+        append vga=788 initrd=debian-installer/amd64/initrd.gz auto=true priority=critical preseed/url=tftp://[IP_servidor_TFTP]/[Fichero_Respuestas].cfg --- quiet</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -630,9 +628,9 @@ Código por byAd12
 
                     <p>Con el siguiente comando se especifica qué comandos se ejecutarán al finalizar la instalación:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i preseed/late_command string \
-        in-target [Comando 1]; \
-        in-target [Comando 2]; \
-        ...;</code></pre>
+    in-target [Comando 1]; \
+    in-target [Comando 2]; \
+    ...;</code></pre>
 
                     <ul class="Expl">
                         <li><span class="span_contenido" translate="no">in-target</span> indica que el comando se va a ejecutar en el sistema a instalar y no en el instalador.</li>
@@ -676,9 +674,9 @@ Código por byAd12
 
                     <p>2. Luego hay que especificar que se debe ejecutar una serie de comandos al finalizar la instalación:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i preseed/late_command string \
-        mkdir -p /target/[Ruta_absoluta]; \
-        echo "/[Ruta_absoluta]    *(ro)" >> /target/etc/exports; \
-        in-target systemctl enable nfs-kernel-server;</code></pre>
+    mkdir -p /target/[Ruta_absoluta]; \
+    echo "/[Ruta_absoluta]    *(ro)" >> /target/etc/exports; \
+    in-target systemctl enable nfs-kernel-server;</code></pre>
                         
                     <ol class="Expl">
                         <li><span class="span_contenido" translate="no">midir</span> → Crea la carpeta en el sistema a instalar (no en el instalador) antes de compartirla.</li>
@@ -701,8 +699,8 @@ Código por byAd12
 
                     <p>2. Luego hay que especificar que se debe ejecutar una serie de comandos al finalizar la instalación:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i preseed/late_command string \
-        mkdir -p /target/[Carpeta_local]; \
-        echo "[IP_servidor]:/[Carpeta_remota]    /[Carpeta_local]    nfs    defaults,_netdev,nfsvers=3    0    0" >> /target/etc/fstab;</code></pre>
+    mkdir -p /target/[Carpeta_local]; \
+    echo "[IP_servidor]:/[Carpeta_remota]    /[Carpeta_local]    nfs    defaults,_netdev,nfsvers=3    0    0" >> /target/etc/fstab;</code></pre>
                         
                     <ol class="Expl">
                         <li><span class="span_contenido" translate="no">midir</span> → Crea la carpeta en el sistema a instalar (no en el instalador) antes de montar la carpeta remota.</li>
@@ -728,16 +726,16 @@ Código por byAd12
                     <p>A continuación se muestra la sintaxis básica para definir varias particiones en una misma receta:</p>
 
                     <pre class="codigo" translate="no"><code class="text">d-i partman-auto/expert_recipe string \
-        [Nombre de la receta] ::          \
-            [Partición 1]                 \
-                [Opciones]                \
-            .                             \
-            [Partición 2]                 \
-                [Opciones]                \
-            .                             \
-            [Partición 3]                 \
-                [Opciones]                \
-            .</code></pre>
+    [Nombre de la receta] ::          \
+        [Partición 1]                 \
+            [Opciones]                \
+        .                             \
+        [Partición 2]                 \
+            [Opciones]                \
+        .                             \
+        [Partición 3]                 \
+            [Opciones]                \
+        .</code></pre>
                     <p class="Expl">
                         El símbolo <span class="span_contenido" translate="no">\</span> sirve para continuar la línea en otra.
                         El símbolo <span class="span_contenido" translate="no">.</span> sirve para separar cada partición.
@@ -746,7 +744,7 @@ Código por byAd12
                     <br>
                     <p>Formato de cada partición:</p>
                     <pre class="codigo" translate="no"><code class="text">[Tamaño mínimo MB] [Prioridad MB] [Tamaño máximo MB] [Sistema de ficheros] \
-        [Opciones] \</code></pre>
+    [Opciones] \</code></pre>
                     <p class="Expl">La suma de los tamaños mínimos indica el espacio mínimo que debe tener el disco. Si el disco es más pequeño, la instalación fallará.</p>
                     <p class="Expl">El espacio restante se reparte entre las particiones según su prioridad.</p>
                     <ul class="Expl">
@@ -797,27 +795,27 @@ Código por byAd12
 
                     <p><b>Ejemplo</b> - Creación de una partición <span class="span_url" translate="no">/boot</span>, <span class="span_url" translate="no">swap</span> y otra con el resto de espacio (<span class="span_url" translate="no">/</span>):</p>
                     <pre class="codigo" translate="no"><code class="text">d-i partman-auto/expert_recipe string                         \
-        boot-root ::                                            \
-                40 50 100 ext3                                  \
-                        $primary{ } $bootable{ }                \
-                        method{ format } format{ }              \
-                        use_filesystem{ } filesystem{ ext3 }    \
-                        mountpoint{ /boot }                     \
-                .                                               \
-                500 10000 1000000000 ext3                       \
-                        method{ format } format{ }              \
-                        use_filesystem{ } filesystem{ ext3 }    \
-                        mountpoint{ / }                         \
-                .                                               \
-                64 512 300% linux-swap                          \
-                        method{ swap } format{ }                \
-                .</code></pre>
+    boot-root ::                                            \
+            40 50 100 ext3                                  \
+                    $primary{ } $bootable{ }                \
+                    method{ format } format{ }              \
+                    use_filesystem{ } filesystem{ ext3 }    \
+                    mountpoint{ /boot }                     \
+            .                                               \
+            500 10000 1000000000 ext3                       \
+                    method{ format } format{ }              \
+                    use_filesystem{ } filesystem{ ext3 }    \
+                    mountpoint{ / }                         \
+            .                                               \
+            64 512 300% linux-swap                          \
+                    method{ swap } format{ }                \
+            .</code></pre>
 
                     <p>Una vez se configuren las particiones se debe indicar otras configuraciones avanzadas:</p>
                     <pre class="codigo" translate="no"><code class="text">d-i partman-partitioning/confirm_write_new_label boolean true
-    d-i partman/choose_partition select finish
-    d-i partman/confirm boolean true
-    d-i partman/confirm_nooverwrite boolean true</code></pre>
+d-i partman/choose_partition select finish
+d-i partman/confirm boolean true
+d-i partman/confirm_nooverwrite boolean true</code></pre>
 
                 </div>
 

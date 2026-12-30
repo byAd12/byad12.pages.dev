@@ -16,11 +16,11 @@ Código por byAd12
         <title>nftables</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -61,23 +61,23 @@ Código por byAd12
                     <p>También debe tener una IP estática, que se puede configurar en el fichero <span class="span_url" translate="no">/etc/netplan/00-installer-config.yml</span>.</p>
                     <p class="Expl">El siguiente ejemplo de configuración implica 2 interfaces de red, donde <span class="span_contenido" translate="no">enp0s3</span> está conectado a internet y <span class="span_contenido" translate="no">enp0s4</span> estña conectado a una red interna:</p>
                     <pre class="codigo" translate="no"><code class="yml">network:
-    ethernets:
-        enp0s3:
-        addresses:
-            - IP_ESTÁTICA/MÁSCARA_CIDR
-        routes:
-            - to: default
-            via: IP_GATEWAY
-        nameservers:
-            addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2, ...]
-        enp0s4:
-        addresses:
-            - IP_ESTÁTICA/MÁSCARA_CIDR
-    version: 2</code></pre>
+ethernets:
+    enp0s3:
+    addresses:
+        - IP_ESTÁTICA/MÁSCARA_CIDR
+    routes:
+        - to: default
+        via: IP_GATEWAY
+    nameservers:
+        addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2, ...]
+    enp0s4:
+    addresses:
+        - IP_ESTÁTICA/MÁSCARA_CIDR
+version: 2</code></pre>
                     <p class="Expl">Puedes configurar una segunda IP en una interfaz con una nueva línea:</p>
-                    <pre class="codigo" translate="no"><code class="yml">      addresses:
-            - IP_ESTÁTICA_1/MÁSCARA_CIDR
-            - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
+                    <pre class="codigo" translate="no"><code class="yml">        addresses:
+        - IP_ESTÁTICA_1/MÁSCARA_CIDR
+         - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
                     <p class="Expl">Para aplicar la configuración del fichero hay que ejecutar el siguiente comando:</p>
                     <pre class="codigo" translate="no"><code class="bash">netplay apply</code></pre>
 
@@ -90,8 +90,7 @@ Código por byAd12
                     <h3>Instalación y configuración</h3>
 
                     <p>En el equipo que actuará como firewall se deberá actualizar e instalar el siguiente paquete:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y nftables</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y nftables</code></pre>
 
                     <p>
                         El servicio <span class="span_contenido" translate="no">nftables</span> es el encargado de aplicar las reglas en el equipo.
@@ -139,19 +138,19 @@ Código por byAd12
                     <p>El fichero <span class="span_url" translate="no">/etc/nftables.conf</span> tiene la siguiente configuración por defecto:</p>
                     <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
 
-    flush ruleset
+flush ruleset
 
-    table inet filter {
-            chain input {
-                    type filter hook input priority filter;
-            }
-            chain forward {
-                    type filter hook forward priority filter;
-            }
-            chain output {
-                    type filter hook output priority filter;
-            }
-    }</code></pre>
+table inet filter {
+        chain input {
+                type filter hook input priority filter;
+        }
+        chain forward {
+                type filter hook forward priority filter;
+        }
+        chain output {
+                type filter hook output priority filter;
+        }
+}</code></pre>
 
                     <p>La línea con <span class="span_contenido" translate="no">flush ruleset</span> indica que se debe eliminar todas las reglas del firewall en memoria.</p>
 
@@ -182,17 +181,17 @@ Código por byAd12
                     
                     <p>Para cambiar la política de una cadena hay que añadir <span class="span_contenido" translate="no">policy drop</span> como, por ejemplo, en <span class="span_contenido" translate="no">forward</span>:</p>
                     <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-        type filter hook CADENA priority filter; policy drop;
-    }</code></pre>
+    type filter hook CADENA priority filter; policy drop;
+}</code></pre>
                     <p class="Expl">Se recomienda tener <span class="span_contenido" translate="no">policy drop</span> en todas las cadenas.</p>
 
                     <p>Si se añade una línea con solo <span class="span_contenido" translate="no">accept</span>, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
 
                     <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-        type filter hook CADENA priority filter; policy drop;
-        # ...
-        accept
-    }</code></pre>
+    type filter hook CADENA priority filter; policy drop;
+    # ...
+    accept
+}</code></pre>
 
                 </div>
 
@@ -201,10 +200,10 @@ Código por byAd12
 
                     <p>Dentro de una cadena puedes aplicar cadenas en orden. Se recomienda denegar todo y solo permitir lo necesario:</p>
                     <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-        type filter hook CADENA priority filter; policy drop;
-        # (Pon aquí las reglas que permitan el tráfico)
-        # ...
-    }</code></pre>
+    type filter hook CADENA priority filter; policy drop;
+    # (Pon aquí las reglas que permitan el tráfico)
+    # ...
+}</code></pre>
                     <p class="Expl">Puedes ver todas las reglas en <a href="https://wiki.nftables.org/wiki-nftables/index.php/Quick_reference-nftables_in_10_minutes" target="_blank">wiki.nftables.org</a>.</p>
 
                     <h4>Valores de un paquete:</h4>
@@ -304,12 +303,12 @@ Código por byAd12
                     <h4>Ejemplo de una cadena con varias reglas:</h4>
 
                     <pre class="codigo" translate="no"><code class="conf">chain CADENA {
-        type filter hook CADENA priority filter; policy drop;
-        
-        ct state { established, related } accept
-        ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
-        iifname enp0s10 log prefix "Se deniega enp0s10" drop
-    }</code></pre>
+    type filter hook CADENA priority filter; policy drop;
+    
+    ct state { established, related } accept
+    ip saddr 192.168.202.235 log prefix "Se permite a 192.168.202.235" accept
+    iifname enp0s10 log prefix "Se deniega enp0s10" drop
+}</code></pre>
 
                 </div>
 
@@ -321,13 +320,13 @@ Código por byAd12
                     <p>Al principio de un fichero de configuración puedes crear estas definiciones con el siguiente formato:</p>
                     <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
 
-    define NOMBRE_DEFINICION_1 = VALOR
-    define NOMBRE_DEFINICION_2 = VALOR
-    # ...
+define NOMBRE_DEFINICION_1 = VALOR
+define NOMBRE_DEFINICION_2 = VALOR
+# ...
 
-    table inet filter {
-        # (cadenas)
-    }</code></pre>
+table inet filter {
+    # (cadenas)
+}</code></pre>
                     <p class="Expl">El valor no tiene que estar entre comillas.</p>
 
                     <p>Recuerda que puedes asignar varios valores en una definición utilizando los corchetes y separando los valores entre comas:</p>
@@ -365,22 +364,22 @@ Código por byAd12
                     <p>Fichero <span class="span_url" translate="no">/etc/nftables.conf</span>:</p>
                     <pre class="codigo" translate="no"><code class="conf">#!/usr/sbin/nft -f
 
-    flush ruleset
+flush ruleset
 
-    include "/etc/nf-define.conf"
+include "/etc/nf-define.conf"
 
-    table inet filter {
-        include "/etc/nf-prerouting.conf"
-    }</code></pre>
+table inet filter {
+    include "/etc/nf-prerouting.conf"
+}</code></pre>
                     <p>Fichero <span class="span_url" translate="no">/etc/nf-prerouting.conf</span>:</p>
                     <pre class="codigo" translate="no"><code class="conf">chain prerouting {
-        type nat hook prerouting priority dstnat;
-        # ...
-    }</code></pre>
+    type nat hook prerouting priority dstnat;
+    # ...
+}</code></pre>
                     <p>Fichero <span class="span_url" translate="no">/etc/nf-define.conf</span>:</p>
                     <pre class="codigo" translate="no"><code class="conf">define NOMBRE_DEFINICION_1 = VALOR
-    define NOMBRE_DEFINICION_2 = VALOR
-    # ...</code></pre>
+define NOMBRE_DEFINICION_2 = VALOR
+# ...</code></pre>
 
                 </div>
 
@@ -407,13 +406,13 @@ Código por byAd12
 
                     <h4>Formato de una regla DNAT:</h4>
                     <pre class="codigo" translate="no"><code class="conf">table inet filter {
-        # (las otras cadenas)
-        chain prerouting { 
-            type nat hook prerouting priority dstnat;
+    # (las otras cadenas)
+    chain prerouting { 
+        type nat hook prerouting priority dstnat;
 
-            iifname INTERFAZ_ORIGEN ip daddr IP_DESTINO tcp dport PUERTO_DESTINO dnat to NUEVA_IP:PUERTO_DESTINO
-        }
-    }</code></pre>
+        iifname INTERFAZ_ORIGEN ip daddr IP_DESTINO tcp dport PUERTO_DESTINO dnat to NUEVA_IP:PUERTO_DESTINO
+    }
+}</code></pre>
 
                     <h4>Ejemplos de reglas DNAT:</h4>
 
@@ -448,12 +447,12 @@ Código por byAd12
 
                     <h4>Formato de una regla MASQUERADE:</h4>
                     <pre class="codigo" translate="no"><code class="conf">table inet filter {
-        # (las otras cadenas)
-        chain postrouting {
-            type nat hook postrouting priority srcnat;
-            oif "INTERFAZ_DESTINO" masquerade
-        }
-    }</code></pre>
+    # (las otras cadenas)
+    chain postrouting {
+        type nat hook postrouting priority srcnat;
+        oif "INTERFAZ_DESTINO" masquerade
+    }
+}</code></pre>
                     
                 </div>
 
@@ -466,9 +465,9 @@ Código por byAd12
 
                     <p>La política de <span class="span_contenido" translate="no">input</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
                     <pre class="codigo" translate="no"><code class="conf">chain input {
-        type filter hook input priority filter; policy drop;
-        # El resto de reglas aquí
-    }</code></pre>
+    type filter hook input priority filter; policy drop;
+    # El resto de reglas aquí
+}</code></pre>
 
                     <h4>Permitir tráfico relacionado:</h4>
                     <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
@@ -497,9 +496,9 @@ Código por byAd12
 
                     <p>La política de <span class="span_contenido" translate="no">forward</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
                     <pre class="codigo" translate="no"><code class="conf">chain forward {
-        type filter hook forward priority filter; policy drop;
-        # El resto de reglas aquí
-    }</code></pre>
+    type filter hook forward priority filter; policy drop;
+    # El resto de reglas aquí
+}</code></pre>
 
                     <h4>Permitir tráfico relacionado y DNAT:</h4>
                     <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>
@@ -519,7 +518,7 @@ Código por byAd12
                     <h4>Permitir consultas de los clientes a un servidor DNS interno:</h4>
                     <p>Con las siguientes 2 reglas se permite que los clientes puedan realizar consultas DNS con TCP y UDP al servidor DNS (puerto 53):</p>
                     <pre class="codigo" translate="no"><code class="conf">iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
-    iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
+iif INTERFAZ_CLIENTES ip daddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
                     <p class="Expl">Si se configuró <span class="span_contenido" translate="no">ct state established,related accept</span> se permitirá que el servidor responda a cada consulta.</p>
                     <p class="Expl">
                         Ten en cuenta que no solo los clientes deben de poder resolver las consultas.
@@ -532,7 +531,7 @@ Código por byAd12
                         que permiten el tráfico de ese servidor DNS interno a cualquier otro servidor DNS, siempre y cuando se utilice el puerto 53:
                     </p>
                     <pre class="codigo" translate="no"><code class="conf">ip saddr IP_SERVIDOR_DNS udp dport 53 ct state new accept
-    ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
+ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
 
                     <h4>Permitir consultas de los clientes a servidores HTTP/S:</h4>
                     <p>Con la siguiente regla se permite que los clientes puedan realizar solicitudes HTTP y HTTPS a cualquier servidor interno y externo:</p>
@@ -558,14 +557,14 @@ Código por byAd12
                         Esta tabla utiliza un helper que es capaz de detectar conexiones FTP relacionadas y permitirlas:
                     </p>
                     <pre class="codigo" translate="no"><code class="conf">table inet ftp_helper {
-        ct helper conexion-ftp {
-            type "ftp" protocol tcp
-        }
-        chain prerouting {
-            type filter hook prerouting priority raw; policy accept;
-            tcp dport 21 ct helper set "conexion-ftp"
-        }
-    }</code></pre>
+    ct helper conexion-ftp {
+        type "ftp" protocol tcp
+    }
+    chain prerouting {
+        type filter hook prerouting priority raw; policy accept;
+        tcp dport 21 ct helper set "conexion-ftp"
+    }
+}</code></pre>
 
                 </div>
 
@@ -578,9 +577,9 @@ Código por byAd12
 
                     <p>La política de <span class="span_contenido" translate="no">output</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
                     <pre class="codigo" translate="no"><code class="conf">chain output {
-        type filter hook output priority filter; policy drop;
-        # El resto de reglas aquí
-    }</code></pre>
+    type filter hook output priority filter; policy drop;
+    # El resto de reglas aquí
+}</code></pre>
 
                     <h4>Permitir tráfico relacionado:</h4>
                     <p>Se recomienda que siempre se permitan las conexiones relacionadas y establecidas para ahorrar configurar reglas adicionales:</p>

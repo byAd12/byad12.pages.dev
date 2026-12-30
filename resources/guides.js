@@ -58,40 +58,44 @@ window.addEventListener('DOMContentLoaded', () => {
 // ==========================================================
 // COPIAR CONTENIDO DE .codigo
 
-const elementosCodigo = document.querySelectorAll('pre');
+function iniciarCopiarCodigo() {
+  const elementosCodigo = document.querySelectorAll('pre');
 
-elementosCodigo.forEach(elemento => {
-  const codigoTexto = elemento.innerText;
-  elemento.style.position = 'relative';
+  elementosCodigo.forEach(elemento => {
+    const codigoTexto = elemento.innerText;
+    elemento.style.position = 'relative';
 
-  const botonCopiar = document.createElement('span');
-  botonCopiar.innerHTML = '📋';
-  botonCopiar.title = 'Copiar / Copy';
+    const botonCopiar = document.createElement('span');
+    botonCopiar.innerHTML = '📋';
+    botonCopiar.title = 'Copiar / Copy';
 
-  Object.assign(botonCopiar.style, {position: 'absolute', top: '8px', right: '8px', cursor: 'pointer', opacity: '0', transition: 'opacity 0.2s ease', userSelect: 'none', fontSize: '16px'} );
+    Object.assign(botonCopiar.style, {position: 'absolute', top: '8px', right: '8px', cursor: 'pointer', opacity: '0', transition: 'opacity 0.2s ease', userSelect: 'none', fontSize: '16px', zIndex: '2'} );
 
-  elemento.appendChild(botonCopiar);
-  elemento.addEventListener('mouseenter', () => { botonCopiar.style.opacity = '1'; });
-  elemento.addEventListener('mouseleave', () => { botonCopiar.style.opacity = '0'; });
+    elemento.appendChild(botonCopiar);
+    elemento.addEventListener('mouseenter', () => { botonCopiar.style.opacity = '1'; });
+    elemento.addEventListener('mouseleave', () => { botonCopiar.style.opacity = '0'; });
 
-  botonCopiar.addEventListener('click', (e) => {
-    e.stopPropagation();
+    botonCopiar.addEventListener('click', (e) => {
+      e.stopPropagation();
 
-    navigator.clipboard.writeText(codigoTexto)
-      .then(() => {
-        elemento.style.borderRadius = '5px';
-        elemento.style.borderLeftColor = '#7cfb2d';
-
-        setTimeout(() => {
-          elemento.style.borderRadius = '0px';
-          elemento.style.borderLeftColor = '';
-        }, 250);
-      })
-      .catch(err => {
-        console.error("Error al copiar al portapapeles", err);
-      });
+      navigator.clipboard.writeText(codigoTexto)
+        .then(() => {
+          const elementoColor = elemento.closest('td') ? elemento.querySelector('code') ?? elemento : elemento;
+          elementoColor.style.borderLeftColor = '#7cfb2d';
+          setTimeout(() => { elementoColor.style.borderLeftColor = ''; }, 250);
+        })
+        .catch(err => {
+          console.error("Error al copiar al portapapeles", err);
+        });
+    });
   });
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarCopiarCodigo, {once: true});
+} else {
+  iniciarCopiarCodigo();
+}
 
 // ==========================================================
 // ==========================================================

@@ -16,11 +16,11 @@ Código por byAd12
         <title>Servidor de Correo - Linux</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -57,8 +57,7 @@ Código por byAd12
                     <h3>1. Instalación</h3>
 
                     <p>En el servidor donde se enviarán los emails hay que instalar el servicio correspondiente:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y postfix</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y postfix</code></pre>
                     <p class="Expl"><u>Respuestas</u> que va a pedir: "Sitio de Internet"; Poner un dominio (real o ficticio).</p>
                 </div>
 
@@ -172,8 +171,7 @@ Código por byAd12
                     <h3>Envío de email con el comando <span translate="no">mail</span></h3>
 
                     <p>En el cliente donde se ejecutará el comando hay que instalar el siguiente paquete:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y mailutils</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y mailutils</code></pre>
                     
                     <p>Para enviar un nuevo correo a otro usuario del sistema:</p>
                     <pre class="codigo" translate="no"><code class="bash">echo "[Cuerpo_del_mensaje]" | mail -s "[Asunto]" (-A [Ruta_del_fichero_a_adjuntar]) [Nombre_usuario_destinatario]</code></pre>

@@ -16,11 +16,11 @@ Código por byAd12
         <title>DTD - Document Type Definition</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/xml.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -57,24 +57,24 @@ Código por byAd12
 
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT svg (rect*, circle*, path, line, polyline, polygon, ellipse)&gt;
 
-    &lt;!ATTLIST svg 
-        version (1.1 | 1.2 | 2) #REQUIRED
-        width CDATA #REQUIRED
-        height CDATA #REQUIRED
-    &gt;
+&lt;!ATTLIST svg 
+    version (1.1 | 1.2 | 2) #REQUIRED
+    width CDATA #REQUIRED
+    height CDATA #REQUIRED
+&gt;
 
-    &lt;!ELEMENT rect EMPTY&gt;
-    &lt;!ELEMENT line EMPTY&gt;
+&lt;!ELEMENT rect EMPTY&gt;
+&lt;!ELEMENT line EMPTY&gt;
 
-    &lt;!ATTLIST rect 
-        x CDATA #REQUIRED
-        y CDATA #REQUIRED
-        width CDATA #REQUIRED
-        height CDATA #REQUIRED
-        fill (blue | pink | red | green | black | white | orange) #REQUIRED
-        stroke (blue | pink | red | green | black | white | orange) #REQUIRED
-        stroke-width CDATA #REQUIRED
-    &gt;</code></pre>
+&lt;!ATTLIST rect 
+    x CDATA #REQUIRED
+    y CDATA #REQUIRED
+    width CDATA #REQUIRED
+    height CDATA #REQUIRED
+    fill (blue | pink | red | green | black | white | orange) #REQUIRED
+    stroke (blue | pink | red | green | black | white | orange) #REQUIRED
+    stroke-width CDATA #REQUIRED
+&gt;</code></pre>
                 </div>
 
                 <div>
@@ -229,10 +229,10 @@ Código por byAd12
 
                     <p>Se puede definir varios atributos de un solo elemento en un mismo &lt;!ATTLIST&gt; como:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ATTLIST elemento
-        atributo1 tipo1 predefinido1
-        atributo2 tipo2 predefinido2
-        ...
-    &gt;</code></pre>
+    atributo1 tipo1 predefinido1
+    atributo2 tipo2 predefinido2
+    ...
+&gt;</code></pre>
 
                     <!-- ......................................................... -->
                 </div>
@@ -463,11 +463,11 @@ Código por byAd12
                     <p><u>Ejemplo</u>:</p>
                     <p class="Expl">Se puede llamar a una entidad mediante <span class="span_url" translate="no"><span>%<span></span>str;</span></span> para indicar que se espera una cadena de caracteres:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ENTITY % str "(#PCDATA)"&gt;
-    &lt;!ELEMENT nombre_elemento %str;&gt;</code></pre>
+&lt;!ELEMENT nombre_elemento %str;&gt;</code></pre>
                     <p class="Expl">También se puede evitar escribir nombres de elementos largos y reemplazarlos por una entidad:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ENTITY % uk "reino-unido-de-gran-bretana-e-irlanda-del-norte"&gt;
-    &lt;!ELEMENT %uk; EMPTY&gt;
-    &lt;!ATTLIST %uk; capital CDATA #REQUIRED&gt;</code></pre>
+&lt;!ELEMENT %uk; EMPTY&gt;
+&lt;!ATTLIST %uk; capital CDATA #REQUIRED&gt;</code></pre>
 
                     <!-- ......................................................... -->
                 </div>
@@ -477,14 +477,14 @@ Código por byAd12
 
                     <p>Se pueden llamar a entidades desde otras entidades como en el siguiente ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;?xml version="1.0"?&gt;
-    &lt;!DOCTYPE etiqueta [
-        &lt;!ELEMENT etiqueta (#PCDATA)&gt;
+&lt;!DOCTYPE etiqueta [
+    &lt;!ELEMENT etiqueta (#PCDATA)&gt;
                             
-        &lt;!ENTITY saludo "Hola"&gt;
-        &lt;!ENTITY nombre "Ruth"&gt;
-        &lt;!ENTITY frase "&amp;saludo;, soy &amp;nombre;."&gt;
-    ]>
-    &lt;etiqueta&gt;&amp;frase;&lt;/etiqueta&gt;</code></pre>
+    &lt;!ENTITY saludo "Hola"&gt;
+    &lt;!ENTITY nombre "Ruth"&gt;
+    &lt;!ENTITY frase "&amp;saludo;, soy &amp;nombre;."&gt;
+]>
+&lt;etiqueta&gt;&amp;frase;&lt;/etiqueta&gt;</code></pre>
                     <p class="Expl">Resultado final:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;etiqueta&gt;Hola, soy Ruth.&lt;/etiqueta&gt;</code></pre>
 
@@ -521,12 +521,12 @@ Código por byAd12
 
                     <p><u>Ejemplo</u>:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ENTITY % entidad_nueva SYSTEM "descripcion.dtd"&gt;
-    %entidad_nueva;</code></pre>
+%entidad_nueva;</code></pre>
                     <p class="Expl">El fichero <span class="span_contenido" translate="no">descripcion.dtd</span> contiene:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ELEMENT etiqueta_nueva (#PCDATA)&gt;</code></pre>
                     <p class="Expl">Así que en el DTD se reemplazará <span class="span_contenido" translate="no">%etiqueta_nueva;</span> por el contenido del fichero, quedando el siguiente resultado:</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ENTITY % entidad_nueva SYSTEM "descripcion.dtd"&gt;
-    &lt;!ELEMENT etiqueta_nueva (#PCDATA)&gt;</code></pre>
+&lt;!ELEMENT etiqueta_nueva (#PCDATA)&gt;</code></pre>
 
                     <!-- ......................................................... -->
                     <br>
@@ -548,7 +548,7 @@ Código por byAd12
 
                     <p><u>Ejemplo</u> (El funcionamiento es igual que la entidad paramétrica externa privada):</p>
                     <pre class="codigo" translate="no"><code class="language-xml">&lt;!ENTITY % entidad_nueva PUBLIC "-//W3C//TEXT texto//EN" "https://byad12.pages.dev/descripcion.dtd"&gt;
-    %entidad_nueva;</code></pre>
+%entidad_nueva;</code></pre>
 
                 </div>
 

@@ -16,11 +16,11 @@ Código por byAd12
         <title>Scripting - Linux</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script>hljs.highlightAll();</script>
@@ -67,7 +67,7 @@ Código por byAd12
                     </p>
 
                     <pre class="codigo" translate="no"><code class="bash">#!/bin/bash
-    # Aquí se añadirán todos los comandos necesarios</code></pre>
+# Aquí se añadirán todos los comandos necesarios</code></pre>
                     <p class="Expl">Puedes utilizar espacios o el tabulador en todo el script para tener un mejor formato, pero también es válido no utilizarlo ya que no afecta al contenido.</p>
 
                 </div>
@@ -146,29 +146,29 @@ Código por byAd12
                     </p>
                     <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
 
-    if [[ $? -eq 0 ]]; then
-        # Qué hacer si el último comando se ejecutó sin errores
-    else
-        # Qué hacer si el último comando produjo algún error
-    fi</code></pre>
+if [[ $? -eq 0 ]]; then
+    # Qué hacer si el último comando se ejecutó sin errores
+else
+    # Qué hacer si el último comando produjo algún error
+fi</code></pre>
                     <p class="Expl">Si se van a realizar más comandos antes de la comprobación se debería guardar el estado en una variable:</p>
                     <pre class="codigo" translate="no"><code class="bash"># comando a comprobar
-    status_comando=$?
+status_comando=$?
 
-    # otros comandos ...
+# otros comandos ...
 
-    if [[ $status_comando -eq 0 ]]; then
-        # Qué hacer si el comando se ejecutó sin errores
-    else
-        # Qué hacer si el comando produjo algún error
-    fi</code></pre>
+if [[ $status_comando -eq 0 ]]; then
+    # Qué hacer si el comando se ejecutó sin errores
+else
+    # Qué hacer si el comando produjo algún error
+fi</code></pre>
 
                     <p>O también puedes comprobar directamente el estado del comando sin utilizar <span class="span_contenido" translate="no">$?</span>:</p>
                     <pre class="codigo" translate="no"><code class="bash">if comando; then
-        # Qué hacer si el comando se ejecutó sin errores
-    else
-        # Qué hacer si el comando produjo algún error
-    fi</code></pre>
+    # Qué hacer si el comando se ejecutó sin errores
+else
+    # Qué hacer si el comando produjo algún error
+fi</code></pre>
                 </div>
 
             </div>
@@ -254,7 +254,7 @@ Código por byAd12
 
                     <p>Para añadir un valor a un array existente hay que usar <span class="span_contenido" translate="no">+=</span>, que junta el array existente con uno nuevo:</p>
                     <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
-    nombre_var+=(valor3)</code></pre>
+nombre_var+=(valor3)</code></pre>
                     <p class="Expl">Puedes guardar el conjunto de los 2 arrays en la misma variable o en otra distinta.</p>
 
                 </div>
@@ -264,28 +264,28 @@ Código por byAd12
 
                     <p>Para eliminar un valor de un array existente es crear un nuevo array sin ese valor y al final reemplazar el array antiguo con el nuevo array:</p>
                     <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
-    eliminar=valor_a_eliminar
-    nuevo_array=()
+eliminar=valor_a_eliminar
+nuevo_array=()
 
-    for elemento in "${nombre_var[@]}"; do
-        if [[ "$elemento" != "$eliminar" ]]; then
-            nuevo_array+=("$elemento")
-        fi
-    done
+for elemento in "${nombre_var[@]}"; do
+    if [[ "$elemento" != "$eliminar" ]]; then
+        nuevo_array+=("$elemento")
+    fi
+done
 
-    nombre_var=("${nuevo_array[@]}")</code></pre>
+nombre_var=("${nuevo_array[@]}")</code></pre>
 
                     <p>También se podría eliminar un argumento de la lista de argumentos pasados al script (<span class="span_contenido" translate="no">$@</span>) y al final reempazar esta misma lista con el nuevo array con <span class="span_contenido" translate="no">set --</span>:</p>
                     <pre class="codigo" translate="no"><code class="bash">eliminar=valor_a_eliminar
-    nuevo_array=()
+nuevo_array=()
 
-    for elemento in "$@"; do
-        if [[ "$elemento" != "$eliminar" ]]; then
-            nuevo_array+=("$elemento")
-        fi
-    done
+for elemento in "$@"; do
+    if [[ "$elemento" != "$eliminar" ]]; then
+        nuevo_array+=("$elemento")
+    fi
+done
 
-    set -- "${nuevo_array[@]}"</code></pre>
+set -- "${nuevo_array[@]}"</code></pre>
 
                 </div>
 
@@ -306,15 +306,15 @@ Código por byAd12
 
                     <p>Estructura básica:</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ condición1 ]]; then
-        # Qué hacer si se cumple la condición 1
+    # Qué hacer si se cumple la condición 1
 
-    elif [[ condición2 ]]; then
-        # Qué hacer si se cumple la condición 2
+elif [[ condición2 ]]; then
+    # Qué hacer si se cumple la condición 2
 
-    else
-        # Qué hacer si no se cumple ninguna condición
+else
+    # Qué hacer si no se cumple ninguna condición
 
-    fi</code></pre>
+fi</code></pre>
                     <p class="Expl">Es importante que el contenido de las condiciones se separen de los corchetes con un espacio.</p>
                     <p class="Expl">
                         Si el intérprete es <b>bash</b>, se debe usar siempre corchetes dobles <span class="span_contenido" translate="no">[[ ... ]]</span>.
@@ -323,18 +323,18 @@ Código por byAd12
 
                     <p>Si se cumplen ambas condiciones (AND):</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ condición1 && condición2 ]]; then
-        # Qué hacer si se cumple la condición 1 Y la condición 2
-    fi</code></pre>
+    # Qué hacer si se cumple la condición 1 Y la condición 2
+fi</code></pre>
 
                     <p>Una condición u la otra (OR):</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ condición1 || condición2 ]]; then
-        # Qué hacer si se cumple la condición 1 o la condición 2
-    fi</code></pre>
+    # Qué hacer si se cumple la condición 1 o la condición 2
+fi</code></pre>
 
                     <p>Si no se cumple la condición:</p>
                     <pre class="codigo" translate="no"><code class="bash">if ! [[ condición1 ]]; then
-        # Qué hacer si NO se cumple la condición 1
-    fi</code></pre>
+    # Qué hacer si NO se cumple la condición 1
+fi</code></pre>
 
                     <p>Para indicar el final de un condicional hay que utilizar <span class="span_contenido" translate="no">fi</span>, que es <span class="span_contenido" translate="no">if</span> pero invertido.</p>
                 </div>
@@ -344,45 +344,45 @@ Código por byAd12
 
                     <p>Este switch permite ejecutar varias acciones dependiendo del valor asignado a una variable:</p>
                     <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
-    case $var in
+case $var in
 
-    1)
-    echo 'El valor es 1'
-    ;;
+1)
+echo 'El valor es 1'
+;;
 
-    "rojo")
-    echo 'El valor es rojo (si 'rojo' no contiene espacios, no hace falta las comillas)'
-    ;;
+"rojo")
+echo 'El valor es rojo (si 'rojo' no contiene espacios, no hace falta las comillas)'
+;;
 
-    *)
-    echo 'Este valor no estaba en ningún _)'
-    ;;
+*)
+echo 'Este valor no estaba en ningún _)'
+;;
 
-    esac
-    </code></pre>
+esac
+</code></pre>
                     <p class="Expl">Para indicar el final de la función hay que utilizar <span class="span_contenido" translate="no">esac</span>, que es <span class="span_contenido" translate="no">case</span> pero invertido.</p>
 
                     <p>Para indicar si el valor es igual a un valor u otro hay que usar el operador OR:</p>
                     <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
-    case $var in
+case $var in
 
-    1|2)
-    echo 'El valor es 1 o 2'
-    ;;
+1|2)
+echo 'El valor es 1 o 2'
+;;
 
-    esac
-    </code></pre>
+esac
+</code></pre>
 
                     <p>También se puede indicar si el valor está dentro de un rango numérico:</p>
                     <pre class="codigo" translate="no"><code class="bash">read -p 'Ingrese un valor: ' var
-    case $var in
+case $var in
 
-    [1-4])
-    echo 'El valor está entre 1 y 4'
-    ;;
+[1-4])
+echo 'El valor está entre 1 y 4'
+;;
 
-    esac
-    </code></pre>
+esac
+</code></pre>
 
                     <p>El fichero <span class="span_url" translate="no">/etc/init.d/networking</span> es un script de bash del sistema en el que puedes ver un ejemplo completo del <a href="#switch-case">switch CASE</a>.</p>
 
@@ -393,30 +393,31 @@ Código por byAd12
 
                     <p>Este bucle recorre un conjunto de valores (number, string, ...) separados por espacios hasta llegar al final:</p>
                     <pre class="codigo" translate="no"><code class="bash">for nombre_var in conjunto; do
-        # Qué hacer por cada valor del conjunto
-    done</code></pre>
+    # Qué hacer por cada valor del conjunto
+done</code></pre>
                     <p class="Expl"><u>Usos</u>: Recorrer listas de archivos, arrays, rangos numéricos o argumentos.</p>
 
                     <p>Ejemplos que imprimen los números del 1 al 5:</p>
                     <pre class="codigo" translate="no"><code class="bash">for numero in 1 2 3 4 5; do
-        echo "$numero"
-    done</code></pre>
+    echo "$numero"
+done</code></pre>
                     <pre class="codigo" translate="no"><code class="bash">for numero in {1..5}; do
-        echo "$numero"
-    done</code></pre>
+    echo "$numero"
+done</code></pre>
                     <pre class="codigo" translate="no"><code class="bash">for numero in $(seq 1 5); do
-        echo "$numero"
-    done</code></pre>
+    echo "$numero"
+done</code></pre>
                     <pre class="codigo" translate="no"><code class="bash">for ((numero=1;numero<=5;numero++)); do
-        echo "$numero"
-    done</code></pre>
+    echo "$numero"
+done</code></pre>
 
                     <p>Ejemplo donde se utiliza un array de una variable:</p>
                     <pre class="codigo" translate="no"><code class="bash">nombre_var=(valor1 valor2 ...)
 
-    for elemento in "${nombre_var[@]}"; do
-        echo "$elemento"
-    done</code></pre>
+for elemento in "${nombre_var[@]}"; do
+    echo "$elemento"
+done</code></pre>
+
                 </div>
 
                 <div>
@@ -424,14 +425,14 @@ Código por byAd12
 
                     <p>Este bucle ejecuta su contenido si la condición es verdadera indefinidamente hasta que se pare:</p>
                     <pre class="codigo" translate="no"><code class="bash">while [[ condición ]]; do
-        # Qué hacer mientras se cumpla la condición
-    done</code></pre>
+    # Qué hacer mientras se cumpla la condición
+done</code></pre>
                     <p class="Expl"><u>Usos</u>: Leer un fichero línea a línea, crear menús interactivos o repetir mientras algo siga activo.</p>
 
                     <p>También se puede ejecutar el contenido del bucle por cada línea de un fichero:</p>
                     <pre class="codigo" translate="no"><code class="bash">while read linea; do
-        # Qué hacer por cada línea del fichero
-    done &lt; Ruta_fichero</code></pre>
+    # Qué hacer por cada línea del fichero
+done &lt; Ruta_fichero</code></pre>
                     <p class="Expl">La variable <span class="span_contenido" translate="no">linea</span> almacena el contenido de cada linea.</p>
 
                 </div>
@@ -441,8 +442,8 @@ Código por byAd12
 
                     <p>Este bucle ejecuta su contenido hasta que la condición sea verdadera:</p>
                     <pre class="codigo" translate="no"><code class="bash">until [[ condición ]]; do
-        # Qué hacer mientras la condición sea falsa
-    done</code></pre>
+    # Qué hacer mientras la condición sea falsa
+done</code></pre>
                     <p class="Expl"><u>Usos</u>: Esperar a que exista un archivo, arranque un servicio o responda una conexión.</p>
 
                 </div>
@@ -458,24 +459,24 @@ Código por byAd12
                     </p>
                     <pre class="codigo" translate="no"><code class="bash">while true; do
 
-        clear
-        echo "1. Ejecutar 'whoami'"
-        echo "2. Ejecutar 'hostname'"
-        echo "0. Salir del script"
-        read -p "Opción: " opc
-        echo ""
+    clear
+    echo "1. Ejecutar 'whoami'"
+    echo "2. Ejecutar 'hostname'"
+    echo "0. Salir del script"
+    read -p "Opción: " opc
+    echo ""
 
-        case $opc in
+    case $opc in
         1) whoami ;;
         2) hostname ;;
         0) exit ;;
         *) echo "Respuesta inválida" ;;
-        esac
+    esac
 
-        echo ""
-        read -p "Pulse ENTER para reiniciar el menú: " res
+    echo ""
+    read -p "Pulse ENTER para reiniciar el menú: " res
 
-    done</code></pre>
+done</code></pre>
 
                 </div>
 
@@ -496,8 +497,8 @@ Código por byAd12
 
                     <p>Esta es la estructura mínima de una función:</p>
                     <pre class="codigo" translate="no"><code class="bash">function nombre_función() {
-        # Qué hacer cuando se llame la función
-    }</code></pre>
+    # Qué hacer cuando se llame la función
+}</code></pre>
 
                 </div>
 
@@ -511,10 +512,10 @@ Código por byAd12
 
                     <p>Para llamar a una función dentro del comando <span class="span_contenido" translate="no">echo</span> hay que usar las llaves como, por ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="bash">function sumar() {
-        echo $(($1 + $2))
-    }
+    echo $(($1 + $2))
+}
 
-    echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
+echo "Resultado de la suma: ${sumar 5 6}"</code></pre>
                     <p class="Expl">
                         En este caso se utilizan un segundo paréntesis dentro de la función para realizar operaciones matemáticas. 
                         Sin ese paréntesis se intentaría ejecutar un comando inexistente llamado <span class="span_error">1</span> con los parámetros <span class="span_error">+</span> y <span class="span_error">2</span>.
@@ -611,10 +612,10 @@ Código por byAd12
                 
                     <p>Si se utilizan <a href="#argumentos">argumentos</a> se debería verificar si se pasa el número correcto de parámetros antes de ejecutar comandos como, por ejemplo:</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ $# -eq 2 ]]; then
-        echo "Parámetros correctos"
-    else
-        echo "Se pasaron $# parámetros. Se requiere pasar exactamente 2 parámetros."
-    fi</code></pre>
+    echo "Parámetros correctos"
+else
+    echo "Se pasaron $# parámetros. Se requiere pasar exactamente 2 parámetros."
+fi</code></pre>
                 
                 </div>
 
@@ -666,28 +667,28 @@ Código por byAd12
                     <p>Para poder ver si un usuario existe hay 2 maneras:</p>
                     <p class="Expl">1. Ver si el comando <span class="span_contenido" translate="no">getent passwd</span> devuelve una línea que empiece con el nombre del usuario seguido de "<span class="span_contenido" translate="no">:</span>":</p>
                     <pre class="codigo" translate="no"><code class="bash">if getent passwd | grep "^NOMBRE_USUARIO:"; then
-        echo "El usuario existe"
-    else
-        echo "El usuario NO existe"
-    fi</code></pre>
+    echo "El usuario existe"
+else
+    echo "El usuario NO existe"
+fi</code></pre>
                     <p class="Expl">2. Ver si el comando <span class="span_contenido" translate="no">id</span> no devuelve un error:</p>
                     <pre class="codigo" translate="no"><code class="bash">if id NOMBRE_USUARIO; then
-        echo "El usuario existe"
-    else
-        echo "El usuario NO existe"
-    fi</code></pre>
+    echo "El usuario existe"
+else
+    echo "El usuario NO existe"
+fi</code></pre>
 
                     <p>Para poder ver si un grupo existe hay que comparar si el comando <span class="span_contenido" translate="no">getent group</span> devuelve una línea que empiece con el nombre del grupo:</p>
                     <pre class="codigo" translate="no"><code class="bash">if getent group | grep "^NOMBRE_GRUPO:"; then
-        echo "El grupo existe"
-    else
-        echo "El grupo NO existe"
-    fi</code></pre>
+    echo "El grupo existe"
+else
+    echo "El grupo NO existe"
+fi</code></pre>
 
                     <p>Suele ser necesario verificar que el ID del usuario actual (<span class="span_contenido" translate="no">$EUID</span>) sea igual a <span class="span_contenido" translate="no">0</span> (root) para realizar acciones que solo root pueda ejecutar:</p>
                     <pre class="codigo" translate="no"><code class="bash">if [[ $EUID -eq 0 ]]; then
-        # Qué hacer como root
-    fi</code></pre>
+    # Qué hacer como root
+fi</code></pre>
 
             </div>
 

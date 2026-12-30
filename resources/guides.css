@@ -49,14 +49,16 @@ p.soontm{font-size: 50px; text-align: center;}
 
 *::selection{background-color: rgba(94, 124, 226, 0.4); color: #e0e0e0;}
 
-.indice-automatico summary{cursor: pointer; color: var(--color-parrafos-texto); font-weight: 500; list-style: none; box-sizing: border-box; width: 100%; padding: 8px 10px; line-height: 1.35;}
+.indice_lateral ::-webkit-scrollbar{background-color: rgb(29, 30, 30) !important;}
+
+.indice-automatico summary{cursor: pointer; color: var(--color-parrafos-texto); font-weight: 500; list-style: none; box-sizing: border-box; width: 100%; padding: 8px 10px; line-height: 1.35; border-left: 3px solid #7b92de;}
 .indice-automatico summary::-webkit-details-marker{display: none;}
 .indice-automatico summary::after{content: "›"; float: right; margin-left: 8px; color: var(--color-parrafos-texto); font-size: 1.25em; line-height: 1;}
 .indice-automatico details[open] > summary::after{content: "⌄"; transform: translateY(-1px);}
 .indice-automatico details[open] > summary{color: #ffffff;}
 .indice-automatico .indice-h2{break-inside: avoid; margin: 0 0 18px;}
 .indice-automatico .indice-h2:first-child{margin-top: 18px;}
-.indice-automatico .indice-h2 > summary{padding: 10px; background-color: rgb(29, 30, 30); border-left: 3px solid var(--color-titulo-primario); border-bottom: 1px solid rgba(255, 255, 255, 0.025);}
+.indice-automatico .indice-h2 > summary{padding: 10px; background-color: rgb(29, 30, 30);}
 .indice-automatico .indice-h2 > summary:hover{color: #ffffff;}
 .indice-automatico a{display: block; box-sizing: border-box; width: 100%; color: var(--color-parrafos-texto); text-decoration: none; line-height: 1.35; padding: 8px 10px; border-left: 3px solid transparent;}
 .indice-automatico a:hover{background-color: var(--color-fondo-span); color: #ffffff;}
@@ -125,11 +127,12 @@ a.Boton_Personalizado_Texto:hover p.BotonFlecha span{transform: rotate(45deg); c
 /* =================================================== */
 /* Texto */
 
-.codigo, .codigo code, td pre{font-size: 14px;}
+pre.codigo, pre.codigo code, td pre{font-size: 14px;}
 .parte1 div p u, .TablaDivScroll td u{text-underline-offset: 5px;}
 
-.codigo{transition: all .5s; color: #e0e0e0; padding: 0; overflow-x: auto; border: 1px solid #333;}
-.codigo:hover{border-left: 1px solid var(--color-titulo-primario);}
+pre.codigo{transition: all .5s; color: #e0e0e0; padding: 0; overflow-x: auto; border-radius: 5px; border: 2px solid #333;}
+code{background-color: rgb(29, 30, 30) !important;}
+pre.codigo:hover, .TablaDivScroll table.TablaComandos td code:hover{border-left: 2px solid var(--color-titulo-primario);}
 
 /* =================================================== */
 /* Márgenes (Expl y Expl2) */
@@ -158,8 +161,11 @@ div.Expl2 table{margin-left: 30px !important; width: calc(100% - 60px) !importan
 .TablaDivScroll{width: 100% !important; position: inherit !important; border: none !important; overflow-x: auto; -webkit-overflow-scrolling: touch;}
 .TablaDivScroll table{border-collapse: collapse;}
 .TablaDivScroll table.TablaComandos{color: #c0c0c0; margin: 10px 0 10px 0; border-collapse: collapse; width: 100%; table-layout: fixed;}
-.TablaDivScroll table.TablaComandos td, .TablaDivScroll table.TablaComandos th{border: 1px solid rgba(192, 192, 192, 0.2); height: 30px; padding: 10px; font-weight: normal;}
-.TablaDivScroll table tr.Titulo{background-color: rgb(29, 30, 30); text-align: left;}
+.TablaDivScroll table.TablaComandos td, .TablaDivScroll table.TablaComandos th{border: 1px solid rgba(192, 192, 192, 0.2); height: 30px; font-weight: normal;}
+.TablaDivScroll table.TablaComandos td:not(.TablaDivScroll table.TablaComandos td:has(code)), .TablaDivScroll table.TablaComandos th{padding: 10px;}
+.TablaDivScroll table.TablaComandos td code{border-left: 2px solid transparent; transition: all .3s;}
+.TablaDivScroll table.TablaComandos td:has(code){background-color: rgb(29, 30, 30);}
+.TablaDivScroll table tr.Titulo{background-color: rgba(255, 255, 255, 0.025); text-align: left;}
 .TablaDivScroll table.TablaComandos tr.Titulo *:not(a){color: var(--color-parrafos-texto);}
 .TablaDivScroll table.TablaComandos td{width: auto;}
 .TablaDivScroll table.TablaComandos td pre{width: 100%; word-break: break-all; overflow-wrap: break-word; overflow-x: hidden;}
@@ -207,7 +213,7 @@ div.Expl2 table{margin-left: 30px !important; width: calc(100% - 60px) !importan
 /* =================================================== */
 /* Span para resaltar contenido */
 
-span.span_contenido, span.span_url, span.span_error{border-radius: 4px; user-select: all; cursor: copy; padding: 3px 6px 3px 6px; background-color: var(--color-fondo-span); transition: all 0.2s;}
+span.span_contenido, span.span_url, span.span_error{border-radius: 4px; user-select: all; cursor: copy; padding: 3px; transition: all 0.2s;} /*  background-color: var(--color-fondo-span); */
 
 span.span_contenido{color: var(--color-titulo-primario);}
 span.span_url{color: #2ecc71;}

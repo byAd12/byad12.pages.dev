@@ -16,11 +16,11 @@ Código por byAd12
         <title>LDAP - Linux</title>
 
         <link rel="stylesheet" type="text/css" href="../resources/guides.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark-dimmed.min.css">
 
         <script>window.gtranslateSettings = {"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","gl","en","de","ru"],"globe_color":"#66aaff","wrapper_selector":".gtranslate_wrapper","flag_size":16,"globe_size":20}</script>
         <script src="https://cdn.gtranslate.net/widgets/latest/globe.js" defer></script>
 
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/an-old-hope.min.css">
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/bash.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/yaml.min.js"></script>
@@ -65,8 +65,7 @@ Código por byAd12
                     <h3>1. Instalación</h3>
 
                     <p>Primero hay que instalar el servidor LDAP - <span class="span_contenido" translate="no">slapd</span> junto a las utilidades necesarias - <span class="span_contenido" translate="no">ldap-utils</span>:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y slapd ldap-utils</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y slapd ldap-utils</code></pre>
                     <p class="Expl">Al ejecutar el comando de instalación, el sistema pedirá una contraseña para la gestión del servicio del servidor LDAP.</p>
                 </div>
 
@@ -125,15 +124,15 @@ Código por byAd12
 
                     <p>Los ficheros con extensión <span class="span_url" translate="no">.ldif</span> se utilizan para definir varios objetos a la vez para luego añadirlos a la BD con el comando <span class="span_contenido" translate="no">ldapadd</span>:</p>
                     <pre class="codigo" translate="no"><code class="yaml"># Objeto 1
-    dn: [URI]
-        [Atributo]: [Valor_atributo]
-        ...
+dn: [URI]
+    [Atributo]: [Valor_atributo]
+    ...
 
-    # [Se debe poner obligatoriamente una línea vacía antes de añadir otro objeto]
-    # Objeto 2
-    dn: [URI]
-        [Atributo]: [Valor_atributo]
-        ...</code></pre>
+# [Se debe poner obligatoriamente una línea vacía antes de añadir otro objeto]
+# Objeto 2
+dn: [URI]
+    [Atributo]: [Valor_atributo]
+    ...</code></pre>
 
                     <p class="Expl">
                         <span class="span_contenido" translate="no">dn</span> (Distingushed Name):
@@ -149,9 +148,9 @@ Código por byAd12
 
                     <p>1. Dentro de un fichero con formato <span class="span_url" translate="no">.ldif</span> hay que definir el siguiente objeto:</p>
                     <pre class="codigo" translate="no"><code class="yaml">dn: ou=[UO],dc=[NOMBRE_DOMINIO],dc=[TLD_DOMINIO_SIN_PUNTO]
-    objectClass: top
-    objectClass: organizationalUnit
-    ou: [UO]</code></pre>
+objectClass: top
+objectClass: organizationalUnit
+ou: [UO]</code></pre>
                     <p class="Expl">
                         <span class="span_contenido" translate="no">UO</span>: Nombre personalizado que tendrá la unidad organizativa.
                         <br>
@@ -174,10 +173,10 @@ Código por byAd12
 
                     <p>1. Dentro de un fichero con formato <span class="span_url" translate="no">.ldif</span> hay que definir el siguiente objeto:</p>
                     <pre class="codigo" translate="no"><code class="yaml">dn: cn=[NOMBRE_GRUPO],ou=[UO],dc=[NOMBRE_DOMINIO],dc=[TLD_DOMINIO_SIN_PUNTO]
-    objectClass: top
-    objectClass: posixGroup
-    gidNumber: [N_GID]
-    cn: [NOMBRE_GRUPO]</code></pre>
+objectClass: top
+objectClass: posixGroup
+gidNumber: [N_GID]
+cn: [NOMBRE_GRUPO]</code></pre>
                     <p class="Expl">
                         <span class="span_contenido" translate="no">NOMBRE_GRUPO</span>: Nombre personalizado que tendrá el grupo.
                         <br>
@@ -209,17 +208,17 @@ Código por byAd12
 
                     <p>2. Dentro de un fichero con formato <span class="span_url" translate="no">.ldif</span> hay que definir el siguiente objeto:</p>
                     <pre class="codigo" translate="no"><code class="yaml">dn: uid=[NOMBRE_USUARIO],ou=[UO],dc=[NOMBRE_DOMINIO],dc=[TLD_DOMINIO_SIN_PUNTO]
-    objectClass: top
-    objectClass: account
-    objectClass: posixAccount
-    uid: [NOMBRE_USUARIO]
-    cn: [NOMBRE_COMÚN]
-    userPassword: [CONTRASEÑA]
-    gecos: [NOMBRE_COMPLETO]
-    uidNumber: [N_UID]
-    gidNumber: [N_GID]
-    homeDirectory: /home/[NOMBRE_USUARIO]
-    loginShell: [SHELL]</code></pre>
+objectClass: top
+objectClass: account
+objectClass: posixAccount
+uid: [NOMBRE_USUARIO]
+cn: [NOMBRE_COMÚN]
+userPassword: [CONTRASEÑA]
+gecos: [NOMBRE_COMPLETO]
+uidNumber: [N_UID]
+gidNumber: [N_GID]
+homeDirectory: /home/[NOMBRE_USUARIO]
+loginShell: [SHELL]</code></pre>
                     <p class="Expl">
                         <span class="span_contenido" translate="no">UO</span>: Unidad organizativa a la que pertenecerá.
                         <br>
@@ -265,9 +264,9 @@ Código por byAd12
 
                     <p>1. Dentro de un fichero con formato <span class="span_url" translate="no">.ldif</span> hay que definir el siguiente objeto:</p>
                     <pre class="codigo" translate="no"><code class="yaml">dn: [DN_COMPLETO]
-    changetype: modify
-    replace: [PROPIEDAD_CAMBIAR]
-    [PROPIEDAD_CAMBIAR]: [VALOR_CAMBIAR]</code></pre>
+changetype: modify
+replace: [PROPIEDAD_CAMBIAR]
+[PROPIEDAD_CAMBIAR]: [VALOR_CAMBIAR]</code></pre>
                     <p class="Expl">
                         <span class="span_contenido" translate="no">DN_COMPLETO</span>: URI que identifique al objeto dentro de la base de datos.
                         <br>
@@ -298,7 +297,7 @@ Código por byAd12
 
                     <p>Segunda forma - crear un fichero <span class="span_url" translate="no">.ldif</span> con el siguiente contenido:</p>
                     <pre class="codigo" translate="no"><code class="yaml">dn: [DN_COMPLETO]
-    changetype: delete</code></pre>
+changetype: delete</code></pre>
                     <p class="Expl">Y luego aplicar ese objeto en la base de datos:</p>
                     <pre class="codigo" translate="no"><code class="bash">ldapmodify -x -D "cn=admin,dc=[NOMBRE_DOMINIO],dc=[TLD_DOMINIO_SIN_PUNTO]" -W -f [RUTA_FICHERO].ldif</code></pre>
 
@@ -338,8 +337,7 @@ Código por byAd12
                     <pre class="codigo Expl2" translate="no"><code class="bash">[IP_SERVIDOR]    [NOMBRE_DOMINIO].[TLD_DOMINIO]</code></pre>
 
                     <p>2. Primero hay que instalar los servicios necesarios:</p>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get update</code></pre>
-                    <pre class="codigo" translate="no"><code class="bash">apt-get install -y libnss-ldapd libpam-ldapd nslcd</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">apt-get update && apt-get install -y libnss-ldapd libpam-ldapd nslcd</code></pre>
                     
                     <p class="Expl">Va a pedir una serie de preguntas, a las cuales hay que responder de la siguiente manera:</p>
                     <ol class="Expl">
