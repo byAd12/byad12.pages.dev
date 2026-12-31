@@ -671,7 +671,7 @@ EOF
         3)
             clear
 
-            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            echo -e "${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
 
             echo -e "\n${Az}Instalando las dependencias '${Bl}ca-certificates${Az}' y '${Bl}curl${Az}'...${Bl}"
@@ -1652,7 +1652,7 @@ EOF
         4)
             clear
 
-            echo -e "\n${Az}Actualizando el repositorio de APT...${Bl}"
+            echo -e "${Az}Actualizando el repositorio de APT...${Bl}"
             apt-get update
 
             echo -e "\n${Az}Instalando la dependencia '${Bl}curl${Az}'...${Bl}"
@@ -1947,7 +1947,7 @@ EOF
             pct exec "${id_ct}" -- bash -c "cd /root/openvpn-install && bash openvpn-install.sh"
 
             clear
-            echo -e "\n${Az}Verificando el servicio de '${Bl}openvpn${Az}'...${Bl}"
+            echo -e "${Az}Verificando el servicio de '${Bl}openvpn${Az}'...${Bl}"
             pct exec "${id_ct}" -- systemctl | grep openvpn
 
             echo -e "\n${Az}Verificando el puerto de '${Bl}openvpn${Az}'...${Bl}"
