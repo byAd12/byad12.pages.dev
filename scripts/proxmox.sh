@@ -1106,13 +1106,14 @@ EOF
                 "${Ne}1${Bl} | Instalar el panel web | ${panel_instalado}" \
                 "${Ne}2${Bl} | Modificar la configuración local | ${hay_env}" \
                 "${Ne}3${Bl} | Verificar el estado del clúster | ${nodos_galera_activos}" \
+                "${Ne}4${Bl} | Reiniciar el clúster" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
 
         printf "%b\n" \
             " | ${Az}PELICAN - OPCIONES - WINGS ${Bl}" \
             " | ==================================" \
-                "${Ne}4${Bl} | Instalar el wings en un contenedor" \
+                "${Ne}5${Bl} | Instalar el wings en un contenedor" \
                 | column --table --separator '|' --keep-empty-lines
         echo ""
 
@@ -1647,9 +1648,71 @@ EOF
             ;;
 
         ##############################################################
-        # SERVICIOS - PELICAN - INSTALAR WINGS EN UN CONTENEDOR 
+        # SERVICIOS - PELICAN - REINICIAR EL CLÚSTER 
         ##############################################################
         4)
+            clear
+
+            NODOS=("root@172.16.0.121" "root@172.16.0.122" "root@172.16.0.123")
+            SSH_OPTS="-o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=accept-new"
+            BOOTSTRAP_NODO=""
+            DUPLICADOS=0
+
+            for nodo in "${NODOS[@]}"; do
+                echo -e "${Az}Deteniendo '${Bl}mariadb${Az}' en el nodo '${Bl}${nodo}${Az}'...${Bl}"
+                ssh $SSH_OPTS "$nodo" "systemctl stop mariadb && pkill -9 mariadbd 2>/dev/null || true"
+            done
+
+            echo -e "\n${Az}Buscando el nodo con '${Bl}safe_to_bootstrap: 1${Az}'...${Bl}"
+            for nodo in "${NODOS[@]}"; do
+                busqueda=$(ssh $SSH_OPTS "$nodo" "awk -F': ' '/safe_to_bootstrap/ {print \$2}' /var/lib/mysql/grastate.dat 2>/dev/null || echo 0")
+                echo -e "${Az_}  -> $nodo: safe_to_bootstrap=${busqueda:-0}${Bl}"
+                if [[ "${busqueda:-0}" == "1" ]]; then
+                    if [[ -n "$BOOTSTRAP_NODO" ]]; then
+                        echo -e "${Ne}Error:\n  ${Ro_}Más de un nodo tiene '${Bl}safe_to_bootstrap: 1${Ro_}' (${BOOTSTRAP_NODO} y ${nodo}). Abortando por seguridad.${Bl}"
+                        DUPLICADOS=1
+                        break
+                    fi
+                    BOOTSTRAP_NODO="$nodo"
+                fi
+            done
+
+            if [[ "$DUPLICADOS" -eq 1 ]]; then
+                read -p "Pulse ENTER para volver al menú: " respuesta_enter
+                [[ "${respuesta_enter}" == "exit" ]] && break
+                continue
+            fi
+
+            if [[ -z "$BOOTSTRAP_NODO" ]]; then
+                echo -e "${Ne}Error:\n  ${Ro_}Ningún nodo tiene '${Bl}safe_to_bootstrap: 1${Ro_}'. Revisa '${Bl}/var/lib/mysql/grastate.dat${Ro_}' y el GCache antes de forzar.${Bl}"
+                read -p "Pulse ENTER para volver al menú: " respuesta_enter
+                [[ "${respuesta_enter}" == "exit" ]] && break
+                continue
+            fi
+
+            echo -e "\n${Az}Iniciando el clúster en el nodo '${Bl}${BOOTSTRAP_NODO}${Az}'...${Bl}"
+            if ! ssh $SSH_OPTS "$BOOTSTRAP_NODO" "galera_new_cluster"; then
+                echo -e "${Ne}Error:\n  ${Ro_}Falló galera_new_cluster en ${BOOTSTRAP_NODO}.${Bl}"
+                read -p "Pulse ENTER para volver al menú: " respuesta_enter
+                [[ "${respuesta_enter}" == "exit" ]] && break
+                continue
+            fi
+
+            for nodo in "${NODOS[@]}"; do
+                [[ "$nodo" == "$BOOTSTRAP_NODO" ]] && continue
+                echo -e "\n${Az}Iniciando '${Bl}mariadb${Az}' en el nodo '${Bl}${nodo}${Az}'...${Bl}"
+                ssh $SSH_OPTS "$nodo" "systemctl start mariadb"
+            done
+
+            echo -e "\n${Az}Verificando estado WSREP en el nodo '${Bl}${BOOTSTRAP_NODO}${Az}'...${Bl}"
+            ssh $SSH_OPTS "$BOOTSTRAP_NODO" "mariadb -e \"SHOW STATUS WHERE Variable_name IN ('wsrep_cluster_size','wsrep_cluster_status','wsrep_local_state_comment');\""
+            
+            ;;
+
+        ##############################################################
+        # SERVICIOS - PELICAN - INSTALAR WINGS EN UN CONTENEDOR 
+        ##############################################################
+        5)
             clear
 
             echo -e "${Az}Actualizando el repositorio de APT...${Bl}"
@@ -1780,15 +1843,14 @@ EOF
             clear
 
             echo -e "${Ne}Requisitos:${Am_}"
-            echo -e "  1.  Debes tener el Set-up key de Netbird."
-            echo -e "  2.  Un administrador debe cambiar la IPv4 desde el panel de administración."
-            echo -e "  3.  La IPv4 que se vaya a configurar debe estar libre."
-            echo -e "  4.  Se debe eliminar del fichero '${Bl}/etc/hosts${Am_}' cualquier registro antiguo.${Bl}"
+            echo -e "  1.  Un administrador debe cambiar la IPv4 desde el panel de administración."
+            echo -e "  2.  La IPv4 que se vaya a configurar debe estar libre."
+            echo -e "  3.  Se debe eliminar del fichero '${Bl}/etc/hosts${Am_}' cualquier registro antiguo.${Bl}"
             echo -e ""
             read -p "Pulse ENTER para continuar con el programa: " respuesta_enter; [[ "${respuesta_enter}" == "exit" ]] && continue
             echo -e ""
 
-            echo -e "\n${Az}Tu IPv4 actual en NetBird es:${Bl}"
+            echo -e "${Az}Tu IPv4 actual en NetBird es:${Bl}"
             netbird status --ipv4
 
             echo -e "\n${Am}Cambie ahora la IPv4 de este peer en '${Bl}https://app.netbird.io/peers${Am}', luego puse ENTER:${Bl}"
