@@ -379,7 +379,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (document.getElementById("EmailBoton")){ document.getElementById("EmailBoton").href = 'mailto:' + decoder.decode(bytes); }
     if (document.getElementById("EmailBoton2")){ 
-        document.getElementById("EmailBoton2").text = decoder.decode(bytes).replaceAll("@", " (at) ").replaceAll(".", " (dot) "); 
+        document.getElementById("EmailBoton2").textContent = decoder.decode(bytes).replaceAll("@", " (at) ").replaceAll(".", " (dot) "); 
     }
 });
 
