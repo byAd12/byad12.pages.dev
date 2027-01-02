@@ -59,27 +59,29 @@ Código por byAd12
                     <p>En el equipo que actuará como firewall se deberá tener un hostname único y un registro en <span class="span_url" translate="no">/etc/hosts</span> que apunte de <span class="span_url" translate="no">127.0.0.1</span> a su propio hostname.</p>
 
                     <p>También debe tener una IP estática, que se puede configurar en el fichero <span class="span_url" translate="no">/etc/netplan/00-installer-config.yml</span>.</p>
-                    <p class="Expl">El siguiente ejemplo de configuración implica 2 interfaces de red, donde <span class="span_contenido" translate="no">enp0s3</span> está conectado a internet y <span class="span_contenido" translate="no">enp0s4</span> estña conectado a una red interna:</p>
+                    <p class="Expl">El siguiente ejemplo de configuración implica 2 interfaces de red, donde <span class="span_contenido" translate="no">enp0s3</span> está conectado a internet y <span class="span_contenido" translate="no">enp0s4</span> está conectado a una red interna:</p>
                     <pre class="codigo" translate="no"><code class="yml">network:
-ethernets:
+  version: 2
+  ethernets:
     enp0s3:
-    addresses:
+      dhcp4: false
+      addresses:
         - IP_ESTÁTICA/MÁSCARA_CIDR
-    routes:
+      routes:
         - to: default
-        via: IP_GATEWAY
-    nameservers:
-        addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2, ...]
+          via: IP_GATEWAY
+      nameservers:
+        addresses: [IP_SERVIDOR_DNS_1, IP_SERVIDOR_DNS_2]
     enp0s4:
-    addresses:
-        - IP_ESTÁTICA/MÁSCARA_CIDR
-version: 2</code></pre>
+      dhcp4: false
+      addresses:
+        - IP_ESTÁTICA/MÁSCARA_CIDR</code></pre>
                     <p class="Expl">Puedes configurar una segunda IP en una interfaz con una nueva línea:</p>
-                    <pre class="codigo" translate="no"><code class="yml">        addresses:
-        - IP_ESTÁTICA_1/MÁSCARA_CIDR
-         - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
+                    <pre class="codigo" translate="no"><code class="yml">addresses:
+  - IP_ESTÁTICA_1/MÁSCARA_CIDR
+  - IP_ESTÁTICA_2/MÁSCARA_CIDR</code></pre>
                     <p class="Expl">Para aplicar la configuración del fichero hay que ejecutar el siguiente comando:</p>
-                    <pre class="codigo" translate="no"><code class="bash">netplay apply</code></pre>
+                    <pre class="codigo" translate="no"><code class="bash">netplan apply</code></pre>
 
                     <p class="Expl">Para verificar que se configuró correctamente hay que mirar la configuración de cada interfaz:</p>
                     <pre class="codigo" translate="no"><code class="bash">ip a show dev INTERFAZ</code></pre>
@@ -185,12 +187,19 @@ table inet filter {
 }</code></pre>
                     <p class="Expl">Se recomienda tener <span class="span_contenido" translate="no">policy drop</span> en todas las cadenas.</p>
 
-                    <p>Si se añade una línea con solo <span class="span_contenido" translate="no">accept</span>, este denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
+                    <p>Si se añade una línea con solo <span class="span_contenido" translate="no">accept</span>, esta denegará <span class="span_contenido" translate="no">policy drop</span> ya que aceptará todos los paquetes, a no ser que se haya denegado antes:</p>
 
                     <pre class="codigo" translate="no"><code class="conf">chain CADENA {
     type filter hook CADENA priority filter; policy drop;
     # ...
     accept
+}</code></pre>
+
+                    <p>También se puede dejar un <span class="span_contenido" translate="no">drop</span> que registre qué paquetes fueron bloqueados con un mensaje personalizado:</p>
+                    <pre class="codigo" translate="no"><code class="conf">chain CADENA {
+    type filter hook CADENA priority filter; policy drop;
+    # ...
+    log prefix "BLOQUEADO " drop
 }</code></pre>
 
                 </div>
@@ -442,7 +451,7 @@ define NOMBRE_DEFINICION_2 = VALOR
 
                     <p>
                         En la cadena <span class="span_contenido" translate="no">postrouting</span> se suele configurar MASQUERADE, que permite cambiar la IP de origen de los paquete
-                        que lleguen a un determinado puerto del firewall.
+                        que salgan por una determinada interfaz del firewall con la IP de esa interfaz.
                     </p>
 
                     <h4>Formato de una regla MASQUERADE:</h4>
@@ -460,7 +469,7 @@ define NOMBRE_DEFINICION_2 = VALOR
                     <h3>Reglas típicas para la cadena INPUT</h3>
 
                     <p>
-                        En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar reglas para filtrar los paquetes que salen del propio equipo del firewall.
+                        En la cadena <span class="span_contenido" translate="no">input</span> se suele configurar reglas para filtrar los paquetes que entran al propio equipo del firewall.
                     </p>
 
                     <p>La política de <span class="span_contenido" translate="no">input</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
@@ -553,7 +562,7 @@ ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
                     <p class="Expl">Elimina <span class="span_contenido" translate="no">ip daddr IP_SERVIDOR_FTP</span> para que se permita conexiones FTP a cualquier servidor interno y externo.</p>
                     <p>El puerto 21 permite crear la conexión sin problema, pero para la transmisión de datos se necesita crear otra conexión (servidor → cliente).</p>
                     <p>
-                        Para permitir esa segunda conexión necesaria hay que añadir una nueva tabla <span class="span_contenido" translate="no">ftp_helper</span> fuera de la tabla <span class="span_contenido" translate="no">filter</span>.
+                        Para permitir esa segunda conexión necesaria hay que añadir una nueva tabla llamada <span class="span_contenido" translate="no">ftp_helper</span> fuera de la tabla <span class="span_contenido" translate="no">filter</span>.
                         Esta tabla utiliza un helper que es capaz de detectar conexiones FTP relacionadas y permitirlas:
                     </p>
                     <pre class="codigo" translate="no"><code class="conf">table inet ftp_helper {
@@ -572,7 +581,7 @@ ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
                     <h3>Reglas típicas para la cadena OUTPUT</h3>
 
                     <p>
-                        En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar reglas para filtrar los paquetes que lleguen al propio equipo del firewall.
+                        En la cadena <span class="span_contenido" translate="no">output</span> se suele configurar reglas para filtrar los paquetes que salgan del propio equipo del firewall.
                     </p>
 
                     <p>La política de <span class="span_contenido" translate="no">output</span> debería ser <span class="span_contenido" translate="no">drop</span>, que rechaza todo excepto lo explícitamente permitido:</p>
@@ -596,7 +605,7 @@ ip saddr IP_SERVIDOR_DNS tcp dport 53 ct state new accept</code></pre>
 
                     <h4>Permitir consultas HTTP/S:</h4>
                     <p>Para que el firewall pueda utilizar el comando APT habría que permitir el tráfico al puerto 80/TCP y 443/TCP:</p>
-                    <pre class="codigo" translate="no"><code class="conf">udp dport 53 ct state new accept</code></pre>
+                    <pre class="codigo" translate="no"><code class="conf">tcp dport { 80, 443 } ct state new accept</code></pre>
                     
                 </div>
 
