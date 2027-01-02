@@ -136,8 +136,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
     inherit permissions = no      # Por defecto: no
     wide links = no
     hosts allow = [PC1]           # Por defecto: (todos)
-    hosts deny = [PC2]
-    </code></pre>
+    hosts deny = [PC2]</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -305,8 +304,7 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
     password server = [Contraseña]  # Por defecto: (nulo)
     map to guest = never            # Por defecto: never
     log level = 1
-    log file = /[Ruta_fichero_logs]
-    </code></pre>
+    log file = /[Ruta_fichero_logs]</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -635,10 +633,10 @@ chmod permisos /[Carpeta_a_compartir]</code></pre>
                     <pre class="codigo Expl2" translate="no"><code class="bash">nano /[Ruta_fichero_credenciales]</code></pre>
                     <p class="Expl">Dentro de este fichero se debe indicar el usuario y contraseña:</p>
                     <pre class="codigo Expl2" translate="no"><code class="bash">username=[Nombre_usuario]
-    password=[Contraseña]</code></pre>
+password=[Contraseña]</code></pre>
                     <p class="Expl">Luego guardamos el fichero y nos aseguramos que solo el usuario que monta la carpeta (root) pueda ver el fichero:</p>
                     <pre class="codigo Expl2" translate="no"><code class="bash">chown root:root /[Ruta_fichero_credenciales]
-    chmod 700 /[Ruta_fichero_credenciales]</code></pre>
+chmod 700 /[Ruta_fichero_credenciales]</code></pre>
                     <p class="Expl">Y por último hay que añadir en <span class="span_url" translate="no">/etc/fstab</span> la siguiente línea:</p>
                     <pre class="codigo Expl2" translate="no"><code class="bash">//[IP_servidor]/[Nombre_recurso]    /[Directorio_local]    cifs    credentials=/[Ruta_fichero_credenciales]   0   0</code></pre>
 

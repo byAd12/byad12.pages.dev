@@ -298,7 +298,7 @@ Código por byAd12
                     <br>
                     <p>2. Para permitir el inicio de sesión con usuarios del dominio se debe añadir en el fichero <span class="span_url" translate="no">/etc/nsswitch.conf</span> la palabra <span class="span_contenido" translate="no">winbind</span> al final de las líneas <span class="span_contenido" translate="no">passwd</span> y <span class="span_contenido" translate="no">group</span>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">passwd:         files systemd winbind
-    group:          files systemd winbind</code></pre>
+group:          files systemd winbind</code></pre>
 
                     <br>
                     <p>3. Hay que poner como DNS la IP del servidor de Active Directory. Verificación:</p>
@@ -352,13 +352,13 @@ Código por byAd12
 
                     <p class="Expl">8.4. Ahora hay que añadir el siguiente bloque de configuración para que SAMBA pueda listar los usuarios con <span class="span_contenido" translate="no">winbind</span>:</p>
                     <pre class="codigo Expl" translate="no"><code class="ini">    idmap config * :              backend = tdb
-        idmap config * :              range   = 3000-7999
-        template shell = /bin/bash
-        template homedir = /home/%D/%u
-        password server = *
-        winbind use default domain = yes
-        winbind enum users = yes
-        winbind enum groups = yes</code></pre>
+    idmap config * :              range   = 3000-7999
+    template shell = /bin/bash
+    template homedir = /home/%D/%u
+    password server = *
+    winbind use default domain = yes
+    winbind enum users = yes
+    winbind enum groups = yes</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -466,13 +466,13 @@ Código por byAd12
                     <p class="Expl">2.2. Justo después de un comentario "Volume definitions" hay que añadir una nueva etiqueta <span class="span_contenido" translate="no">volume</span> por cada carpeta a montar:</p>
                     <pre class="codigo Expl" translate="no"><code class="xml">&lt;!-- Volume definitions --&gt;
 
-    &lt;volume
-        fstype="cifs"
-        server="hostname_servidor.dominio.tld"
-        path="nombre_recurso_compartido"
-        mountpoint="~/ruta_montar_localmente"
-        sgrp="nombre_grupo_permitido"
-    /&gt;</code></pre>
+&lt;volume
+    fstype="cifs"
+    server="hostname_servidor.dominio.tld"
+    path="nombre_recurso_compartido"
+    mountpoint="~/ruta_montar_localmente"
+    sgrp="nombre_grupo_permitido"
+/&gt;</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -568,8 +568,8 @@ Código por byAd12
                 
                     <p>En el fichero de configuración de samba <span class="span_url" translate="no">/etc/samba/smb.conf</span> hay que añadir en la sección <span class="span_contenido" translate="no">[global]</span> las siguientes líneas:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">vfs objects = acl_xattr
-    map acl inherit = yes
-    store dos attributes = yes</code></pre>
+map acl inherit = yes
+store dos attributes = yes</code></pre>
 
                 </div>
             

@@ -664,10 +664,10 @@ Código por byAd12
 
                     <p>Para definir uno o varios contenedores se utiliza la siguiente sintaxis dentro de un fichero <span class="span_url" translate="no">.yml</span>:</p>
                     <pre class="codigo" translate="no"><code class="yml">services:
-[Nombre_del_contenedor_1]:
+  [Nombre_del_contenedor_1]:
     image: Nombre_imagen:Versión
 
-[Nombre_del_contenedor_2]:
+  [Nombre_del_contenedor_2]:
     image: Nombre_imagen:Versión
 
 # ...</code></pre>
@@ -686,40 +686,40 @@ Código por byAd12
                             </tr>
 
                             <tr>
-                                <td><pre translate="no"><code class="yml">    container_name: [Nombre]</code></pre></td>
+                                <td><pre translate="no"><code class="yml">container_name: [Nombre]</code></pre></td>
                                 <td>Asigna el nombre que tendrá el contenedor en el sistema anfitrión.</td>
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    hostname: [Hostname]</code></pre></td>
+                                <td><pre translate="no"><code class="yml">hostname: [Hostname]</code></pre></td>
                                 <td>Asigna el hostname que tendrá el contenedor internamente.</td>
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    restart: always</code></pre></td>
+                                <td><pre translate="no"><code class="yml">restart: always</code></pre></td>
                                 <td>Si el contenedor se detiene, este siempre se reiniciará automáticamente.</td>
                             </tr>
 
                             <tr>
-                                <td><pre translate="no"><code class="yml">    restart: no</code></pre></td>
+                                <td><pre translate="no"><code class="yml">restart: no</code></pre></td>
                                 <td>Si el contenedor se detiene, este nunca se reiniciará automáticamente.</td>
                             </tr>
 
                             <tr>
-                                <td><pre translate="no"><code class="yml">    restart: unless-stopped</code></pre></td>
+                                <td><pre translate="no"><code class="yml">restart: unless-stopped</code></pre></td>
                                 <td>Si el contenedor se detiene, este se reiniciará excepto si se ha detenido manualmente.</td>
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    ports:
-        - "8000:80"
-        - "8001:443"</code></pre></td>
+                                <td><pre translate="no"><code class="yml">ports:
+  - "8000:80"
+  - "8001:443"</code></pre></td>
                                 <td>Configura la redirección de puertos del host anfitrión (<b>8000</b> y <b>8001</b>) al contenedor (<b>80</b> y <b>443</b>).</td>
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    volumes:
-        - [Nombre_del_volumen]:[Ruta donde montará el volumen]</code></pre></td>
+                                <td><pre translate="no"><code class="yml">volumes:
+  - [Nombre_del_volumen]:[Ruta donde montará el volumen]</code></pre></td>
                                 <td>
                                     Monta uno o varios volúmenes del sistema anfitrión en una ruta local dentro del contenedor.
                                     Si una ruta no existe, la crea.
@@ -727,8 +727,8 @@ Código por byAd12
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    volumes:
-        - [Ruta del sistema del anfitrión]:[Ruta del contenedor]</code></pre></td>
+                                <td><pre translate="no"><code class="yml">volumes:
+  - [Ruta del sistema del anfitrión]:[Ruta del contenedor]</code></pre></td>
                                 <td>
                                     Monta una o varias rutas del sistema de ficheros del anfitrión en una ruta local dentro del contenedor.
                                     Si una ruta no existe, la crea.
@@ -736,15 +736,15 @@ Código por byAd12
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    environment:
-        - [Nombre_variable_1]=[Valor]
-        - [Nombre_variable_2]=[Valor]</code></pre></td>
+                                <td><pre translate="no"><code class="yml">environment:
+  - [Nombre_variable_1]=[Valor]
+  - [Nombre_variable_2]=[Valor]</code></pre></td>
                                 <td>Crea variables de entorno dentro del contenedor.</td>
                             </tr>
                             
                             <tr>
-                                <td><pre translate="no"><code class="yml">    depends_on:
-        - [Nombre_del_contenedor_2]</code></pre></td>
+                                <td><pre translate="no"><code class="yml">depends_on:
+  - [Nombre_del_contenedor_2]</code></pre></td>
                                 <td>Indica que este contenedor se iniciará después del contendor indicado y que se apagará antes del contenedor indicado.</td>
                             </tr>
 
@@ -753,17 +753,17 @@ Código por byAd12
 
                     <p>Fuera de "services" también se puede indicar que se deben crear uno o varios volumenes:</p>
                     <pre class="codigo" translate="no"><code class="yml">services:
-# ...
+  # ...
 
 volumes:
-[Nombre_del_volumen_1]:
+  [Nombre_del_volumen_1]:
     driver: local
     driver_opts:
     type: none
     o: bind
     device: [Ruta donde se guarda el volumen en el anfitrión]
         
-[Nombre_del_volumen_2]:
+  [Nombre_del_volumen_2]:
 
 # ...</code></pre>
                     <p class="Expl">
@@ -781,10 +781,10 @@ volumes:
                         Para asignar un rango de puertos hay que editar la sección <span class="span_contenido" translate="no">ports:</span> en el fichero de Docker Compose:
                     </p>
                     <pre class="codigo" translate="no"><code class="yml">services:
-[Nombre_del_contenedor]:
+  [Nombre_del_contenedor]:
     # ...
     ports:
-    - "[Rango_inicio]-[Rango_final]:[Puerto_contenedor]"</code></pre>
+      - "[Rango_inicio]-[Rango_final]:[Puerto_contenedor]"</code></pre>
                     <p class="Expl">
                         Un ejemplo de rango es <span class="span_contenido" translate="no">8080-8089:80</span>, que asigna 10 puertos (del <b>8080</b> al <b>8089</b>) en el anfitrión para el puerto <b>80</b> del contenedor.
                         Con esto se podría crear hasta <b>10</b> réplicas del mismo servicio.
@@ -847,32 +847,32 @@ volumes:
 
                     <p>Es un CMS para crear páginas web:</p>
                     <pre class="codigo" translate="no"><code class="yml">services:
-db:
+  db:
     image: mysql:5.7
     container_name: db
     volumes:
-    - "./.data/dbwordpress:/var/lib/mysql"
+      - "./.data/dbwordpress:/var/lib/mysql"
     restart: always
     environment:
-    MYSQL_ROOT_PASSWORD: wordpress
-    MYSQL_DATABASE: wordpress
-    MYSQL_USER: wordpress
-    MYSQL_PASSWORD: wordpress
+      MYSQL_ROOT_PASSWORD: wordpress
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpress
 
-wordpress:
+  wordpress:
     depends_on:
-    - db
+      - db
     image: wordpress:5.6.2-php7.3
     volumes:
-    - "./.data/web:/var/www/html"
+      - "./.data/web:/var/www/html"
     links:
-    - db
+      - db
     ports:
-    - "8001-8020:80"
+      - "8001-8020:80"
     restart: always
     environment:
-    WORDPRESS_DB_HOST: db:3306
-    WORDPRESS_DB_PASSWORD: wordpress</code></pre>
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_PASSWORD: wordpress</code></pre>
                     <pre class="codigo" translate="no"><code class="bash">docker compose -f [Fichero_compose].yml up</code></pre>
                     <p class="Expl">Para visualizar la página web hay que acceder a la URL <span class="span_url" translate="no">http://[IP_máquina_anfitrión]:8001</span>.</p>
                 </div>

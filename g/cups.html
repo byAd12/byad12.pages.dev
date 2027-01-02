@@ -41,22 +41,9 @@ Código por byAd12
 
             <!-- ......................................................... -->
             <!-- ......................................................... -->
-
             <h1>CUPS</h1>
             <p class="Resumen_Titulo">Common Unix Printing System</p>
             <p id="Creditos_Inicio" class="Oculto">none</p>
-            <!-- ......................................................... -->
-            <!-- ......................................................... -->
-            <h2>Índice</h2>
-            <hr>
-            <div class="parte1 Parte1Indice">
-                <div>
-                    <script src="../resources/guides_automatic_index.js"></script>
-                    <nav id="indice-auto"></nav>
-                </div>
-            </div>
-            <!-- ......................................................... -->
-            <!-- ......................................................... -->
             <h2>Configuración</h2>
             <hr>
             <!-- ......................................................... -->
@@ -93,9 +80,9 @@ Código por byAd12
                     <pre class="codigo" translate="no"><code class="language-bash">nano /etc/cups/cupsd.conf</code></pre>
                     <p class="Expl">Hay que configurar la sección <span class="span_contenido" translate="no">&lt;Location /&gt;</span> como en el siguiente bloque, pero definiendo el valor <span class="span_url" translate="no">Dirección_de_red_local</span>:</p>
                     <pre class="codigo" translate="no"><code class="language-bash">&lt;Location /&gt;
-Order allow,deny
-Allow localhost
-Allow [Dirección_de_red_local]
+    Order allow,deny
+    Allow localhost
+    Allow [Dirección_de_red_local]
 &lt;/Location&gt;</code></pre>
 
                     <p>Para aplicar los cambios hay que reiniciar el servicio:</p>

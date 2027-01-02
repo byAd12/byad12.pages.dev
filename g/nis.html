@@ -73,21 +73,21 @@ Código por byAd12
 
                     <p>2. A continuación, hay que definir la función del servidor con las siguientes líneas en el fichero de configuración de NIS <span class="span_url" translate="no">/etc/default/nis</span>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">NISSERVER=master
-    NISCLIENT=false</code></pre>
+NISCLIENT=false</code></pre>
                     <p class="Expl">Si este servidor va a actuar como esclavo, debe reemplazarse <span class="span_contenido" translate="no">master</span> por <span class="span_contenido" translate="no">slave</span>.</p>
 
                     <p>4. Por seguridad se debe definir la subred de IPs que podrán entrar a interactuar con el servidor en el fichero <span class="span_url" translate="no">/etc/ypserv.securenets</span>.</p>
                     <p class="Expl">Ya que por defecto se permite el acceso a todas las subredes hay que comentar las siguientes líneas añadiendo un <span class="span_contenido" translate="no">#</span> al principio de cada línea:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash"># 0.0.0.0    0.0.0.0
-    # ::/0</code></pre>
+# ::/0</code></pre>
                     <p class="Expl">También hay que añadir una línea nueva donde se definirá la dirección de red y la máscara que se permita como, por ejemplo:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">255.255.255.0    192.168.1.0</code></pre>
 
                     <p>5. Ahora se configurará un registro DNS interno por cada cliente y servidor del dominio en el fichero <span class="span_url" translate="no">/etc/hosts</span>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash"># Utiliza el tabulador entre cada elemento
-    [IP_servidor]    [Hostname_servidor].[Nombre_dominio].[TLD]    [Hostname_servidor]
-    [IP_cliente]     [Hostname_cliente].[Nombre_dominio].[TLD]     [Hostname_cliente]
-    ...</code></pre>
+[IP_servidor]    [Hostname_servidor].[Nombre_dominio].[TLD]    [Hostname_servidor]
+[IP_cliente]     [Hostname_cliente].[Nombre_dominio].[TLD]     [Hostname_cliente]
+...</code></pre>
                     <p class="Expl">Este paso no es obligatorio si ya hay un servicio DNS real ejecutándose para resolver los nombres de dominio.</p>
 
                     <p>6. Si el servidor va a actuar como <u>esclavo</u> y <u>cliente</u> hay que añadir una nueva línea al final del fichero <span class="span_url" translate="no">/etc/yp.conf</span> para definir cuál va a ser el servidor maestro:</p>
@@ -180,13 +180,13 @@ Código por byAd12
 
                     <p>3. A continuación hay que definir la función del cliente con las siguientes líneas en el fichero de configuración de NIS <span class="span_url" translate="no">/etc/default/nis</span>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">NISSERVER=false
-    NISCLIENT=true</code></pre>
+NISCLIENT=true</code></pre>
 
                     <p>4. Ahora se configurará un registro DNS interno por cada cliente y servidor del dominio en el fichero <span class="span_url" translate="no">/etc/hosts</span>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash"># Utiliza el tabulador entre cada elemento
-    [IP_servidor]    [Hostname_servidor].[Nombre_dominio].[TLD]    [Hostname_servidor]
-    [IP_cliente]     [Hostname_cliente].[Nombre_dominio].[TLD]     [Hostname_cliente]
-    ...</code></pre>
+[IP_servidor]    [Hostname_servidor].[Nombre_dominio].[TLD]    [Hostname_servidor]
+[IP_cliente]     [Hostname_cliente].[Nombre_dominio].[TLD]     [Hostname_cliente]
+...</code></pre>
                     <p class="Expl">Este paso no es obligatorio si ya hay un servicio DNS real ejecutándose para resolver los nombres de dominio.</p>
 
                     <p>5. Ahora hay que añadir al final del fichero <span class="span_url" translate="no">/etc/yp.conf</span> la siguiente línea, que indica qué servidor NIS utilizará el cliente:</p>
@@ -201,14 +201,14 @@ Código por byAd12
                     <p>8. Es importante configurar que el cliente sea capaz de adoptar esos usuarios y grupos desde el servicio nis con el fichero <span class="span_url" translate="no">/etc/nsswitch.conf</span>.</p>
                     <p class="Expl">Dentro de este fichero hay que cambiar este bloque de configuración ...</p>
                     <pre class="codigo Expl2" translate="no"><code class="bash">passwd:         files systemd
-    group:          files systemd
-    shadow:         files systemd
-    gshadow:        files systemd</code></pre>
+group:          files systemd
+shadow:         files systemd
+gshadow:        files systemd</code></pre>
                     <p class="Expl">... por este bloque, añadiendo al final de cada línea la palabra <span class="span_contenido" translate="no">nis</span>:</p>
                     <pre class="codigo Expl2" translate="no"><code class="bash">passwd:         files systemd nis
-    group:          files systemd nis
-    shadow:         files systemd nis
-    gshadow:        files systemd nis</code></pre>
+group:          files systemd nis
+shadow:         files systemd nis
+gshadow:        files systemd nis</code></pre>
 
                     <p>9. Si todo funciona deberíamos ser capaces de ver los usuarios y grupos creados en el servidor:</p>
                     <pre class="codigo" translate="no"><code class="bash">ypcat passwd</code></pre>

@@ -504,9 +504,9 @@ tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
 
                     <p class="Expl">Dentro de ese fichero hay varios bloques de configuración como el siguiente:</p>
                     <pre class="codigo" translate="no"><code class="text">label install
-        menu label ^Install
-        kernel debian-installer/amd64/linux
-        append vga=788 initrd=debian-installer/amd64/initrd.gz --- quiet</code></pre>
+    menu label ^Install
+    kernel debian-installer/amd64/linux
+    append vga=788 initrd=debian-installer/amd64/initrd.gz --- quiet</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -557,9 +557,9 @@ tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
                     <br>
                     <p>5.2. Lo que hay que hacer es añadir debajo del bloque de configuración existente otro bloque separado por una línea vacía:</p>
                     <pre class="codigo" translate="no"><code class="text">label instalacion-desatendida-gnome
-        menu label Instalación desatendida de ^GNOME
-        kernel debian-installer/amd64/linux
-        append vga=788 initrd=debian-installer/amd64/initrd.gz auto=true priority=critical preseed/url=tftp://[IP_servidor_TFTP]/[Fichero_Respuestas].cfg --- quiet</code></pre>
+    menu label Instalación desatendida de ^GNOME
+    kernel debian-installer/amd64/linux
+    append vga=788 initrd=debian-installer/amd64/initrd.gz auto=true priority=critical preseed/url=tftp://[IP_servidor_TFTP]/[Fichero_Respuestas].cfg --- quiet</code></pre>
 
                     <div class="TablaDivScroll Expl">
                         <table class="TablaComandos">
@@ -794,7 +794,7 @@ tasksel tasksel/desktop multiselect &lt;gnome / mate&gt;</code></pre>
                     </div>
 
                     <p><b>Ejemplo</b> - Creación de una partición <span class="span_url" translate="no">/boot</span>, <span class="span_url" translate="no">swap</span> y otra con el resto de espacio (<span class="span_url" translate="no">/</span>):</p>
-                    <pre class="codigo" translate="no"><code class="text">d-i partman-auto/expert_recipe string                         \
+                    <pre class="codigo" translate="no"><code class="text">d-i partman-auto/expert_recipe string                       \
     boot-root ::                                            \
             40 50 100 ext3                                  \
                     $primary{ } $bootable{ }                \

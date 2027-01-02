@@ -173,7 +173,7 @@ div.Expl2 table{margin-left: 30px !important; width: calc(100% - 60px) !importan
 /* =================================================== */
 /* Tablas - Nmap */
 
-.TablaDivScroll table.TablaNmap tr.Titulo{background-color: rgb(29, 30, 30) !important;}
+.TablaDivScroll table.TablaNmap tr.Titulo{background-color: rgba(255, 255, 255, 0.025) !important;}
 .TablaDivScroll table.TablaNmap tr.Titulo th{cursor: pointer; font-family: "Doto"; font-size: 20px; color: var(--color-resalte-titulo) !important;}
 
 .TablaDivScroll table.TablaNmap th.efecto_ocultar::before{content: "►"; vertical-align: middle; font-size: 10px; display: inline-block; width: 1em; margin-right: 5px; transition: transform 0.2s; transform: translateY(-4%);}
@@ -220,9 +220,6 @@ span.span_url{color: #2ecc71;}
 span.span_error{color: #e74c3c;}
 
 span.span_contenido::selection, span.span_url::selection, span.span_error::selection{color: var(--color-parrafos-texto); background-color: transparent;}
-
-/* =================================================== */
-/* @Media */
 
 /* =================================================== */
 /* Barra de navegación */

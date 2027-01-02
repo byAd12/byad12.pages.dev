@@ -306,11 +306,13 @@ GatewayPorts yes       # Permite que el túnel remoto escuche en todas las inter
                     <pre class="codigo" translate="no"><code class="toml">[Unit]
 Description=Túnel SSH
 After=network-online.target
+
 [Service]
 User=tu_usuario_local
 ExecStart=/usr/bin/autossh [OPCIONES PARA CREAR EL TÚNEL]
 Restart=always
 RestartSec=5s
+
 [Install]
 WantedBy=multi-user.target</code></pre>
                     <p class="Expl">2. Luego hay que habilitar e iniciar el nuevo servicio:</p>
@@ -322,21 +324,21 @@ systemctl start nuevo-tunel</code></pre>
                     <p>En el fichero <span class="span_contenido" translate="no">~/.ssh/config</span> se puede añadir un alias para un túnel SSH:</p>
                     <p class="Expl">Para crear un alias de un túnel <b>Local Forwarding</b>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">Host [Nombre_alias]
-        Hostname [IP/FQDN del equipo remoto] # Obligatorio
-        User [Nombre_usuario]                # Opcional
-        LocalForward [Puerto_local] localhost:[Puerto_remoto]</code></pre>
+    Hostname [IP/FQDN del equipo remoto] # Obligatorio
+    User [Nombre_usuario]                # Opcional
+    LocalForward [Puerto_local] localhost:[Puerto_remoto]</code></pre>
 
                     <p class="Expl">Para crear un alias de un túnel <b>Remote Forwarding</b>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">Host [Nombre_alias]
-        Hostname [IP/FQDN del equipo remoto] # Obligatorio
-        User [Nombre_usuario]                # Opcional
-        RemoteForward [Puerto_remoto] localhost:[Puerto_local]</code></pre>
+    Hostname [IP/FQDN del equipo remoto] # Obligatorio
+    User [Nombre_usuario]                # Opcional
+    RemoteForward [Puerto_remoto] localhost:[Puerto_local]</code></pre>
 
                     <p class="Expl">Para crear un alias de un túnel <b>SOCKS</b> / <b>Dynamic Port Forwarding</b>:</p>
                     <pre class="codigo Expl" translate="no"><code class="bash">Host [Nombre_alias]
-        Hostname [IP/FQDN del equipo remoto] # Obligatorio
-        User [Nombre_usuario]                # Opcional
-        DynamicForward [Puerto_local]</code></pre>
+    Hostname [IP/FQDN del equipo remoto] # Obligatorio
+    User [Nombre_usuario]                # Opcional
+    DynamicForward [Puerto_local]</code></pre>
 
                 </div>
 
